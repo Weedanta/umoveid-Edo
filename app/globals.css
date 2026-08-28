@@ -1,26 +1,405 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   U-MOVE DESIGN SYSTEM  v2
+
+   Rebuilt against the TRAC Astra reference. What is borrowed is
+   the discipline, not the palette: one display face set large and
+   tight, near achromatic surfaces, hairline borders, a wide
+   section rhythm, and colour reserved for things you can click.
+
+   Everything decorative from v1 is gone: no glow pools, no light
+   streaks, no film grain. On a page whose job is to sell a seat in
+   a car, the photograph is the decoration.
+   ============================================================ */
+
+@theme {
+  /* --- surfaces -----------------------------------------------
+     v1 tinted every surface green, which made the emerald read as
+     part of the background rather than as an action. Same ladder,
+     hue pulled almost all the way out. */
+  --color-ink-950: #08090a;
+  --color-ink-900: #0c0e0f;
+  --color-ink-850: #111315;
+  --color-ink-800: #16191b;
+  --color-ink-750: #1b1f22;
+  --color-ink-700: #202427;
+  --color-ink-600: #2c3134;
+  --color-ink-500: #3b4145;
+
+  /* --- brand: the only hue on the site --- */
+  --color-brand-400: #4bf5b4;
+  --color-brand-500: #00d68f;
+  --color-brand-600: #00b479;
+  --color-brand-700: #008a5c;
+  --color-brand-950: #04211a;
+
+  /* --- text ---------------------------------------------------
+     Contrast on #08090a: fg 18.1:1, muted 8.6:1, faint 4.7:1.
+     Faint is for 18px and up only. */
+  --color-fg: #f7f8f8;
+  --color-fg-muted: #a2a8ac;
+  --color-fg-faint: #6d7377;
+
+  /* --- status --- */
+  --color-warn: #f5a524;
+  --color-danger: #f04438;
+
+  /* --- type ---------------------------------------------------
+     One family, two cuts. Geist holds a 5rem headline and a 17px
+     paragraph in the same voice, which is what a two face pairing
+     was being asked to fake. Geist Mono carries every figure:
+     prices, dates, plate numbers, ledger row numbers. */
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* --- type scale ---------------------------------------------
+     Four steps, no more. TRAC runs its whole homepage on three.
+     Line height tightens as size grows, which is the single thing
+     separating a set headline from a scaled-up paragraph. */
+  --text-display: clamp(2.75rem, 6.5vw, 5rem);
+  --text-display--line-height: 0.99;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 700;
+
+  --text-headline: clamp(2rem, 4vw, 3.25rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.035em;
+  --text-headline--font-weight: 700;
+
+  --text-title: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
+
+  --text-lede: clamp(1.0625rem, 1.15vw, 1.1875rem);
+  --text-lede--line-height: 1.6;
+
+  /* Row heading. Sits between title and headline, for list rows that
+     carry the weight a card used to carry. */
+  --text-row: clamp(1.5rem, 2.6vw, 2.125rem);
+  --text-row--line-height: 1.12;
+  --text-row--letter-spacing: -0.025em;
+  --text-row--font-weight: 600;
+
+  /* Body. Replaces text-sm everywhere a visitor is asked to read a
+     sentence rather than scan a label. 14px was never enough. */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+
+  /* --- radii: TRAC runs 8 / 12 / 16 --- */
+  --radius-card: 16px;
+  --radius-field: 12px;
+  --radius-chip: 999px;
+
+  /* --- section rhythm --- */
+  --spacing-section: 7rem;
+  --spacing-section-lg: 10rem;
+
+  /* --- easing --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+    @apply font-sans;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    @apply bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Tabular figures everywhere money, dates or counts appear, so a
+     price column does not shuffle sideways as the digits change. */
+  .tnum,
+  table,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink-950); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-700);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink-950);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-600); }
+
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Eyebrow label. Plain letter-spaced text, never a pill, and now
+     muted rather than emerald: colour is for buttons and links, so
+     spending it on a label above every section devalues it. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-fg-faint);
+  }
+
+  /* Page container. One source of truth for gutters. */
+  .shell {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 78rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) { .shell { padding-inline: 2rem; } }
+  @media (min-width: 1280px) { .shell { padding-inline: 2.5rem; } }
+
+  /* Card. Flat, hairline bordered, no glass, no shadow stack. */
+  .card {
+    background-color: var(--color-ink-850);
+    border: 1px solid var(--color-ink-700);
+    border-radius: var(--radius-card);
+  }
+
+  .card-hover {
+    transition:
+      border-color 240ms var(--ease-out-quint),
+      background-color 240ms var(--ease-out-quint);
+  }
+  .card-hover:hover {
+    border-color: var(--color-ink-600);
+    background-color: var(--color-ink-800);
+  }
+
+  /* Hairline divider that fades at both ends. */
+  .rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-ink-700) 15%,
+      var(--color-ink-700) 85%,
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  /* Softens the left and right ends of a horizontal marquee into the
+     page ground, so cards leave the frame instead of being cut off. */
+  .edge-fade-x {
+    -webkit-mask-image: linear-gradient(
+      90deg, transparent, #000 12%, #000 88%, transparent
+    );
+    mask-image: linear-gradient(
+      90deg, transparent, #000 12%, #000 88%, transparent
+    );
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Hero photograph settling on first paint. Kept in CSS so the first
+   screen never depends on the motion runtime having booted, and so the
+   reduced motion block above lands it on its resting scale. */
+@keyframes hero-settle {
+  from { transform: scale(1.14); }
+  to   { transform: scale(1.02); }
+}
+
+.hero-settle {
+  transform: scale(1.02);
+  animation: hero-settle 2.5s var(--ease-out-expo) both;
+}
+
+/* Anything the motion layer reveals starts hidden only once JS is
+   confirmed running, so crawlers and no-JS visitors still get text. */
+.js [data-reveal] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@theme inline {
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ------------------------------------------------------------------
+   shadcn tokens mapped onto the U-Move palette.
+
+   The site is dark only, so `:root` already carries the dark values.
+   `.dark` repeats them so any shadcn component keying off the class
+   still resolves, and so an admin light mode can be added later by
+   giving `:root` a light set without touching a single component.
+
+   Emerald at #00d68f is 11.4:1 on the page ground, so it is safe for
+   text and icons at any size. On light surfaces use brand-700.
+   ------------------------------------------------------------------ */
+
+:root {
+  --background: #08090a;
+  --foreground: #f7f8f8;
+
+  --card: #111315;
+  --card-foreground: #f7f8f8;
+
+  --popover: #16191b;
+  --popover-foreground: #f7f8f8;
+
+  --primary: #00d68f;
+  --primary-foreground: #04140e;
+
+  --secondary: #1b1f22;
+  --secondary-foreground: #f7f8f8;
+
+  --muted: #16191b;
+  --muted-foreground: #a2a8ac;
+
+  --accent: #1b1f22;
+  --accent-foreground: #f7f8f8;
+
+  --destructive: #f04438;
+  --destructive-foreground: #fff5f4;
+
+  --border: #202427;
+  --input: #202427;
+  --ring: #00d68f;
+
+  /* Emerald ramp plus two greys, so a chart never needs a second hue
+     family and never reaches for blue or violet. */
+  --chart-1: #00d68f;
+  --chart-2: #4bf5b4;
+  --chart-3: #00b479;
+  --chart-4: #a2a8ac;
+  --chart-5: #3b4145;
+
+  --radius: 0.75rem;
+
+  --sidebar: #0c0e0f;
+  --sidebar-foreground: #f7f8f8;
+  --sidebar-primary: #00d68f;
+  --sidebar-primary-foreground: #04140e;
+  --sidebar-accent: #1b1f22;
+  --sidebar-accent-foreground: #f7f8f8;
+  --sidebar-border: #202427;
+  --sidebar-ring: #00d68f;
+}
+
+.dark {
+  --background: #08090a;
+  --foreground: #f7f8f8;
+  --card: #111315;
+  --card-foreground: #f7f8f8;
+  --popover: #16191b;
+  --popover-foreground: #f7f8f8;
+  --primary: #00d68f;
+  --primary-foreground: #04140e;
+  --secondary: #1b1f22;
+  --secondary-foreground: #f7f8f8;
+  --muted: #16191b;
+  --muted-foreground: #a2a8ac;
+  --accent: #1b1f22;
+  --accent-foreground: #f7f8f8;
+  --destructive: #f04438;
+  --destructive-foreground: #fff5f4;
+  --border: #202427;
+  --input: #202427;
+  --ring: #00d68f;
+  --chart-1: #00d68f;
+  --chart-2: #4bf5b4;
+  --chart-3: #00b479;
+  --chart-4: #a2a8ac;
+  --chart-5: #3b4145;
+  --sidebar: #0c0e0f;
+  --sidebar-foreground: #f7f8f8;
+  --sidebar-primary: #00d68f;
+  --sidebar-primary-foreground: #04140e;
+  --sidebar-accent: #1b1f22;
+  --sidebar-accent-foreground: #f7f8f8;
+  --sidebar-border: #202427;
+  --sidebar-ring: #00d68f;
 }
