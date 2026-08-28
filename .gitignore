@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# The template carries no secrets and is the only record of which
+# variables the app needs, so it has to reach the repository.
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +42,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documentation & agents
+AGENTS.md
+PRD-UMove-v2.md
+.claude/
+CLAUDE.md
+docs/superpowers/
+
+
