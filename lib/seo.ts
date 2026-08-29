@@ -10,8 +10,21 @@ import type { Locale } from "@/lib/i18n";
 import type { FaqItem } from "@/lib/content/faq";
 import type { Vehicle } from "@/lib/types";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://umove.id";
+function getSiteUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelUrl =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+
+  const rawUrl =
+    envUrl || (vercelUrl ? `https://${vercelUrl}` : "") || "https://umove.id";
+
+  if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
+    return rawUrl;
+  }
+  return `https://${rawUrl}`;
+}
+
+export const SITE_URL = getSiteUrl();
 
 export function localBusinessSchema() {
   return {
