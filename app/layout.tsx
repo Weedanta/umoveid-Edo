@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { MotionRoot } from "@/components/motion/motion-root";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 /* One family for the whole site. Geist was drawn for screens at both
@@ -22,7 +23,6 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://umove.id";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
