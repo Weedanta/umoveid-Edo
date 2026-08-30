@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion/reveal";
 
 interface SectionHeadingProps {
-  eyebrow: string;
   title: string;
   /** Second line, rendered muted. Gives the headline its two-beat rhythm. */
   subtitle?: string;
@@ -14,17 +13,20 @@ interface SectionHeadingProps {
 /**
  * The heading block every section on the site uses.
  *
- * Three parts in a fixed order: a spaced-out eyebrow label, a short
- * headline ending in a full stop, and an optional muted second line.
- * Keeping it in one component is what stops fourteen sections from
- * drifting into fourteen slightly different heading treatments.
+ * A short headline ending in a full stop, an optional muted second
+ * line, and an optional lede. Keeping it in one component is what stops
+ * fourteen sections from drifting into fourteen slightly different
+ * heading treatments.
+ *
+ * There is no label above the headline. A section that needs one word
+ * of category text stacked over its own title is a section whose title
+ * is not doing its job.
  *
  * The sizes come from the shared type scale rather than a stack of
  * responsive text utilities, so a change to the scale moves every
  * section heading on the site at once.
  */
 export function SectionHeading({
-  eyebrow,
   title,
   subtitle,
   lede,
@@ -39,8 +41,7 @@ export function SectionHeading({
         className,
       )}
     >
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="font-display text-headline mt-5">
+      <h2 className="font-display text-headline">
         {title}
         {subtitle && (
           <>

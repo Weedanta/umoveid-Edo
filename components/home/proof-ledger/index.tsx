@@ -73,7 +73,6 @@ export function ProofLedger({ locale }: { locale: Locale }) {
     <section className="py-section lg:py-section-lg">
       <div className="shell">
         <SectionHeading
-          eyebrow={t(locale, { en: "Why U-Move", id: "Kenapa U-Move" })}
           title={t(locale, { en: "Six promises.", id: "Enam janji." })}
           subtitle={t(locale, {
             en: "Every one of them is checkable.",

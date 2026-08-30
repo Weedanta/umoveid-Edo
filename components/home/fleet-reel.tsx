@@ -81,7 +81,6 @@ export function FleetReel({
       <div className="py-section lg:py-section-lg lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0">
         <div className="shell flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow={t(locale, { en: "Our fleet", id: "Armada kami" })}
             title={t(locale, { en: "Five cars.", id: "Lima mobil." })}
             subtitle={t(locale, {
               en: "Each one chosen for a different trip.",

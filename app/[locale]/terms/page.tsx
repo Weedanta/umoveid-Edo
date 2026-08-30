@@ -436,7 +436,6 @@ export default async function TermsPage({ params }: PageProps<"/[locale]/terms">
           { label: t(lang, { en: "Home", id: "Beranda" }), path: href(lang, "/") },
           { label: t(lang, { en: "Terms of rental", id: "Ketentuan sewa" }) },
         ]}
-        eyebrow={t(lang, { en: "Legal", id: "Legal" })}
         title={t(lang, {
           en: "Terms of rental, written to be read.",
           id: "Ketentuan sewa, ditulis untuk dibaca.",

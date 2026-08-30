@@ -95,7 +95,6 @@ export default async function VehiclePage({
           { label: t(lang, { en: "Fleet", id: "Armada" }), path: href(lang, "/fleet") },
           { label: name },
         ]}
-        eyebrow={vehicle.year.toString()}
         title={name}
         lede={t(lang, { en: vehicle.highlight_en, id: vehicle.highlight_id })}
       />

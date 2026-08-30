@@ -55,7 +55,6 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           { label: t(lang, { en: "Home", id: "Beranda" }), path: href(lang, "/") },
           { label: t(lang, { en: "Contact", id: "Kontak" }) },
         ]}
-        eyebrow={t(lang, { en: "Contact", id: "Kontak" })}
         title={t(lang, {
           en: "One number, answered by a person.",
           id: "Satu nomor, dijawab oleh manusia.",
@@ -145,7 +144,6 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
-              eyebrow={t(lang, { en: "Send a brief", id: "Kirim ringkasan" })}
               title={t(lang, {
                 en: "Or write it down here.",
                 id: "Atau tuliskan di sini.",

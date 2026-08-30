@@ -99,7 +99,6 @@ export default async function ServicePage({
           { label: t(lang, chrome.nav.services) },
           { label: serviceName },
         ]}
-        eyebrow={t(lang, content.eyebrow)}
         title={t(lang, content.title)}
         lede={t(lang, content.lede)}
       />
@@ -134,7 +133,6 @@ export default async function ServicePage({
       <section className="border-t py-section">
         <div className="shell">
           <SectionHeading
-            eyebrow={t(lang, { en: "The rate", id: "Tarifnya" })}
             title={t(lang, {
               en: "What the number covers.",
               id: "Apa yang ditanggung angkanya.",
@@ -163,7 +161,6 @@ export default async function ServicePage({
       <section className="border-t py-section">
         <div className="shell">
           <SectionHeading
-            eyebrow={t(lang, { en: "Step by step", id: "Langkah demi langkah" })}
             title={t(lang, {
               en: "Four steps, start to keys.",
               id: "Empat langkah, dari awal sampai kunci.",
@@ -194,7 +191,6 @@ export default async function ServicePage({
           <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
               <SectionHeading
-                eyebrow={t(lang, { en: "Request a quote", id: "Minta penawaran" })}
                 title={t(lang, {
                   en: "Tell us the shape of it.",
                   id: "Ceritakan bentuk kebutuhannya.",
@@ -248,7 +244,6 @@ async function ServiceDetail({
     const zones = await getDeliveryZones();
     return (
       <Section
-        eyebrow={t(locale, { en: "Zone fares", id: "Tarif zona" })}
         title={t(locale, {
           en: "Every area, every number.",
           id: "Setiap area, setiap angka.",
@@ -267,7 +262,6 @@ async function ServiceDetail({
     const drivers = await getDrivers();
     return (
       <Section
-        eyebrow={t(locale, { en: "The roster", id: "Daftar sopir" })}
         title={t(locale, {
           en: "Four drivers, named.",
           id: "Empat sopir, dengan nama.",
@@ -299,7 +293,6 @@ async function ServiceDetail({
 
     return (
       <Section
-        eyebrow={t(locale, { en: "Rate card", id: "Daftar tarif" })}
         title={
           monthly
             ? t(locale, {
@@ -345,7 +338,6 @@ async function ServiceDetail({
     if (!content?.packages) return null;
     return (
       <Section
-        eyebrow={t(locale, { en: "The routes", id: "Rutenya" })}
         title={t(locale, {
           en: "Four days worth planning around.",
           id: "Empat hari yang layak direncanakan.",
@@ -368,7 +360,6 @@ async function ServiceDetail({
     ]);
     return (
       <Section
-        eyebrow={t(locale, { en: "The fleet behind it", id: "Armada di baliknya" })}
         title={t(locale, {
           en: "Ten vehicles, eighty-four seats.",
           id: "Sepuluh kendaraan, delapan puluh empat kursi.",
@@ -396,12 +387,10 @@ async function ServiceDetail({
 
 /** Section shell used by every service-specific block. */
 function Section({
-  eyebrow,
   title,
   lede,
   children,
 }: {
-  eyebrow: string;
   title: string;
   lede: string;
   children: React.ReactNode;
@@ -409,7 +398,7 @@ function Section({
   return (
     <section className="border-t py-section">
       <div className="shell">
-        <SectionHeading eyebrow={eyebrow} title={title} lede={lede} />
+        <SectionHeading title={title} lede={lede} />
         <Reveal className="mt-10">{children}</Reveal>
       </div>
     </section>

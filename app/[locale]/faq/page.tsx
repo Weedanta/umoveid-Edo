@@ -50,7 +50,6 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
           { label: t(lang, { en: "Home", id: "Beranda" }), path: href(lang, "/") },
           { label: t(lang, { en: "FAQ", id: "Tanya Jawab" }) },
         ]}
-        eyebrow={t(lang, { en: "Questions", id: "Pertanyaan" })}
         title={t(lang, {
           en: "Everything guests ask, and the honest answer to each.",
           id: "Semua yang ditanyakan tamu, dan jawaban jujurnya.",

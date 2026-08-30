@@ -371,7 +371,6 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
           { label: t(lang, { en: "Home", id: "Beranda" }), path: href(lang, "/") },
           { label: t(lang, { en: "Privacy policy", id: "Kebijakan privasi" }) },
         ]}
-        eyebrow={t(lang, { en: "Legal", id: "Legal" })}
         title={t(lang, {
           en: "What we collect, why, and when it gets deleted.",
           id: "Apa yang kami kumpulkan, untuk apa, dan kapan dihapus.",

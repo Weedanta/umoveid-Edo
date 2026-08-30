@@ -28,7 +28,6 @@ export function AirportTransferBlock({
       <div className="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <SectionHeading
-            eyebrow="Ngurah Rai"
             title={t(locale, {
               en: "One fare, agreed before you land.",
               id: "Satu tarif, disepakati sebelum mendarat.",
