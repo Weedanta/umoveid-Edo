@@ -153,7 +153,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           { label: t(lang, { en: "Home", id: "Beranda" }), path: href(lang, "/") },
           { label: t(lang, { en: "About", id: "Tentang" }) },
         ]}
-        eyebrow="Travel · Rental · Experience"
         title={t(lang, {
           en: "A small fleet, run properly, in one island.",
           id: "Armada kecil, dikelola dengan benar, di satu pulau.",
@@ -190,7 +189,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow={t(lang, { en: "Why we exist", id: "Kenapa kami ada" })}
               title={t(lang, {
                 en: "Bali rental had one problem worth fixing.",
                 id: "Sewa mobil Bali punya satu masalah yang layak dibereskan.",
@@ -238,7 +236,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="border-t py-section">
         <div className="shell">
           <SectionHeading
-            eyebrow={t(lang, { en: "What we hold to", id: "Yang kami pegang" })}
             title={t(lang, {
               en: "Six claims, and what makes each one true.",
               id: "Enam janji, dan apa yang membuatnya benar.",
@@ -269,7 +266,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="border-t py-section">
         <div className="shell">
           <SectionHeading
-            eyebrow={t(lang, { en: "The people", id: "Orang-orangnya" })}
             title={t(lang, {
               en: "The drivers are the product.",
               id: "Sopir adalah produknya.",
@@ -288,7 +284,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="border-t py-section">
         <div className="shell">
           <SectionHeading
-            eyebrow={t(lang, { en: "Compliance", id: "Kepatuhan" })}
             title={t(lang, {
               en: "Licensed, insured and taxed for this work.",
               id: "Berizin, terasuransi, dan tercatat pajak untuk pekerjaan ini.",

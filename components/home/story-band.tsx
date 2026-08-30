@@ -28,10 +28,7 @@ export function StoryBand({ locale }: { locale: Locale }) {
       </div>
 
       <Reveal className="shell relative text-center">
-        <p className="eyebrow">
-          {t(locale, { en: "The point of it", id: "Inti dari semuanya" })}
-        </p>
-        <p className="font-display text-headline mx-auto mt-6 max-w-4xl">
+        <p className="font-display text-headline mx-auto max-w-4xl">
           {t(locale, {
             en: "You came here for the island, not for the parking.",
             id: "Anda datang untuk pulaunya, bukan untuk urusan parkirnya.",

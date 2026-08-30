@@ -161,10 +161,7 @@ function SearchShell({
   return (
     <section className="pt-28 pb-section lg:pt-36 lg:pb-section-lg">
       <div className="shell">
-        <p className="eyebrow">
-          {t(locale, { en: "Availability", id: "Ketersediaan" })}
-        </p>
-        <h1 className="font-display text-headline mt-3">
+        <h1 className="font-display text-headline">
           {t(locale, { en: "What is actually free.", id: "Yang benar-benar kosong." })}
         </h1>
         {summary}

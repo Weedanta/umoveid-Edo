@@ -17,14 +17,12 @@ export interface Crumb {
  * instead of each one guessing at its own.
  */
 export function PageHeader({
-  eyebrow,
   title,
   lede,
   crumbs,
   children,
   className,
 }: {
-  eyebrow: string;
   title: string;
   lede?: string;
   crumbs?: Crumb[];
@@ -61,15 +59,14 @@ export function PageHeader({
           </Reveal>
         )}
 
-        <Reveal from="none" className="mt-6">
-          <p className="eyebrow">{eyebrow}</p>
-        </Reveal>
-
         <SplitHeadline
           immediate
           delay={0.1}
           text={title}
-          className="font-display text-headline mt-4 max-w-3xl"
+          className={cn(
+            "font-display text-headline max-w-3xl",
+            crumbs && crumbs.length > 0 && "mt-6",
+          )}
         />
 
         {lede && (

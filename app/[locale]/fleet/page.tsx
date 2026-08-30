@@ -39,7 +39,6 @@ export default async function FleetPage({ params }: PageProps<"/[locale]/fleet">
           { label: t(locale, { en: "Home", id: "Beranda" }), path: href(locale, "/") },
           { label: t(locale, { en: "Fleet", id: "Armada" }) },
         ]}
-        eyebrow={t(locale, { en: "Our fleet", id: "Armada kami" })}
         title={t(locale, {
           en: "Five cars, and the reason for each one.",
           id: "Lima mobil, dan alasan di balik masing-masing.",

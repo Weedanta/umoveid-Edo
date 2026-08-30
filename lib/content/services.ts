@@ -73,7 +73,6 @@ export interface ServiceCta {
 
 export interface ServiceContent {
   slug: ServiceSlug;
-  eyebrow: Copy;
   title: Copy;
   lede: Copy;
   meta: { title: Copy; description: Copy };
@@ -107,7 +106,6 @@ export const RFQ_SERVICES: Partial<
 
 const carRental: ServiceContent = {
   slug: "car-rental",
-  eyebrow: { en: "Car rental", id: "Sewa mobil" },
   title: {
     en: "Two ways to take a car: with our driver, or on your own licence.",
     id: "Dua cara membawa mobil: bersama sopir kami, atau dengan SIM Anda sendiri.",
@@ -323,7 +321,6 @@ const carRental: ServiceContent = {
 
 const airportTransfer: ServiceContent = {
   slug: "airport-transfer",
-  eyebrow: { en: "Ngurah Rai transfer", id: "Antar-jemput Ngurah Rai" },
   title: {
     en: "One fixed fare, and a driver already inside the terminal.",
     id: "Satu tarif tetap, dan sopir yang sudah berada di dalam terminal.",
@@ -492,7 +489,6 @@ const airportTransfer: ServiceContent = {
 
 const privateDriver: ServiceContent = {
   slug: "private-driver",
-  eyebrow: { en: "Private driver", id: "Sopir pribadi" },
   title: {
     en: "A driver for the day, who has already done the road.",
     id: "Sopir untuk sehari, yang sudah pernah melewati jalannya.",
@@ -664,7 +660,6 @@ const privateDriver: ServiceContent = {
 
 const tourPackage: ServiceContent = {
   slug: "tour-package",
-  eyebrow: { en: "Tour packages", id: "Paket tur" },
   title: {
     en: "Four routes we have run often enough to time properly.",
     id: "Empat rute yang sudah cukup sering kami jalani untuk bisa dihitung waktunya.",
@@ -919,7 +914,6 @@ const tourPackage: ServiceContent = {
 
 const corporateTravel: ServiceContent = {
   slug: "corporate-travel",
-  eyebrow: { en: "Corporate travel", id: "Perjalanan korporat" },
   title: {
     en: "Transport that is in position before the delegates land.",
     id: "Transportasi yang sudah siap sebelum delegasinya mendarat.",
@@ -1081,7 +1075,6 @@ const corporateTravel: ServiceContent = {
 
 const longTermRental: ServiceContent = {
   slug: "long-term-rental",
-  eyebrow: { en: "Long-term rental", id: "Sewa jangka panjang" },
   title: {
     en: "A month or a year, at a rate that stops behaving like a daily one.",
     id: "Sebulan atau setahun, dengan tarif yang berhenti berperilaku seperti harian.",

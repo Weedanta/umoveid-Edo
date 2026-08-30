@@ -63,10 +63,7 @@ export default async function BookingPage({
   return (
     <section className="pt-28 pb-section lg:pt-36 lg:pb-section-lg">
       <div className="shell">
-        <p className="eyebrow">
-          {t(lang, { en: "Booking", id: "Pemesanan" })}
-        </p>
-        <h1 className="font-display text-headline mt-3">
+        <h1 className="font-display text-headline">
           {vehicle.brand} {vehicle.model}
         </h1>
         <p className="text-muted-foreground mt-3 max-w-2xl">

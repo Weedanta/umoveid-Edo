@@ -171,9 +171,13 @@
 }
 
 @layer components {
-  /* Eyebrow label. Plain letter-spaced text, never a pill, and now
-     muted rather than emerald: colour is for buttons and links, so
-     spending it on a label above every section devalues it. */
+  /* Small letter-spaced marker. It used to sit above every section
+     headline as a one-word category label, which is the tell of a page
+     assembled from a template rather than written. Those are gone; what
+     is left is the handful of places the mark carries information a
+     reader needs — step and clause numbers, and the contents label on a
+     legal page. Never a pill, and muted rather than emerald, because
+     colour belongs to things you can click. */
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.6875rem;

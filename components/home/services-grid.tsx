@@ -54,7 +54,6 @@ export function ServicesGrid({ locale }: { locale: Locale }) {
     <section className="border-y py-section lg:py-section-lg">
       <div className="shell">
         <SectionHeading
-          eyebrow={t(locale, { en: "What we do", id: "Yang kami kerjakan" })}
           title={t(locale, { en: "Six ways to move.", id: "Enam cara bergerak." })}
           lede={t(locale, {
             en: "Four can be booked straight from this site. Corporate and long-term go through a quote, because the terms are negotiated rather than listed.",

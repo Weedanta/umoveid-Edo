@@ -23,7 +23,6 @@ export function FaqSection({
   locale,
   items,
   showAllLink = true,
-  eyebrow,
   title,
   lede,
 }: {
@@ -33,7 +32,6 @@ export function FaqSection({
   /* The heading is overridable because the same accordion serves the
      homepage summary, the full /faq page and each service page, and
      "the five things guests ask" is only true on the first of those. */
-  eyebrow?: string;
   title?: string;
   lede?: string;
 }) {
@@ -42,7 +40,6 @@ export function FaqSection({
       <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
-            eyebrow={eyebrow ?? t(locale, { en: "Questions", id: "Pertanyaan" })}
             title={
               title ??
               t(locale, {

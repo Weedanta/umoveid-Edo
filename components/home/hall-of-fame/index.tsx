@@ -34,10 +34,7 @@ export function HallOfFame({
   return (
     <section className="border-border relative overflow-hidden border-y py-section lg:py-section-lg">
       <Reveal className="shell relative z-40 text-center">
-        <p className="eyebrow">
-          {t(locale, { en: "Guest reviews", id: "Ulasan tamu" })}
-        </p>
-        <h2 className="font-display text-headline mx-auto mt-5 max-w-3xl">
+        <h2 className="font-display text-headline mx-auto max-w-3xl">
           {t(locale, {
             en: "Sixty trips, sixty verdicts.",
             id: "Enam puluh perjalanan, enam puluh penilaian.",
