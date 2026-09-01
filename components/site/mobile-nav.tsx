@@ -182,7 +182,7 @@ export function MobileMenuPanel({
                 aria-current={code === locale ? "true" : undefined}
                 aria-label={languageNames[code]}
                 className={cn(
-                  "flex h-9 items-center rounded-full px-3 text-xs font-semibold tracking-wide uppercase transition-colors",
+                  "flex h-11 min-w-11 items-center justify-center rounded-full px-3.5 text-xs font-semibold tracking-wide uppercase transition-colors",
                   code === locale ? "bg-ink-800 text-fg" : "text-fg-faint",
                 )}
               >

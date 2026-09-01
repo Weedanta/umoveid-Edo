@@ -1,6 +1,10 @@
 import Image from "next/image";
 import { CircleAlert } from "lucide-react";
 import { UnitStatusPill } from "@/components/admin/unit-status-pill";
+import {
+  ResponsiveTable,
+  type TableColumn,
+} from "@/components/ui/responsive-table";
 import { fmtDate } from "@/lib/dates";
 import { idr } from "@/lib/utils";
 import type { VehicleUnit, Vehicle } from "@/lib/types";
@@ -32,6 +36,56 @@ export function FleetModelCard({
 }) {
   const active = units.filter((u) => u.status === "active").length;
 
+  const columns: TableColumn<VehicleUnit>[] = [
+    {
+      key: "plate",
+      primary: true,
+      header: "Plate",
+      cell: (unit) => (
+        <>
+          <span className="tnum">{unit.plate_number}</span>
+          <span className="text-muted-foreground block text-[11px] font-normal">
+            {unit.color}
+          </span>
+        </>
+      ),
+    },
+    {
+      key: "status",
+      header: "Status",
+      cell: (unit) => <UnitStatusPill status={unit.status} />,
+    },
+    {
+      key: "odometer",
+      align: "right",
+      header: "Odometer",
+      cell: (unit) => (
+        <span className="text-muted-foreground">
+          {unit.odometer_km.toLocaleString("id-ID")} km
+        </span>
+      ),
+    },
+    {
+      key: "service",
+      align: "right",
+      header: "Service due",
+      cell: (unit) => (
+        <span
+          className={
+            dueSoon(unit.service_due_date)
+              ? "text-warn inline-flex items-center gap-1 font-medium"
+              : "text-muted-foreground"
+          }
+        >
+          {dueSoon(unit.service_due_date) && (
+            <CircleAlert className="size-3.5" aria-hidden />
+          )}
+          {fmtDate(unit.service_due_date, "en")}
+        </span>
+      ),
+    },
+  ];
+
   return (
     <article className="card overflow-hidden">
       <header className="flex items-center gap-4 border-b p-4">
@@ -61,51 +115,18 @@ export function FleetModelCard({
         )}
       </header>
 
-      <table className="w-full text-sm">
-        <caption className="sr-only">
-          Physical units of the {vehicle.brand} {vehicle.model}
-        </caption>
-        <thead>
-          <tr className="text-muted-foreground text-[10px] tracking-[0.12em] uppercase">
-            <th scope="col" className="px-4 py-2 text-left font-semibold">Plate</th>
-            <th scope="col" className="px-2 py-2 text-left font-semibold">Status</th>
-            <th scope="col" className="px-2 py-2 text-right font-semibold">Odometer</th>
-            <th scope="col" className="px-4 py-2 text-right font-semibold">Service due</th>
-          </tr>
-        </thead>
-        <tbody>
-          {units.map((unit) => (
-            <tr key={unit.id} className="hover:bg-secondary/40 border-t transition-colors">
-              <th scope="row" className="tnum px-4 py-2.5 text-left font-semibold">
-                {unit.plate_number}
-                <span className="text-muted-foreground block text-[11px] font-normal">
-                  {unit.color}
-                </span>
-              </th>
-              <td className="px-2 py-2.5">
-                <UnitStatusPill status={unit.status} />
-              </td>
-              <td className="tnum text-muted-foreground px-2 py-2.5 text-right">
-                {unit.odometer_km.toLocaleString("id-ID")} km
-              </td>
-              <td className="tnum px-4 py-2.5 text-right">
-                <span
-                  className={
-                    dueSoon(unit.service_due_date)
-                      ? "text-warn inline-flex items-center gap-1 font-medium"
-                      : "text-muted-foreground"
-                  }
-                >
-                  {dueSoon(unit.service_due_date) && (
-                    <CircleAlert className="size-3.5" aria-hidden />
-                  )}
-                  {fmtDate(unit.service_due_date, "en")}
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* One row per number plate. Four columns squeeze a plate down to
+          three wrapped lines on a phone, and PRD 9 has this panel being
+          used from a phone at the airport, so below `md` each unit
+          becomes a block instead. */}
+      <ResponsiveTable
+        caption={`Physical units of the ${vehicle.brand} ${vehicle.model}`}
+        columns={columns}
+        rows={units}
+        rowKey={(unit) => unit.id}
+        className="rounded-none border-0 bg-transparent"
+      />
+
     </article>
   );
 }

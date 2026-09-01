@@ -288,19 +288,19 @@ insert into addons (id, name_en, name_id, note_en, note_id, price_type, price, i
 
 insert into drivers (id, full_name, languages, years_experience, daily_rate, active, photo_url, bio_en, bio_id) values
   ('66666666-0000-0000-0000-000000000001', 'I Wayan Sudarma', array['id','en'], 12, 450000, true,
-   'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=1600',
+   '/drivers/wayan.jpg',
    'Twelve years driving guests around Bali, most of them families. Knows which Ubud road floods in February and which one does not.',
    'Dua belas tahun mengantar tamu keliling Bali, sebagian besar keluarga. Hafal jalan Ubud mana yang banjir di bulan Februari dan mana yang tidak.'),
   ('66666666-0000-0000-0000-000000000002', 'Komang Aditya', array['id','en','ja'], 8, 500000, true,
-   'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=1600',
+   '/drivers/komang.jpg',
    'Speaks conversational Japanese after six years with a Tokyo tour operator. Handles airport runs at any hour without complaint.',
    'Bisa berbahasa Jepang percakapan setelah enam tahun bersama operator tur Tokyo. Menangani antar-jemput bandara jam berapa pun tanpa mengeluh.'),
   ('66666666-0000-0000-0000-000000000003', 'Putu Ariawan', array['id','en'], 15, 475000, true,
-   'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=1600',
+   '/drivers/putu.jpg',
    'Fifteen years, mostly corporate groups and Hiace convoys. The one dispatched when a MICE schedule cannot slip.',
    'Lima belas tahun, kebanyakan rombongan korporat dan konvoi Hiace. Orang yang dikirim saat jadwal MICE tidak boleh meleset.'),
   ('66666666-0000-0000-0000-000000000004', 'Gede Mahendra', array['id','en'], 6, 425000, true,
-   'https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&q=80&w=1600',
+   '/drivers/gede.jpg',
    'A photographer before he was a driver, so he knows where the light is good at six in the morning and will stop for it.',
    'Dulu fotografer sebelum jadi sopir, jadi dia tahu di mana cahaya bagus pukul enam pagi dan mau berhenti untuk itu.');
 

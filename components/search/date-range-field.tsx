@@ -4,11 +4,20 @@ import { useState } from "react";
 import { ArrowRight, CalendarRange } from "lucide-react";
 import type { CalendarDate } from "@internationalized/date";
 import type { DateValue } from "react-aria-components";
+import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import {
   Select,
   SelectContent,
@@ -25,6 +34,7 @@ import {
 } from "@/lib/aria-date";
 import { fmtDate } from "@/lib/dates";
 import { t, type Locale } from "@/lib/i18n";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 
 const HOURS = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0"));
@@ -38,18 +48,27 @@ interface DateRangeFieldProps {
   /** Days with nothing left, as `yyyy-MM-dd`. Struck through in the grid. */
   unavailable?: ReadonlySet<string>;
   className?: string;
+  /** Overrides the "Dates" caption above the trigger. */
+  label?: string;
 }
 
 /**
- * One field for the whole rental window.
+ * One field for the whole rental window. The only date control on the
+ * site: search, the fleet quote builder and booking step one all use it.
  *
- * This replaces the pair of `datetime-local` inputs the widget used to
+ * This replaces the pairs of `datetime-local` inputs the site used to
  * carry. Those handed the entire interaction to the browser, which meant
  * a different picker on every platform, no way to show a fully booked
  * day, and no way to show the visitor what they were being charged for.
  *
  * Collapsing both ends into one control also makes the day count
  * visible while choosing, which is the number the price is built from.
+ *
+ * On a phone the panel is a bottom sheet rather than a popover. A
+ * popover anchors to its trigger and sizes to its content, which on a
+ * 390px screen puts half the calendar past the right edge — the hour
+ * pickers were being cut off mid-word. A sheet is the width of the
+ * device by construction, so nothing can fall outside it.
  */
 export function DateRangeField({
   locale,
@@ -58,8 +77,10 @@ export function DateRangeField({
   onChange,
   unavailable,
   className,
+  label,
 }: DateRangeFieldProps) {
   const [open, setOpen] = useState(false);
+  const wide = useMediaQuery("(min-width: 768px)");
 
   const start = splitWitaInput(from);
   const end = splitWitaInput(to);
@@ -80,66 +101,103 @@ export function DateRangeField({
     });
   }
 
+  const trigger = (
+    <button
+      type="button"
+      className={cn(
+        "hover:bg-accent/40 data-[state=open]:bg-accent/40 group/dates w-full rounded-xl px-3.5 py-2 text-left transition-colors",
+        className,
+      )}
+    >
+      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">
+        <CalendarRange className="text-primary size-3.5" aria-hidden />
+        {label ?? t(locale, { en: "Dates", id: "Tanggal" })}
+      </span>
+
+      <span className="mt-1 flex h-9 items-center gap-2.5 text-sm">
+        <Edge date={start.date} hour={start.hour} locale={locale} />
+        <ArrowRight
+          className="text-muted-foreground size-3.5 shrink-0"
+          aria-hidden
+        />
+        <Edge date={end.date} hour={end.hour} locale={locale} />
+        <span className="text-muted-foreground ml-auto shrink-0 text-xs">
+          {nights} {t(locale, { en: "days", id: "hari" })}
+        </span>
+      </span>
+    </button>
+  );
+
+  const calendar = (
+    <RangeCalendar
+      locale={locale}
+      minValue={witaToday()}
+      value={{ start: start.date, end: end.date }}
+      onChange={setRange}
+      isDateUnavailable={
+        unavailable ? (date) => unavailable.has(date.toString()) : undefined
+      }
+    />
+  );
+
+  const hours = (
+    <div className="border-border mt-5 grid grid-cols-2 gap-3 border-t pt-5 md:flex md:flex-wrap md:items-end md:gap-4">
+      <HourPicker
+        label={t(locale, { en: "Pick-up time", id: "Jam ambil" })}
+        value={start.hour}
+        onChange={(h) => setHour("from", h)}
+      />
+      <HourPicker
+        label={t(locale, { en: "Return time", id: "Jam kembali" })}
+        value={end.hour}
+        onChange={(h) => setHour("to", h)}
+      />
+      <p className="text-muted-foreground col-span-2 text-xs md:ml-auto md:pb-2">
+        {t(locale, {
+          en: "All times are Bali local time.",
+          id: "Semua waktu mengikuti waktu Bali.",
+        })}
+      </p>
+    </div>
+  );
+
+  /* --- phones: a bottom sheet --- */
+  if (!wide) {
+    return (
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>{trigger}</SheetTrigger>
+        <SheetContent
+          side="bottom"
+          showCloseButton={false}
+          className="max-h-[90dvh] gap-0 overflow-y-auto rounded-t-2xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+        >
+          <SheetHeader className="px-0 pt-1 pb-4">
+            <SheetTitle>
+              {t(locale, { en: "Choose your dates", id: "Pilih tanggal" })}
+            </SheetTitle>
+          </SheetHeader>
+
+          {calendar}
+          {hours}
+
+          <SheetClose asChild>
+            <Button size="lg" className="mt-5 h-12 w-full">
+              {t(locale, { en: "Done", id: "Selesai" })} &middot; {nights}{" "}
+              {t(locale, { en: "days", id: "hari" })}
+            </Button>
+          </SheetClose>
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
+  /* --- desktop: anchored to the field --- */
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <button
-          type="button"
-          className={cn(
-            "hover:bg-accent/40 data-[state=open]:bg-accent/40 group/dates w-full rounded-xl px-3.5 py-2 text-left transition-colors",
-            className,
-          )}
-        >
-          <span className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">
-            <CalendarRange className="text-primary size-3.5" aria-hidden />
-            {t(locale, { en: "Dates", id: "Tanggal" })}
-          </span>
-
-          <span className="mt-1 flex h-9 items-center gap-2.5 text-sm">
-            <Edge date={start.date} hour={start.hour} locale={locale} />
-            <ArrowRight
-              className="text-muted-foreground size-3.5 shrink-0"
-              aria-hidden
-            />
-            <Edge date={end.date} hour={end.hour} locale={locale} />
-            <span className="text-muted-foreground ml-auto hidden shrink-0 text-xs sm:block">
-              {nights} {t(locale, { en: "days", id: "hari" })}
-            </span>
-          </span>
-        </button>
-      </PopoverTrigger>
-
+      <PopoverTrigger asChild>{trigger}</PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-5">
-        <RangeCalendar
-          locale={locale}
-          minValue={witaToday()}
-          value={{ start: start.date, end: end.date }}
-          onChange={setRange}
-          isDateUnavailable={
-            unavailable
-              ? (date) => unavailable.has(date.toString())
-              : undefined
-          }
-        />
-
-        <div className="border-border mt-5 flex flex-wrap items-end gap-4 border-t pt-5">
-          <HourPicker
-            label={t(locale, { en: "Pick-up time", id: "Jam ambil" })}
-            value={start.hour}
-            onChange={(h) => setHour("from", h)}
-          />
-          <HourPicker
-            label={t(locale, { en: "Return time", id: "Jam kembali" })}
-            value={end.hour}
-            onChange={(h) => setHour("to", h)}
-          />
-          <p className="text-muted-foreground ml-auto pb-2 text-xs">
-            {t(locale, {
-              en: "All times are Bali local time.",
-              id: "Semua waktu mengikuti waktu Bali.",
-            })}
-          </p>
-        </div>
+        {calendar}
+        {hours}
       </PopoverContent>
     </Popover>
   );
@@ -185,7 +243,7 @@ function HourPicker({
         value={String(value).padStart(2, "0")}
         onValueChange={(v) => onChange(Number(v))}
       >
-        <SelectTrigger className="tnum h-10 w-28">
+        <SelectTrigger className="tnum h-11 w-full md:h-10 md:w-28">
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="max-h-64">

@@ -33,7 +33,7 @@ export function LocaleSwitch({ locale }: { locale: Locale }) {
         <Button
           variant="ghost"
           size="sm"
-          className="text-muted-foreground hover:text-foreground h-9 gap-1.5 px-2.5"
+          className="text-muted-foreground hover:text-foreground h-11 gap-1.5 px-3 md:h-9 md:px-2.5"
           aria-label="Change language"
         >
           <Languages className="size-4" aria-hidden />

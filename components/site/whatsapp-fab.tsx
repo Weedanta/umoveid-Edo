@@ -21,6 +21,11 @@ import { t, type Locale } from "@/lib/i18n";
  * Appears only after the visitor has scrolled past the hero, so it
  * never competes with the search widget, and clears the iOS home
  * indicator via the safe area inset.
+ *
+ * Its offset comes from `--fab-bottom` rather than a literal, because a
+ * page that pins its own action bar to the bottom of a phone needs the
+ * button to step over it. Setting it inline here would win against any
+ * stylesheet, which is exactly what has to stay possible.
  */
 export function WhatsAppFab({ locale }: { locale: Locale }) {
   const [visible, setVisible] = useState(false);
@@ -43,6 +48,7 @@ export function WhatsAppFab({ locale }: { locale: Locale }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
+      data-whatsapp-fab
       className={cn(
         "group fixed right-4 z-40 grid size-14 place-items-center rounded-full",
         "bg-primary text-primary-foreground shadow-lg shadow-black/40",
@@ -52,7 +58,7 @@ export function WhatsAppFab({ locale }: { locale: Locale }) {
           ? "translate-y-0 scale-100 opacity-100"
           : "pointer-events-none translate-y-3 scale-95 opacity-0",
       )}
-      style={{ bottom: "calc(1rem + env(safe-area-inset-bottom))" }}
+      style={{ bottom: "var(--fab-bottom)" }}
     >
       <WhatsAppIcon className="size-6" />
 

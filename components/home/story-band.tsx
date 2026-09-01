@@ -34,7 +34,7 @@ export function StoryBand({ locale }: { locale: Locale }) {
             id: "Anda datang untuk pulaunya, bukan untuk urusan parkirnya.",
           })}
         </p>
-        <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-sm">
+        <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-body">
           {t(locale, {
             en: "Ubud to Uluwatu is three hours of hairpins, one police checkpoint and nowhere to leave a car. Someone else drives it.",
             id: "Ubud ke Uluwatu itu tiga jam tikungan, satu pos polisi, dan tidak ada tempat menaruh mobil. Biar orang lain yang menyetir.",

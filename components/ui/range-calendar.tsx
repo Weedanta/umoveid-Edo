@@ -53,7 +53,7 @@ export function RangeCalendar({
   /* Two months side by side is the point of a range picker: most of the
      bookings on this site straddle a month boundary. A phone gets one,
      and the navigation steps by one to match. */
-  const wide = useMediaQuery("(min-width: 700px)");
+  const wide = useMediaQuery("(min-width: 768px)");
   const months = wide ? 2 : 1;
 
   return (
@@ -61,7 +61,7 @@ export function RangeCalendar({
       <AriaRangeCalendar
         {...props}
         visibleDuration={{ months }}
-        className={cn("w-fit select-none", className)}
+        className={cn("w-full select-none md:w-fit", className)}
       >
         {({ state }) => {
           const first = state.visibleRange.start as CalendarDate;
@@ -92,7 +92,7 @@ export function RangeCalendar({
                 </NavButton>
               </header>
 
-              <div className="flex gap-7">
+              <div className="flex gap-7 md:gap-7">
                 {Array.from({ length: months }, (_, i) => (
                   <MonthGrid key={i} offsetMonths={i} isDateLow={isDateLow} />
                 ))}
@@ -127,7 +127,7 @@ function NavButton({
     <AriaButton
       slot={slot}
       aria-label={label}
-      className="text-muted-foreground hover:bg-accent hover:text-foreground grid size-9 shrink-0 place-items-center rounded-lg outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-30 data-[focus-visible]:ring-2 data-[focus-visible]:ring-[var(--ring)]"
+      className="text-muted-foreground hover:bg-accent hover:text-foreground grid size-11 shrink-0 place-items-center rounded-lg md:size-9 outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-30 data-[focus-visible]:ring-2 data-[focus-visible]:ring-[var(--ring)]"
     >
       {children}
     </AriaButton>
@@ -145,7 +145,7 @@ function MonthGrid({
     <CalendarGrid
       offset={{ months: offsetMonths }}
       weekdayStyle="short"
-      className="w-[17rem] border-separate border-spacing-y-1"
+      className="w-full table-fixed border-separate border-spacing-y-1 md:w-[17rem]"
     >
       <CalendarGridHeader>
         {(day) => (
@@ -185,7 +185,7 @@ function DayCell({ date, isLow }: { date: CalendarDate; isLow: boolean }) {
         isToday,
       }) =>
         cn(
-          "tnum relative grid h-10 w-10 cursor-pointer place-items-center text-sm outline-none transition-colors",
+          "tnum relative grid h-11 w-full cursor-pointer place-items-center text-sm outline-none transition-colors md:h-10 md:w-10",
           isOutsideMonth && "invisible",
 
           /* unselected */

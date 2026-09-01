@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { JsonLd } from "@/components/site/json-ld";
 import {
-  getAddons, getDeliveryZones, getModelCalendar, getPricingRules,
+  getModelCalendar, getPricingRules,
   getVehicleBySlug, getVehicleImages, getVehicles,
 } from "@/lib/data/repo";
 import { dailyRate } from "@/lib/pricing";
@@ -66,11 +66,12 @@ export default async function VehiclePage({
   const vehicle = await getVehicleBySlug(slug);
   if (!vehicle) notFound();
 
-  const [images, rules, addons, zones, calendar] = await Promise.all([
+  /* Add-ons and delivery zones are no longer fetched here: the quote
+     preview on this page does not ask for either any more, and booking
+     step one loads its own. */
+  const [images, rules, calendar] = await Promise.all([
     getVehicleImages(vehicle.id),
     getPricingRules(vehicle.id),
-    getAddons(),
-    getDeliveryZones(),
     getModelCalendar(vehicle.id, 60),
   ]);
 
@@ -154,8 +155,6 @@ export default async function VehiclePage({
                 locale={lang}
                 vehicle={vehicle}
                 rules={rules}
-                addons={addons}
-                zones={zones}
               />
             </Suspense>
           </div>

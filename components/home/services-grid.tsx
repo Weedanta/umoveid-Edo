@@ -77,7 +77,7 @@ export function ServicesGrid({ locale }: { locale: Locale }) {
                 <h3 className="mt-5 text-lg font-bold">
                   {t(locale, chrome.services[slug])}
                 </h3>
-                <p className="text-muted-foreground mt-2.5 text-sm leading-relaxed">
+                <p className="text-muted-foreground text-body mt-2.5">
                   {t(locale, BLURB[slug])}
                 </p>
 

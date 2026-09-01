@@ -45,7 +45,7 @@ export function PageHeader({
                     {crumb.path ? (
                       <Link
                         href={crumb.path}
-                        className="hover:text-foreground transition-colors"
+                        className="hover:text-foreground -my-2 inline-flex min-h-11 items-center py-2 transition-colors md:min-h-0 md:py-0"
                       >
                         {crumb.label}
                       </Link>

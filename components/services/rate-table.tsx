@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ResponsiveTable, type TableColumn } from "@/components/ui/responsive-table";
 import { t, type Locale } from "@/lib/i18n";
 import { idr } from "@/lib/utils";
 
@@ -26,9 +27,9 @@ const PERIOD = {
  * printing its price would contradict the brand before a visitor even
  * reaches the fleet.
  *
- * Five columns cannot fit a phone, so the table scrolls inside its own
- * wrapper and the model name column stays first, which is the one a
- * reader scans against.
+ * Four columns cannot fit a phone, so below `md` each model becomes its
+ * own card with all three figures stacked under the name. See
+ * `ResponsiveTable`.
  */
 export function RateTable({
   locale,
@@ -43,100 +44,78 @@ export function RateTable({
 }) {
   const period = t(locale, PERIOD[unit]);
 
-  return (
-    <figure className="card overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px]">
-          <caption className="sr-only">
-            {t(locale, {
-              en: `Published rates ${period} by model`,
-              id: `Tarif terbuka ${period} per model`,
-            })}
-          </caption>
-          <thead>
-            <tr className="border-b">
-              <Th>{t(locale, { en: "Model", id: "Model" })}</Th>
-              <Th align="right">
-                {t(locale, { en: "Self-drive", id: "Lepas kunci" })}
-              </Th>
-              <Th align="right">
-                {t(locale, { en: "With driver", id: "Dengan sopir" })}
-              </Th>
-              <Th align="right">{t(locale, { en: "Deposit", id: "Deposit" })}</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr
-                key={row.slug}
-                className="hover:bg-secondary/60 border-b transition-colors last:border-0"
-              >
-                <th scope="row" className="px-5 py-4 text-left">
-                  <Link
-                    href={row.slug}
-                    className="hover:text-primary text-[15px] font-semibold transition-colors"
-                  >
-                    {row.name}
-                  </Link>
-                  <span className="text-muted-foreground mt-1 block text-xs font-normal">
-                    {row.meta}
-                  </span>
-                </th>
-                <td className="tnum px-5 py-4 text-right text-sm">
-                  {row.selfDrive === null ? (
-                    <span className="text-muted-foreground">
-                      {t(locale, { en: "Not offered", id: "Tidak tersedia" })}
-                    </span>
-                  ) : (
-                    idr(row.selfDrive)
-                  )}
-                </td>
-                <td className="tnum px-5 py-4 text-right text-sm font-semibold">
-                  {row.withDriver === null ? (
-                    <span className="text-muted-foreground font-normal">
-                      {t(locale, { en: "Not offered", id: "Tidak tersedia" })}
-                    </span>
-                  ) : (
-                    idr(row.withDriver)
-                  )}
-                </td>
-                <td className="tnum text-muted-foreground px-5 py-4 text-right text-sm">
-                  {row.deposit === 0
-                    ? t(locale, { en: "None", id: "Tidak ada" })
-                    : idr(row.deposit)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <figcaption className="text-muted-foreground bg-secondary/40 px-5 py-4 text-xs leading-relaxed">
-        {footnote ??
-          t(locale, {
-            en: `All figures are ${period}, in rupiah. The deposit applies to self-drive hire only and is refunded in full when the car comes back as it left.`,
-            id: `Semua angka adalah ${period}, dalam rupiah. Deposit hanya berlaku untuk lepas kunci dan dikembalikan penuh saat mobil kembali seperti kondisi awal.`,
-          })}
-      </figcaption>
-    </figure>
+  const notOffered = (
+    <span className="text-muted-foreground font-normal">
+      {t(locale, { en: "Not offered", id: "Tidak tersedia" })}
+    </span>
   );
-}
 
-function Th({
-  children,
-  align = "left",
-}: {
-  children: React.ReactNode;
-  align?: "left" | "right";
-}) {
+  const columns: TableColumn<RateRow>[] = [
+    {
+      key: "model",
+      primary: true,
+      header: t(locale, { en: "Model", id: "Model" }),
+      cell: (row) => (
+        <>
+          <Link
+            href={row.slug}
+            className="hover:text-primary transition-colors"
+          >
+            {row.name}
+          </Link>
+          <span className="text-muted-foreground mt-1 block text-xs font-normal">
+            {row.meta}
+          </span>
+        </>
+      ),
+    },
+    {
+      key: "self-drive",
+      align: "right",
+      header: t(locale, { en: "Self-drive", id: "Lepas kunci" }),
+      cell: (row) => (row.selfDrive === null ? notOffered : idr(row.selfDrive)),
+    },
+    {
+      key: "with-driver",
+      align: "right",
+      header: t(locale, { en: "With driver", id: "Dengan sopir" }),
+      cell: (row) =>
+        row.withDriver === null ? (
+          notOffered
+        ) : (
+          <span className="font-semibold">{idr(row.withDriver)}</span>
+        ),
+    },
+    {
+      key: "deposit",
+      align: "right",
+      header: t(locale, { en: "Deposit", id: "Deposit" }),
+      cell: (row) => (
+        <span className="text-muted-foreground">
+          {row.deposit === 0
+            ? t(locale, { en: "None", id: "Tidak ada" })
+            : idr(row.deposit)}
+        </span>
+      ),
+    },
+  ];
+
   return (
-    <th
-      scope="col"
-      className={`text-muted-foreground px-5 py-4 text-[11px] font-semibold tracking-[0.14em] uppercase ${
-        align === "right" ? "text-right" : "text-left"
-      }`}
-    >
-      {children}
-    </th>
+    <ResponsiveTable
+      caption={t(locale, {
+        en: `Published rates ${period} by model`,
+        id: `Tarif terbuka ${period} per model`,
+      })}
+      columns={columns}
+      rows={rows}
+      rowKey={(row) => row.slug}
+      footnote={
+        footnote ??
+        t(locale, {
+          en: `All figures are ${period}, in rupiah. The deposit applies to self-drive hire only and is refunded in full when the car comes back as it left.`,
+          id: `Semua angka adalah ${period}, dalam rupiah. Deposit hanya berlaku untuk lepas kunci dan dikembalikan penuh saat mobil kembali seperti kondisi awal.`,
+        })
+      }
+    />
   );
 }

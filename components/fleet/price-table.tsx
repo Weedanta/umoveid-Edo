@@ -1,4 +1,8 @@
 import { Check, X } from "lucide-react";
+import {
+  ResponsiveTable,
+  type TableColumn,
+} from "@/components/ui/responsive-table";
 import { SERVICE_LABELS } from "@/lib/pricing";
 import { t, type Locale } from "@/lib/i18n";
 import { idr } from "@/lib/utils";
@@ -39,71 +43,43 @@ export function PriceTable({
 
   const withDriver = services.includes("with_driver");
 
+  const columns: TableColumn<ServiceType>[] = [
+    {
+      key: "service",
+      primary: true,
+      header: t(locale, { en: "Service", id: "Layanan" }),
+      cell: (service) => SERVICE_LABELS[service][locale],
+    },
+    ...COLUMNS.map((unit) => ({
+      key: unit,
+      align: "right" as const,
+      header: t(locale, DURATION_LABEL[unit]),
+      cell: (service: ServiceType) => {
+        const price = priceFor(service, unit);
+        return price ? (
+          <span className="text-[15px] font-semibold">{idr(price)}</span>
+        ) : (
+          <span className="text-muted-foreground">&ndash;</span>
+        );
+      },
+    })),
+  ];
+
   return (
     <div className="space-y-8">
-      <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px]">
-            <caption className="sr-only">
-              {t(locale, {
-                en: `Published rates for the ${vehicle.brand} ${vehicle.model}`,
-                id: `Tarif resmi untuk ${vehicle.brand} ${vehicle.model}`,
-              })}
-            </caption>
-            <thead>
-              <tr className="border-b">
-                <th className="text-muted-foreground px-5 py-4 text-left text-[11px] font-semibold tracking-[0.14em] uppercase">
-                  {t(locale, { en: "Service", id: "Layanan" })}
-                </th>
-                {COLUMNS.map((unit) => (
-                  <th
-                    key={unit}
-                    className="text-muted-foreground px-5 py-4 text-right text-[11px] font-semibold tracking-[0.14em] uppercase"
-                  >
-                    {t(locale, DURATION_LABEL[unit])}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {services.map((service) => (
-                <tr key={service} className="border-b last:border-0">
-                  <th
-                    scope="row"
-                    className="px-5 py-4 text-left text-[15px] font-medium"
-                  >
-                    {SERVICE_LABELS[service][locale]}
-                  </th>
-                  {COLUMNS.map((unit) => {
-                    const price = priceFor(service, unit);
-                    return (
-                      <td
-                        key={unit}
-                        className="tnum px-5 py-4 text-right text-[15px] font-semibold"
-                      >
-                        {price ? (
-                          idr(price)
-                        ) : (
-                          <span className="text-muted-foreground font-normal">
-                            &ndash;
-                          </span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <p className="text-muted-foreground bg-secondary/40 px-5 py-3.5 text-xs">
-          {t(locale, {
-            en: "A driver day runs twelve hours. Beyond that, overtime is Rp 125.000 per hour and is agreed before the trip starts, never added afterwards.",
-            id: "Satu hari kerja sopir adalah dua belas jam. Di atas itu, lembur Rp 125.000 per jam dan disepakati sebelum perjalanan dimulai, tidak pernah ditambahkan belakangan.",
-          })}
-        </p>
-      </div>
+      <ResponsiveTable
+        caption={t(locale, {
+          en: `Published rates for the ${vehicle.brand} ${vehicle.model}`,
+          id: `Tarif resmi untuk ${vehicle.brand} ${vehicle.model}`,
+        })}
+        columns={columns}
+        rows={services}
+        rowKey={(service) => service}
+        footnote={t(locale, {
+          en: "A driver day runs twelve hours. Beyond that, overtime is Rp 125.000 per hour and is agreed before the trip starts, never added afterwards.",
+          id: "Satu hari kerja sopir adalah dua belas jam. Di atas itu, lembur Rp 125.000 per jam dan disepakati sebelum perjalanan dimulai, tidak pernah ditambahkan belakangan.",
+        })}
+      />
 
       <InclusionLists locale={locale} withDriver={withDriver} vehicle={vehicle} />
     </div>

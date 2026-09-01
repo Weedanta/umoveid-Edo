@@ -227,6 +227,23 @@
   }
 }
 
+@layer components {
+  /* Where the floating WhatsApp button sits. A page that pins its own
+     action bar to the bottom of a phone — the booking form is the only
+     one so far — would otherwise have the button land squarely on its
+     primary action. The bar is 76px tall, so the button steps over it.
+     Scoped below `lg`, which is the only width the bar exists at. */
+  [data-whatsapp-fab] {
+    --fab-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  @media (max-width: 1023px) {
+    body:has([data-action-bar]) [data-whatsapp-fab] {
+      --fab-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    }
+  }
+}
+
 @layer utilities {
   /* Softens the left and right ends of a horizontal marquee into the
      page ground, so cards leave the frame instead of being cut off. */
