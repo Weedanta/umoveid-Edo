@@ -195,7 +195,7 @@ function EmptyState({
         <SearchX className="size-6" aria-hidden />
       </span>
       <h2 className="mt-5 text-lg font-bold">{title}</h2>
-      <p className="text-muted-foreground mt-2 max-w-md text-sm leading-relaxed">
+      <p className="text-muted-foreground text-body mt-2 max-w-md">
         {body}
       </p>
     </div>

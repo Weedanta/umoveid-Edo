@@ -107,7 +107,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 href="https://instagram.com/umove.id"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-foreground -my-2 inline-flex min-h-9 items-center py-2 transition-colors"
+                className="hover:text-foreground -my-2 inline-flex min-h-11 items-center py-2 transition-colors md:min-h-9"
               >
                 @umove.id
               </a>
@@ -151,7 +151,7 @@ function FooterLink({ href: to, children }: { href: string; children: React.Reac
     <li>
       <Link
         href={to}
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-9 items-center text-sm transition-colors"
+        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9"
       >
         {children}
       </Link>

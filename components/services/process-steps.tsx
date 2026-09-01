@@ -27,7 +27,7 @@ export function ProcessSteps({
             </p>
             <div className="rule mt-4" />
             <h3 className="mt-5 text-base font-bold">{t(locale, step.title)}</h3>
-            <p className="text-muted-foreground mt-2.5 text-sm leading-relaxed">
+            <p className="text-muted-foreground text-body mt-2.5">
               {t(locale, step.body)}
             </p>
           </li>
