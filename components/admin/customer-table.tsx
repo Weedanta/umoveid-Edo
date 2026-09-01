@@ -1,4 +1,8 @@
 import { Badge } from "@/components/ui/badge";
+import {
+  ResponsiveTable,
+  type TableColumn,
+} from "@/components/ui/responsive-table";
 import { fmtDate } from "@/lib/dates";
 import { idr } from "@/lib/utils";
 import type { Booking, Customer } from "@/lib/types";
@@ -45,45 +49,62 @@ export function buildCustomerRows(
  * worth chasing in a way a one-off airport transfer is not.
  */
 export function CustomerTable({ rows }: { rows: CustomerRow[] }) {
+  const columns: TableColumn<CustomerRow>[] = [
+    {
+      key: "guest",
+      primary: true,
+      header: "Guest",
+      cell: ({ customer }) => (
+        <>
+          {customer.full_name}
+          <span className="text-muted-foreground block text-xs font-normal">
+            {customer.whatsapp}
+          </span>
+        </>
+      ),
+    },
+    {
+      key: "country",
+      header: "Country",
+      cell: ({ customer }) => (
+        <span className="text-muted-foreground">{customer.country}</span>
+      ),
+    },
+    {
+      key: "trips",
+      align: "right",
+      header: "Trips",
+      cell: ({ bookings }) => bookings,
+    },
+    {
+      key: "lifetime",
+      align: "right",
+      header: "Lifetime",
+      cell: ({ lifetimeValue }) => (
+        <span className="font-semibold">{idr(lifetimeValue, { compact: true })}</span>
+      ),
+    },
+    {
+      key: "last",
+      align: "right",
+      header: "Last trip",
+      cell: ({ lastSeen, customer }) => (
+        <span className="text-muted-foreground text-xs">
+          {lastSeen ? fmtDate(lastSeen, "en") : "Never"}
+          {customer.customer_type === "corporate" && (
+            <Badge variant="secondary" className="ml-2">Corporate</Badge>
+          )}
+        </span>
+      ),
+    },
+  ];
+
   return (
-    <div className="card overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-sm">
-          <caption className="sr-only">Customers by lifetime value</caption>
-          <thead>
-            <tr className="text-muted-foreground border-b text-[10px] tracking-[0.12em] uppercase">
-              <th scope="col" className="px-5 py-3 text-left font-semibold">Guest</th>
-              <th scope="col" className="px-3 py-3 text-left font-semibold">Country</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Trips</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Lifetime</th>
-              <th scope="col" className="px-5 py-3 text-right font-semibold">Last trip</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ customer, bookings, lifetimeValue, lastSeen }) => (
-              <tr key={customer.id} className="hover:bg-secondary/40 border-b transition-colors last:border-0">
-                <th scope="row" className="px-5 py-3 text-left font-medium">
-                  {customer.full_name}
-                  <span className="text-muted-foreground block text-xs font-normal">
-                    {customer.whatsapp}
-                  </span>
-                </th>
-                <td className="text-muted-foreground px-3 py-3">{customer.country}</td>
-                <td className="tnum px-3 py-3 text-right">{bookings}</td>
-                <td className="tnum px-3 py-3 text-right font-semibold">
-                  {idr(lifetimeValue, { compact: true })}
-                </td>
-                <td className="tnum text-muted-foreground px-5 py-3 text-right text-xs">
-                  {lastSeen ? fmtDate(lastSeen, "en") : "Never"}
-                  {customer.customer_type === "corporate" && (
-                    <Badge variant="secondary" className="ml-2">Corporate</Badge>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <ResponsiveTable
+      caption="Customers by lifetime value"
+      columns={columns}
+      rows={rows}
+      rowKey={({ customer }) => customer.id}
+    />
   );
 }

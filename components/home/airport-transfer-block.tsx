@@ -2,6 +2,10 @@ import Link from "next/link";
 import { ArrowRight, Clock, PlaneLanding } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/section-heading";
+import {
+  ResponsiveTable,
+  type TableColumn,
+} from "@/components/ui/responsive-table";
 import { Reveal } from "@/components/motion/reveal";
 import { href, t, type Locale } from "@/lib/i18n";
 import { idr } from "@/lib/utils";
@@ -22,6 +26,33 @@ export function AirportTransferBlock({
   zones: DeliveryZone[];
 }) {
   const destinations = zones.filter((z) => z.slug !== "ngurah-rai");
+
+  const columns: TableColumn<DeliveryZone>[] = [
+    {
+      key: "destination",
+      primary: true,
+      header: t(locale, { en: "Destination", id: "Tujuan" }),
+      cell: (zone) => (locale === "id" ? zone.name_id : zone.name_en),
+    },
+    {
+      key: "drive",
+      align: "right",
+      header: t(locale, { en: "Drive", id: "Tempuh" }),
+      cell: (zone) => (
+        <span className="text-muted-foreground">
+          {zone.eta_minutes} {t(locale, { en: "min", id: "mnt" })}
+        </span>
+      ),
+    },
+    {
+      key: "fare",
+      align: "right",
+      header: t(locale, { en: "Fare", id: "Tarif" }),
+      cell: (zone) => (
+        <span className="font-semibold">{idr(zone.transfer_fare)}</span>
+      ),
+    },
+  ];
 
   return (
     <section className="py-section lg:py-section-lg">
@@ -63,69 +94,23 @@ export function AirportTransferBlock({
           </Reveal>
         </div>
 
-        <Reveal from="left" className="card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[420px]">
-              <caption className="sr-only">
-                {t(locale, {
-                  en: "Airport transfer fares from Ngurah Rai by area",
-                  id: "Tarif antar-jemput bandara dari Ngurah Rai per area",
-                })}
-              </caption>
-              <thead>
-                <tr className="border-b">
-                  <Th>{t(locale, { en: "Destination", id: "Tujuan" })}</Th>
-                  <Th align="right">{t(locale, { en: "Drive", id: "Tempuh" })}</Th>
-                  <Th align="right">{t(locale, { en: "Fare", id: "Tarif" })}</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {destinations.map((zone) => (
-                  <tr
-                    key={zone.id}
-                    className="hover:bg-secondary/60 border-b transition-colors last:border-0"
-                  >
-                    <td className="px-5 py-4 text-[15px] font-medium">
-                      {locale === "id" ? zone.name_id : zone.name_en}
-                    </td>
-                    <td className="tnum text-muted-foreground px-5 py-4 text-right text-sm">
-                      {zone.eta_minutes} {t(locale, { en: "min", id: "mnt" })}
-                    </td>
-                    <td className="tnum px-5 py-4 text-right font-semibold">
-                      {idr(zone.transfer_fare)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-muted-foreground bg-secondary/40 px-5 py-3.5 text-xs">
-            {t(locale, {
+        <Reveal from="left">
+          <ResponsiveTable
+            caption={t(locale, {
+              en: "Airport transfer fares from Ngurah Rai by area",
+              id: "Tarif antar-jemput bandara dari Ngurah Rai per area",
+            })}
+            columns={columns}
+            rows={destinations}
+            rowKey={(zone) => zone.id}
+            footnote={t(locale, {
               en: "Fares are per vehicle, up to 7 passengers. Hiace and late-night arrivals are quoted separately.",
               id: "Tarif per kendaraan, sampai 7 penumpang. Hiace dan kedatangan larut malam dihitung terpisah.",
             })}
-          </p>
+          />
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function Th({
-  children,
-  align = "left",
-}: {
-  children: React.ReactNode;
-  align?: "left" | "right";
-}) {
-  return (
-    <th
-      className={`text-muted-foreground px-5 py-4 text-[11px] font-semibold tracking-[0.14em] uppercase ${
-        align === "right" ? "text-right" : "text-left"
-      }`}
-    >
-      {children}
-    </th>
   );
 }
 
@@ -137,7 +122,7 @@ function Perk({
   children: React.ReactNode;
 }) {
   return (
-    <div className="text-muted-foreground flex items-start gap-3 text-sm leading-relaxed">
+    <div className="text-muted-foreground text-body flex items-start gap-3">
       <span className="text-primary mt-0.5 shrink-0">{icon}</span>
       {children}
     </div>
