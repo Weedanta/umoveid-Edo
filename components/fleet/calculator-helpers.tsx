@@ -104,7 +104,3 @@ function StepButton({
     </button>
   );
 }
-
-/** Shared datetime-local input styling, dark colour scheme included. */
-export const dateInputClass =
-  "border-input bg-background h-10 w-full cursor-pointer rounded-lg border px-3 text-sm [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";

@@ -14,34 +14,34 @@ import {
 } from "@/components/ui/select";
 import {
   FieldRow,
-  Stepper,
-  dateInputClass,
   defaultEnd,
   defaultStart,
 } from "@/components/fleet/calculator-helpers";
+import { DateRangeField } from "@/components/search/date-range-field";
 import { quote, SERVICE_LABELS, type Quote } from "@/lib/pricing";
 import { fromWitaInput } from "@/lib/dates";
 import { href, t, type Locale } from "@/lib/i18n";
+import { useModelAvailability } from "@/lib/use-model-availability";
 import { idr } from "@/lib/utils";
-import type {
-  Addon,
-  DeliveryZone,
-  PricingRule,
-  ServiceType,
-  Vehicle,
-} from "@/lib/types";
+import type { PricingRule, ServiceType, Vehicle } from "@/lib/types";
 
 interface BookingCalculatorProps {
   locale: Locale;
   vehicle: Vehicle;
   rules: PricingRule[];
-  addons: Addon[];
-  zones: DeliveryZone[];
   initial?: { from?: string; to?: string; service?: ServiceType };
 }
 
 /**
- * Live price calculator. PRD DU-05.
+ * Live price preview. PRD DU-05.
+ *
+ * Deliberately not the booking form. It used to carry the delivery zone
+ * and an add-on picker as well, which made it a near copy of booking
+ * step one — the same seven questions, asked on the page before the
+ * page that asks them. Whatever a visitor entered here was thrown away
+ * on the next screen except the two values the URL carried. So it now
+ * answers the one question a model page is for: what does this car cost
+ * for my dates. Everything else is asked once, at booking.
  *
  * Calls the same `quote()` the server runs when it writes the booking,
  * so the number here and the number on the confirmation cannot diverge.
@@ -52,8 +52,6 @@ export function BookingCalculator({
   locale,
   vehicle,
   rules,
-  addons,
-  zones,
   initial,
 }: BookingCalculatorProps) {
   const services = useMemo(
@@ -78,11 +76,8 @@ export function BookingCalculator({
   const [to, setTo] = useState(
     () => seed.to ?? defaultEnd(vehicle.min_rental_days),
   );
-  const [zoneId, setZoneId] = useState(zones[0]?.id ?? "");
-  const [picked, setPicked] = useState<Record<string, number>>({});
-
-  const zone = zones.find((z) => z.id === zoneId) ?? null;
   const invalid = new Date(to) <= new Date(from);
+  const fullDays = useModelAvailability(vehicle.slug);
 
   const result = useMemo(() => {
     if (invalid) return null;
@@ -92,20 +87,17 @@ export function BookingCalculator({
       startAt: fromWitaInput(from),
       endAt: fromWitaInput(to),
       rules,
-      addons: addons
-        .map((addon) => ({ addon, qty: picked[addon.id] ?? 0 }))
-        .filter((row) => row.qty > 0),
-      pickupZone: zone,
-      returnZone: zone,
+      addons: [],
+      pickupZone: null,
+      returnZone: null,
     });
-  }, [invalid, vehicle, service, from, to, rules, addons, picked, zone]);
+  }, [invalid, vehicle, service, from, to, rules]);
 
   const bookingQuery = new URLSearchParams({
     vehicle: vehicle.slug,
     service,
     from,
     to,
-    zone: zone?.slug ?? "",
   }).toString();
 
   return (
@@ -113,7 +105,7 @@ export function BookingCalculator({
       <h3 className="text-lg font-bold">
         {t(locale, { en: "Build your quote", id: "Susun penawaran Anda" })}
       </h3>
-      <p className="text-muted-foreground mt-1.5 text-sm">
+      <p className="text-muted-foreground text-body mt-1.5">
         {t(locale, {
           en: "Every figure below is the real price. Nothing gets added later.",
           id: "Setiap angka di bawah adalah harga sebenarnya. Tidak ada tambahan belakangan.",
@@ -144,54 +136,19 @@ export function BookingCalculator({
           </FieldRow>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FieldRow id="calc-from" label={t(locale, { en: "Pick-up", id: "Ambil" })}>
-            <input
-              id="calc-from"
-              type="datetime-local"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              className={dateInputClass}
-            />
-          </FieldRow>
-          <FieldRow id="calc-to" label={t(locale, { en: "Return", id: "Kembali" })}>
-            <input
-              id="calc-to"
-              type="datetime-local"
-              value={to}
-              min={from}
-              onChange={(e) => setTo(e.target.value)}
-              className={dateInputClass}
-            />
-          </FieldRow>
-        </div>
-
-        <FieldRow
-          id="calc-zone"
-          label={t(locale, { en: "Delivery area", id: "Area antar" })}
-        >
-          <Select value={zoneId} onValueChange={setZoneId}>
-            <SelectTrigger id="calc-zone" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {zones.map((z) => (
-                <SelectItem key={z.id} value={z.id}>
-                  {locale === "id" ? z.name_id : z.name_en}
-                  {z.fee > 0 ? ` · ${idr(z.fee)}` : ""}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </FieldRow>
+        <DateRangeField
+          locale={locale}
+          from={from}
+          to={to}
+          unavailable={fullDays}
+          onChange={(next) => {
+            setFrom(next.from);
+            setTo(next.to);
+          }}
+          label={t(locale, { en: "Rental window", id: "Rentang sewa" })}
+          className="border-input rounded-xl border px-3.5 py-2.5"
+        />
       </div>
-
-      <AddonPicker
-        locale={locale}
-        addons={addons}
-        picked={picked}
-        onChange={setPicked}
-      />
 
       <div className="mt-6 border-t pt-5">
         {invalid ? (
@@ -221,56 +178,11 @@ export function BookingCalculator({
 
         <p className="text-muted-foreground mt-3 text-center text-xs">
           {t(locale, {
-            en: "No account needed. We hold the unit for 60 minutes.",
-            id: "Tanpa perlu akun. Unit kami tahan selama 60 menit.",
+            en: "Pick-up area and extras come next. No account needed, and we hold the unit for 60 minutes.",
+            id: "Area penjemputan dan tambahan dipilih berikutnya. Tanpa perlu akun, dan unit kami tahan selama 60 menit.",
           })}
         </p>
       </div>
-    </div>
-  );
-}
-
-/** The four most-requested extras. The rest live on the booking page. */
-function AddonPicker({
-  locale,
-  addons,
-  picked,
-  onChange,
-}: {
-  locale: Locale;
-  addons: Addon[];
-  picked: Record<string, number>;
-  onChange: (next: Record<string, number>) => void;
-}) {
-  return (
-    <div className="mt-6 border-t pt-5">
-      <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
-        {t(locale, { en: "Add-ons", id: "Tambahan" })}
-      </p>
-      <ul className="mt-3 space-y-2.5">
-        {addons.slice(0, 4).map((addon) => {
-          const name = locale === "id" ? addon.name_id : addon.name_en;
-          return (
-            <li key={addon.id} className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{name}</p>
-                <p className="text-muted-foreground tnum text-xs">
-                  {idr(addon.price)}
-                  {addon.price_type === "per_day" &&
-                    ` / ${t(locale, { en: "day", id: "hari" })}`}
-                  {addon.price_type === "per_hour" &&
-                    ` / ${t(locale, { en: "hour", id: "jam" })}`}
-                </p>
-              </div>
-              <Stepper
-                value={picked[addon.id] ?? 0}
-                onChange={(n) => onChange({ ...picked, [addon.id]: n })}
-                label={name}
-              />
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }
