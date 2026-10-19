@@ -39,20 +39,6 @@ function at(days: number, h = 10): string {
   return d.toISOString();
 }
 
-const U = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=80&w=1600`;
-
-/**
- * A leading slash marks a frame that ships with the site, anything else
- * is still an Unsplash placeholder id.
- *
- * The primary frame of every vehicle, plus the second row of the two
- * MPVs, are local files shot to one direction: late afternoon, low warm
- * sun, wet asphalt, deep green shade. Those are the frames that appear
- * on the hero, the fleet reel and every card, so the site reads as one
- * shoot even while the rest of each gallery is still stock.
- */
-const img = (ref: string) => (ref.startsWith("/") ? ref : U(ref));
 
 
 /* ============================ categories ============================ */
@@ -233,56 +219,97 @@ export const vehicles: Vehicle[] = [
 
 /* ============================== images ============================== */
 
-const IMG_SETS: Record<string, string[]> = {
+interface Frame {
+  src: string;
+  view: VehicleImage["view"];
+  /** What this frame actually shows, not what slot it happens to fill. */
+  en: string;
+  id: string;
+}
+
+/**
+ * Local frames only.
+ *
+ * Each gallery used to be padded to six with Unsplash ids. Three
+ * problems with that, in rising order of seriousness: the optimizer has
+ * to reach a third-party host in the middle of the booking funnel and
+ * returns 500s and 504s when it cannot; the frames are generic stock on
+ * a page headed "Real fleet"; and the alt text was generated from a
+ * fixed list of view labels, so a random stock car was announced to a
+ * screen reader as "Toyota Alphard luggage bay". Short and true beats
+ * six and padded.
+ *
+ * The descriptions below are written against the frame that is actually
+ * there, which is why they are per-image rather than positional.
+ */
+const IMG_SETS: Record<string, Frame[]> = {
   "veh-denza-d9": [
-    "/fleet/hero-coastal.webp", "photo-1503376780353-7e6692767b70",
-    "photo-1493238792000-8113da705763", "photo-1550355291-bbee04a92027",
-    "/fleet/cabin-detail.webp", "photo-1605559424843-9e4c228bf1c2",
+    {
+      src: "/fleet/hero-coastal.webp",
+      view: "exterior",
+      en: "front three-quarter on a coast road at sunset",
+      id: "tampak depan serong di jalan pesisir saat matahari terbenam",
+    },
+    {
+      src: "/fleet/cabin-detail.webp",
+      view: "interior",
+      en: "second row captain seats",
+      id: "kursi kapten baris kedua",
+    },
   ],
   "veh-alphard": [
-    "/fleet/mpv-driveway.webp", "photo-1494976388531-d1058494cdd8",
-    "photo-1583121274602-3e2820c69888", "photo-1449965408869-eaa3f722e40d",
-    "/fleet/cabin-detail.webp", "photo-1503736334956-4c8f8e92946d",
+    {
+      src: "/fleet/mpv-driveway.webp",
+      view: "exterior",
+      en: "front three-quarter on a villa driveway at dusk",
+      id: "tampak depan serong di halaman vila menjelang malam",
+    },
+    {
+      src: "/fleet/chauffeur-door.webp",
+      view: "exterior",
+      en: "driver holding the rear door open",
+      id: "sopir membukakan pintu belakang",
+    },
   ],
   "veh-hiace": [
-    "/fleet/van-airport.webp", "photo-1511919884226-fd3cad34687c",
-    "photo-1519641471654-76ce0107ad1b", "photo-1533473359331-0135ef1b58bf",
-    "photo-1542362567-b07e54358753", "photo-1544636331-e26879cd4d9b",
+    {
+      src: "/fleet/van-airport.webp",
+      view: "exterior",
+      en: "side profile at the airport arrivals kerb",
+      id: "tampak samping di area kedatangan bandara",
+    },
   ],
   "veh-fortuner": [
-    "/fleet/suv-mountain.webp", "photo-1553440569-bcc63803a83d",
-    "photo-1558618666-fcd25c85cd64", "photo-1560958089-b8a1929cea89",
-    "photo-1571607388263-1044f9ea01dd", "photo-1580273916550-e323be2ae537",
+    {
+      src: "/fleet/suv-mountain.webp",
+      view: "exterior",
+      en: "front three-quarter on a mountain road",
+      id: "tampak depan serong di jalan pegunungan",
+    },
   ],
+  /* TODO before launch: `mpv-village.webp` is a Honda Odyssey. It is the
+     only frame this model has, so it stays rather than leaving the page
+     imageless, but it must not ship — see the note in the QA report. */
   "veh-zenix": [
-    "/fleet/mpv-village.webp", "photo-1600661653561-629509216228",
-    "photo-1606664515524-ed2f786a0bd6", "photo-1609521263047-f8f205293f24",
-    "photo-1621007947382-bb3c3994e3fb", "photo-1626668893632-6f3a4466d22f",
+    {
+      src: "/fleet/mpv-village.webp",
+      view: "exterior",
+      en: "seven-seat MPV parked in a village lane",
+      id: "MPV tujuh kursi terparkir di gang desa",
+    },
   ],
 };
 
-const VIEWS: VehicleImage["view"][] = [
-  "exterior", "exterior", "exterior", "interior", "interior", "cargo",
-];
-const VIEW_LABEL_EN = [
-  "three-quarter front", "side profile", "rear three-quarter",
-  "front cabin", "second row", "luggage bay",
-];
-const VIEW_LABEL_ID = [
-  "tampak depan serong", "tampak samping", "tampak belakang serong",
-  "kabin depan", "baris kedua", "ruang bagasi",
-];
-
 export const vehicleImages: VehicleImage[] = vehicles.flatMap((v) =>
-  IMG_SETS[v.id].map((photo, i) => ({
+  IMG_SETS[v.id].map((frame, i) => ({
     id: `${v.id}-img-${i}`,
     vehicle_id: v.id,
-    url: img(photo),
-    alt_en: `${v.brand} ${v.model} ${VIEW_LABEL_EN[i]}`,
-    alt_id: `${v.brand} ${v.model} ${VIEW_LABEL_ID[i]}`,
+    url: frame.src,
+    alt_en: `${v.brand} ${v.model}, ${frame.en}`,
+    alt_id: `${v.brand} ${v.model}, ${frame.id}`,
     sort_order: i,
     is_primary: i === 0,
-    view: VIEWS[i],
+    view: frame.view,
   })),
 );
 

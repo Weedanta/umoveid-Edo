@@ -14,7 +14,11 @@ export function HeroPanel({ image }: { image: string }) {
   return (
     <div className="absolute inset-0 overflow-hidden">
       <Parallax speed={8} className="absolute inset-0">
-        <div className="hero-settle absolute -inset-6 blur-[6px]">
+        {/* 2px, not 6. The page sells "Real fleet" and the only car on
+            it was sanded down to an unreadable smudge. Enough softness
+            to keep the headline legible over it, not enough to hide
+            what the car is. */}
+        <div className="hero-settle absolute -inset-6 blur-[2px]">
           <Image
             src={image}
             alt=""
@@ -28,7 +32,10 @@ export function HeroPanel({ image }: { image: string }) {
       </Parallax>
 
       {/* Dark vignette overlay for frame contrast */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,rgba(8,9,10,0.4)_0%,rgba(8,9,10,0.85)_100%)]" />
+      {/* Lifted from 0.40/0.85 to 0.22/0.70. The old ramp was doing the
+          legibility work on its own and taking the photograph with it;
+          the headline already carries its own text-shadow. */}
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,rgba(8,9,10,0.22)_0%,rgba(8,9,10,0.7)_100%)]" />
 
       {/* Ambient center spotlight halo behind the dock */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_45%_at_50%_50%,rgba(0,214,143,0.15),transparent_70%)]" />
