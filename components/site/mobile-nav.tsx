@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { navItems } from "@/components/site/nav-links";
-import { WA_DISPLAY, generalEnquiry } from "@/lib/whatsapp";
+import { Flag } from "@/components/site/locale-switch";
 import { chrome, href, locales, languageNames, t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -156,21 +155,12 @@ export function MobileMenuPanel({
           </Link>
         </Button>
 
-        <div className="flex items-center justify-between gap-2">
-          <a
-            href={generalEnquiry(locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="text-fg-muted active:text-fg flex min-h-11 items-center gap-1.5 text-[13.5px] transition-colors"
-            aria-label={`${t(locale, chrome.nav.whatsapp)} ${WA_DISPLAY}`}
-          >
-            <span className="font-mono tabular-nums">{WA_DISPLAY}</span>
-            <ArrowUpRight className="size-3.5" aria-hidden />
-          </a>
-
+        {/* The phone number used to sit here too. Contact now lives in
+            one place — the WhatsApp button pinned bottom-right — so the
+            menu keeps only the language switch. */}
+        <div className="flex items-center justify-end gap-2">
           <div className="flex items-center gap-1 sm:hidden">
-            {locales.map((code) => (
+            {[...locales].reverse().map((code) => (
               <Link
                 key={code}
                 href={(() => {
@@ -182,11 +172,14 @@ export function MobileMenuPanel({
                 aria-current={code === locale ? "true" : undefined}
                 aria-label={languageNames[code]}
                 className={cn(
-                  "flex h-11 min-w-11 items-center justify-center rounded-full px-3.5 text-xs font-semibold tracking-wide uppercase transition-colors",
-                  code === locale ? "bg-ink-800 text-fg" : "text-fg-faint",
+                  "flex h-11 min-w-11 items-center justify-center rounded-full px-3.5 transition-colors",
+                  code === locale ? "bg-primary" : "opacity-55",
                 )}
               >
-                {code}
+                {/* Flag rather than the code, to match the header. The
+                    link keeps its `aria-label`, so nothing is lost for
+                    a screen reader by dropping the two letters. */}
+                <Flag locale={code} className="size-5" />
               </Link>
             ))}
           </div>

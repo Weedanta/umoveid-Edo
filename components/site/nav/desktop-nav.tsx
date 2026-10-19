@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /** Shared by the plain links and the Services trigger, so the two never
  *  drift apart by a pixel of padding. */
 const ITEM =
-  "flex h-9 items-center rounded-full px-3.5 text-[13.5px] font-medium transition-colors";
+  "flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors";
 
 /**
  * Desktop navigation.
