@@ -54,7 +54,12 @@ export function ServiceTabs({
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className="no-scrollbar flex gap-1 overflow-x-auto"
+      /* The mask is the only thing telling a phone that two more
+         services exist. Without it the row is cut dead at the container
+         edge and reads as the end of the list, so "Airport transfer"
+         and "Long-term rental" were simply never found. It switches off
+         once everything fits on one line. */
+      className="no-scrollbar flex gap-1 overflow-x-auto [--fade:1.5rem] [mask-image:linear-gradient(to_right,black_calc(100%-var(--fade)),transparent)] lg:[mask-image:none]"
     >
       {SERVICE_OPTIONS.map((opt) => {
         const active = opt.value === value;
