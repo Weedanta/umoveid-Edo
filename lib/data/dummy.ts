@@ -362,16 +362,16 @@ export const addons: Addon[] = [
 ];
 
 export const drivers: Driver[] = [
-  { id: "drv-wayan", full_name: "I Wayan Sudarma", languages: ["id", "en"], years_experience: 12, daily_rate: 450_000, active: true, photo_url: "/drivers/wayan.jpg",
+  { id: "drv-wayan", full_name: "I Wayan Sudarma", languages: ["id", "en"], years_experience: 12, daily_rate: 450_000, active: true, photo_url: "/drivers/wayan.webp",
     bio_en: "Twelve years driving guests around Bali, most of them families. Knows which Ubud road floods in February and which one does not.",
     bio_id: "Dua belas tahun mengantar tamu keliling Bali, sebagian besar keluarga. Hafal jalan Ubud mana yang banjir di bulan Februari dan mana yang tidak." },
-  { id: "drv-komang", full_name: "Komang Aditya", languages: ["id", "en", "ja"], years_experience: 8, daily_rate: 500_000, active: true, photo_url: "/drivers/komang.jpg",
+  { id: "drv-komang", full_name: "Komang Aditya", languages: ["id", "en", "ja"], years_experience: 8, daily_rate: 500_000, active: true, photo_url: "/drivers/komang.webp",
     bio_en: "Speaks conversational Japanese after six years with a Tokyo tour operator. Handles airport runs at any hour without complaint.",
     bio_id: "Bisa berbahasa Jepang percakapan setelah enam tahun bersama operator tur Tokyo. Menangani antar-jemput bandara jam berapa pun tanpa mengeluh." },
-  { id: "drv-putu", full_name: "Putu Ariawan", languages: ["id", "en"], years_experience: 15, daily_rate: 475_000, active: true, photo_url: "/drivers/putu.jpg",
+  { id: "drv-putu", full_name: "Putu Ariawan", languages: ["id", "en"], years_experience: 15, daily_rate: 475_000, active: true, photo_url: "/drivers/putu.webp",
     bio_en: "Fifteen years, mostly corporate groups and Hiace convoys. The one dispatched when a MICE schedule cannot slip.",
     bio_id: "Lima belas tahun, kebanyakan rombongan korporat dan konvoi Hiace. Orang yang dikirim saat jadwal MICE tidak boleh meleset." },
-  { id: "drv-gede", full_name: "Gede Mahendra", languages: ["id", "en"], years_experience: 6, daily_rate: 425_000, active: true, photo_url: "/drivers/gede.jpg",
+  { id: "drv-gede", full_name: "Gede Mahendra", languages: ["id", "en"], years_experience: 6, daily_rate: 425_000, active: true, photo_url: "/drivers/gede.webp",
     bio_en: "A photographer before he was a driver, so he knows where the light is good at six in the morning and will stop for it.",
     bio_id: "Dulu fotografer sebelum jadi sopir, jadi dia tahu di mana cahaya bagus pukul enam pagi dan mau berhenti untuk itu." },
 ];
