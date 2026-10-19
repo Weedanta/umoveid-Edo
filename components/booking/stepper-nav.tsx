@@ -44,7 +44,13 @@ export function StepperNav({
                 onClick={() => reachable && onJump(i)}
                 aria-current={active ? "step" : undefined}
                 className={cn(
-                  "flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors sm:gap-3 sm:px-3",
+                  /* `shrink-0`, not `flex-1`. The connector line below is
+                     also `flex-1`, and when the button competed with it
+                     the label lost: "Rental details" needed 90px and was
+                     handed 23px, so the step read "R…" on a 1038px
+                     screen with 900px to spare. The button takes its
+                     natural width now and the line absorbs the rest. */
+                  "flex shrink-0 items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors sm:gap-3 sm:px-3",
                   reachable ? "cursor-pointer" : "cursor-not-allowed",
                   active && "bg-secondary",
                   done && "hover:bg-secondary/60",
@@ -62,7 +68,7 @@ export function StepperNav({
                 </span>
                 <span
                   className={cn(
-                    "hidden truncate text-sm font-medium sm:block",
+                    "hidden text-sm font-medium whitespace-nowrap sm:block",
                     active ? "text-foreground" : "text-muted-foreground",
                   )}
                 >

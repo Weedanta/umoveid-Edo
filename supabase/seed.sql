@@ -288,19 +288,19 @@ insert into addons (id, name_en, name_id, note_en, note_id, price_type, price, i
 
 insert into drivers (id, full_name, languages, years_experience, daily_rate, active, photo_url, bio_en, bio_id) values
   ('66666666-0000-0000-0000-000000000001', 'I Wayan Sudarma', array['id','en'], 12, 450000, true,
-   '/drivers/wayan.jpg',
+   '/drivers/wayan.webp',
    'Twelve years driving guests around Bali, most of them families. Knows which Ubud road floods in February and which one does not.',
    'Dua belas tahun mengantar tamu keliling Bali, sebagian besar keluarga. Hafal jalan Ubud mana yang banjir di bulan Februari dan mana yang tidak.'),
   ('66666666-0000-0000-0000-000000000002', 'Komang Aditya', array['id','en','ja'], 8, 500000, true,
-   '/drivers/komang.jpg',
+   '/drivers/komang.webp',
    'Speaks conversational Japanese after six years with a Tokyo tour operator. Handles airport runs at any hour without complaint.',
    'Bisa berbahasa Jepang percakapan setelah enam tahun bersama operator tur Tokyo. Menangani antar-jemput bandara jam berapa pun tanpa mengeluh.'),
   ('66666666-0000-0000-0000-000000000003', 'Putu Ariawan', array['id','en'], 15, 475000, true,
-   '/drivers/putu.jpg',
+   '/drivers/putu.webp',
    'Fifteen years, mostly corporate groups and Hiace convoys. The one dispatched when a MICE schedule cannot slip.',
    'Lima belas tahun, kebanyakan rombongan korporat dan konvoi Hiace. Orang yang dikirim saat jadwal MICE tidak boleh meleset.'),
   ('66666666-0000-0000-0000-000000000004', 'Gede Mahendra', array['id','en'], 6, 425000, true,
-   '/drivers/gede.jpg',
+   '/drivers/gede.webp',
    'A photographer before he was a driver, so he knows where the light is good at six in the morning and will stop for it.',
    'Dulu fotografer sebelum jadi sopir, jadi dia tahu di mana cahaya bagus pukul enam pagi dan mau berhenti untuk itu.');
 

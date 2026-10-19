@@ -4,7 +4,7 @@ import { ArrowUpRight, Briefcase, Fuel, Gauge, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { href, t, type Locale } from "@/lib/i18n";
 import { idr, cn } from "@/lib/utils";
-import type { Vehicle } from "@/lib/types";
+import type { ServiceType, Vehicle } from "@/lib/types";
 
 const FUEL_LABEL: Record<Vehicle["fuel_type"], { en: string; id: string }> = {
   electric: { en: "Electric", id: "Listrik" },
@@ -25,6 +25,9 @@ interface VehicleCardProps {
   image: string;
   categoryName: string;
   fromRate: number;
+  /** Which service `fromRate` buys. Omitted on the search page, where a
+      concrete total is shown instead of a headline rate. */
+  fromService?: ServiceType | null;
   /** Passed through to the detail page so the date range survives. */
   query?: string;
   /** Total for the searched range, shown instead of the daily rate. */
@@ -46,6 +49,7 @@ export function VehicleCard({
   image,
   categoryName,
   fromRate,
+  fromService,
   query,
   computed,
   unitsLeft,
@@ -146,6 +150,17 @@ export function VehicleCard({
                     /{t(locale, { en: "day", id: "hari" })}
                   </span>
                 </p>
+                {/* On a model sold both ways the cheapest rate is the
+                    self-drive one. Saying so here is the difference
+                    between a headline price and a bait price. */}
+                {fromService === "self_drive" && (
+                  <p className="text-muted-foreground mt-0.5 text-[11px] leading-snug">
+                    {t(locale, {
+                      en: "self-drive · with driver costs more",
+                      id: "lepas kunci · dengan sopir lebih mahal",
+                    })}
+                  </p>
+                )}
               </>
             )}
           </div>

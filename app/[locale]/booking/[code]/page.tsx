@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, MessageCircle, Timer } from "lucide-react";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/booking/status-badge";
+import { ConfirmMessage } from "@/components/booking/confirm-message";
+import { HoldCountdown } from "@/components/booking/hold-countdown";
 import { Reveal } from "@/components/motion/reveal";
 import { getBookingDetail } from "@/lib/data/repo";
 import { fmtDateTime, rentalDays } from "@/lib/dates";
 import { SERVICE_LABELS } from "@/lib/pricing";
-import { bookingMessage } from "@/lib/whatsapp";
+import { bookingMessage, bookingMessageText } from "@/lib/whatsapp";
 import { href, isLocale, t, type Locale } from "@/lib/i18n";
 import { idr } from "@/lib/utils";
 
@@ -35,25 +37,27 @@ export default async function BookingStatusPage({
     detail;
   const days = rentalDays(booking.start_at, booking.end_at);
 
-  const waLink = bookingMessage(
-    {
-      code: booking.booking_code,
-      vehicleName: `${vehicle.brand} ${vehicle.model}`,
-      serviceLabel: SERVICE_LABELS[booking.service_type][lang],
-      startAt: booking.start_at,
-      endAt: booking.end_at,
-      pickupLabel:
-        (lang === "id" ? pickupZone?.name_id : pickupZone?.name_en) ?? "-",
-      returnLabel:
-        (lang === "id" ? returnZone?.name_id : returnZone?.name_en) ?? "-",
-      days,
-      total: booking.total,
-      customerName: customer?.full_name ?? "-",
-      country: customer?.country,
-      note: booking.customer_note,
-    },
-    lang,
-  );
+  const waSummary = {
+    code: booking.booking_code,
+    vehicleName: `${vehicle.brand} ${vehicle.model}`,
+    serviceLabel: SERVICE_LABELS[booking.service_type][lang],
+    startAt: booking.start_at,
+    endAt: booking.end_at,
+    pickupLabel:
+      (lang === "id" ? pickupZone?.name_id : pickupZone?.name_en) ?? "-",
+    returnLabel:
+      (lang === "id" ? returnZone?.name_id : returnZone?.name_en) ?? "-",
+    days,
+    total: booking.total,
+    customerName: customer?.full_name ?? "-",
+    country: customer?.country,
+    note: booking.customer_note,
+  };
+
+  /* The same message twice: once encoded for the button, once as text
+     the reader can actually see and copy. */
+  const waLink = bookingMessage(waSummary, lang);
+  const waText = bookingMessageText(waSummary, lang);
 
   return (
     <section className="pt-28 pb-section lg:pt-36 lg:pb-section-lg">
@@ -154,17 +158,13 @@ export default async function BookingStatusPage({
           </dl>
 
           {booking.status === "pending" && booking.hold_expires_at && (
-            <p className="text-warn bg-warn/10 flex flex-wrap items-start gap-x-1.5 gap-y-1 border-t px-5 py-4 text-sm">
-              <Timer className="mt-0.5 size-4 shrink-0" aria-hidden />
-              {t(lang, {
-                en: "This vehicle is held for you until",
-                id: "Kendaraan ini kami tahan untuk Anda sampai",
-              })}{" "}
-              <time dateTime={booking.hold_expires_at} className="font-semibold">
-                {fmtDateTime(booking.hold_expires_at, lang)}
-              </time>
-            </p>
+            <HoldCountdown expiresAt={booking.hold_expires_at} locale={lang} />
           )}
+        </Reveal>
+
+        {/* "Send the message below" now has a message below it. */}
+        <Reveal delay={0.15}>
+          <ConfirmMessage text={waText} locale={lang} />
         </Reveal>
 
         <Reveal delay={0.2} className="mt-8 flex flex-col gap-3 sm:flex-row">

@@ -80,7 +80,12 @@ export function DateRangeField({
   label,
 }: DateRangeFieldProps) {
   const [open, setOpen] = useState(false);
-  const wide = useMediaQuery("(min-width: 768px)");
+  /* Height matters as much as width here. The two-month grid plus the
+     hour pickers needs about 500px, so a 1366x768 laptop — the single
+     most common desktop size — has nowhere to put an anchored popover
+     and used to hang it off the top of the screen. Anything shorter
+     than the panel gets the sheet, which is the better panel anyway. */
+  const wide = useMediaQuery("(min-width: 768px) and (min-height: 820px)");
 
   const start = splitWitaInput(from);
   const end = splitWitaInput(to);
@@ -169,7 +174,10 @@ export function DateRangeField({
         <SheetContent
           side="bottom"
           showCloseButton={false}
-          className="max-h-[90dvh] gap-0 overflow-y-auto rounded-t-2xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+          /* A short desktop lands here too, where an edge-to-edge sheet
+             would strand a 343px calendar in the middle of 1366px of
+             nothing. Centring it keeps the panel the same shape on both. */
+          className="mx-auto max-h-[90dvh] w-full gap-0 overflow-y-auto rounded-t-2xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:max-w-xl"
         >
           <SheetHeader className="px-0 pt-1 pb-4">
             <SheetTitle>
@@ -198,6 +206,17 @@ export function DateRangeField({
       <PopoverContent align="start" className="w-auto p-5">
         {calendar}
         {hours}
+
+        {/* The sheet has always confirmed the choice back to you. The
+            popover used to just sit there until you clicked away, which
+            left the day count — the number the price is built from —
+            unacknowledged. */}
+        <div className="mt-5 flex justify-end">
+          <Button type="button" onClick={() => setOpen(false)}>
+            {t(locale, { en: "Done", id: "Selesai" })} &middot; {nights}{" "}
+            {t(locale, { en: "days", id: "hari" })}
+          </Button>
+        </div>
       </PopoverContent>
     </Popover>
   );

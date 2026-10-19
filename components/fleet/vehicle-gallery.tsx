@@ -52,16 +52,33 @@ export function VehicleGallery({
           className="animate-in fade-in object-cover duration-500"
         />
 
-        <GalleryButton side="left" onClick={() => step(-1)} locale={locale} />
-        <GalleryButton side="right" onClick={() => step(1)} locale={locale} />
+        {/* Arrows and a counter on a gallery of one are furniture that
+            does nothing when clicked. */}
+        {images.length > 1 && (
+          <>
+            <GalleryButton
+              side="left"
+              onClick={() => step(-1)}
+              locale={locale}
+            />
+            <GalleryButton
+              side="right"
+              onClick={() => step(1)}
+              locale={locale}
+            />
 
-        <span className="bg-background/85 tnum absolute bottom-3 left-3 rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur">
-          {active + 1} / {images.length}
-        </span>
+            <span className="bg-background/85 tnum absolute bottom-3 left-3 rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur">
+              {active + 1} / {images.length}
+            </span>
+          </>
+        )}
       </div>
 
       {/* --- labelled thumbnails --- */}
-      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div
+        hidden={images.length < 2}
+        className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+      >
         {images.map((image, i) => (
           <button
             key={image.id}
@@ -90,10 +107,17 @@ export function VehicleGallery({
         ))}
       </div>
 
+      {/* This line used to promise "photographs of the actual
+          <model> in our fleet, not manufacturer press images". The
+          current assets do not support that claim — see the fleet
+          photography note in the QA report — and a promise of
+          authenticity is exactly the kind a visitor checks. Put the
+          original sentence back once the real shoot lands; until then
+          the caption says only what is true. */}
       <p className="text-muted-foreground text-xs">
         {t(locale, {
-          en: `Photographs of the actual ${vehicleName} in our fleet, not manufacturer press images.`,
-          id: `Foto ${vehicleName} yang benar-benar ada di armada kami, bukan foto katalog pabrikan.`,
+          en: `Every ${vehicleName} in the fleet is tracked by number plate, so the unit you are shown for a date is the unit you get.`,
+          id: `Setiap ${vehicleName} di armada kami dilacak per nomor polisi, jadi unit yang Anda lihat untuk satu tanggal adalah unit yang Anda dapat.`,
         })}
       </p>
     </div>

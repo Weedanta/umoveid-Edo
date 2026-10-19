@@ -1,5 +1,6 @@
 "use client";
 
+import { cloneElement, isValidElement } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FieldRow } from "@/components/fleet/calculator-helpers";
@@ -157,17 +158,33 @@ function Field({
   error?: string;
   children: React.ReactNode;
 }) {
+  const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+  const describedBy = error ? errorId : hint ? hintId : undefined;
+
   return (
     <div className={cn(error && "[&_input]:border-destructive")}>
       <FieldRow id={id} label={label}>
-        {children}
+        {/* The message is only worth writing if the control points at
+            it. Without `aria-describedby` a screen reader announces
+            "Full name, edit, invalid" and stops, so the one sentence
+            that says how to fix it never gets read. Wiring it here
+            rather than at six call sites means a field added later
+            cannot quietly skip it. */}
+        {isValidElement<{ "aria-describedby"?: string }>(children)
+          ? cloneElement(children, { "aria-describedby": describedBy })
+          : children}
       </FieldRow>
       {error ? (
-        <p role="alert" className="text-destructive mt-1.5 text-xs">
+        <p id={errorId} role="alert" className="text-destructive mt-1.5 text-xs">
           {error}
         </p>
       ) : (
-        hint && <p className="text-muted-foreground mt-1.5 text-xs">{hint}</p>
+        hint && (
+          <p id={hintId} className="text-muted-foreground mt-1.5 text-xs">
+            {hint}
+          </p>
+        )
       )}
     </div>
   );

@@ -101,9 +101,15 @@ export default async function VehiclePage({
       />
 
       <section className="pb-section lg:pb-section-lg">
-        <div className="shell grid gap-10 lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-12">
+        {/* The `minmax(0,…)` tracks are load-bearing. Grid items default to
+            `min-width: auto`, so the widest thing in the left column (the
+            rate table, the feature rail) sets that track's floor. Left as
+            plain `fr` it pushed both tracks past the viewport between
+            1024px and ~1115px, and `overflow-x: clip` on <body> meant
+            there was no scrollbar left to reach the quote panel with. */}
+        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
           {/* --- main column --- */}
-          <div className="space-y-14 lg:space-y-16">
+          <div className="min-w-0 space-y-14 lg:space-y-16">
             <Reveal from="none">
               <VehicleGallery images={images} locale={lang} vehicleName={name} />
             </Reveal>
@@ -149,7 +155,7 @@ export default async function VehiclePage({
           </div>
 
           {/* --- sticky quote panel --- */}
-          <div className="lg:sticky lg:top-24">
+          <div className="min-w-0 lg:sticky lg:top-24">
             <Suspense fallback={<Skeleton className="h-[640px] w-full rounded-[14px]" />}>
               <BookingCalculator
                 locale={lang}

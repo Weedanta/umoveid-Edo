@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { cn } from "@/lib/utils";
 import { generalEnquiry } from "@/lib/whatsapp";
@@ -9,18 +6,19 @@ import { t, type Locale } from "@/lib/i18n";
 /**
  * Floating WhatsApp button. PRD HP-09.
  *
- * Icon only. The label rode along inside the button for no reason: the
- * mark is one of the most recognised on the internet, and spelling it
- * out turned a 56px target into a slab wide enough to sit on top of the
- * page content it was floating over.
+ * The site's one contact point. The header used to carry a second one —
+ * the phone number in a green pill — which meant two competing calls to
+ * action a screen apart, both opening the same chat. Now there is just
+ * this, pinned bottom-right on every page from the first paint.
  *
- * The name survives in two places that matter more than a printed
- * label: `aria-label` for screen readers, and a tooltip on pointer
- * devices for anyone who wants confirmation before they tap.
+ * It used to hide until the visitor scrolled 600px, so as not to
+ * compete with the search widget. With the header pill gone that would
+ * leave the first screen with no way to reach a person at all, so it
+ * stays put.
  *
- * Appears only after the visitor has scrolled past the hero, so it
- * never competes with the search widget, and clears the iOS home
- * indicator via the safe area inset.
+ * Icon only. The mark is one of the most recognised on the internet;
+ * the name survives as `aria-label` for screen readers and as a tooltip
+ * on pointer devices.
  *
  * Its offset comes from `--fab-bottom` rather than a literal, because a
  * page that pins its own action bar to the bottom of a phone needs the
@@ -28,15 +26,6 @@ import { t, type Locale } from "@/lib/i18n";
  * stylesheet, which is exactly what has to stay possible.
  */
 export function WhatsAppFab({ locale }: { locale: Locale }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const label = t(locale, {
     en: "Chat on WhatsApp",
     id: "Chat lewat WhatsApp",
@@ -52,11 +41,8 @@ export function WhatsAppFab({ locale }: { locale: Locale }) {
       className={cn(
         "group fixed right-4 z-40 grid size-14 place-items-center rounded-full",
         "bg-primary text-primary-foreground shadow-lg shadow-black/40",
-        "ease-out-expo transition-all duration-300",
+        "ease-out-expo transition-[filter,transform] duration-300",
         "hover:brightness-110 focus-visible:brightness-110 active:scale-95",
-        visible
-          ? "translate-y-0 scale-100 opacity-100"
-          : "pointer-events-none translate-y-3 scale-95 opacity-0",
       )}
       style={{ bottom: "var(--fab-bottom)" }}
     >

@@ -29,9 +29,14 @@ export async function generateMetadata({
   const id = locale === "id";
 
   return {
-    title: id
-      ? "Sewa Mobil Premium & Sopir Pribadi di Bali"
-      : "Premium Car Rental and Private Driver in Bali",
+    /* Absolute, because `title.template` does not apply to the segment
+       that declares it — and the layout that declares it is this page's
+       own segment now that `[locale]` owns the root layout. */
+    title: {
+      absolute: id
+        ? "Sewa Mobil Premium & Sopir Pribadi di Bali | U-Move"
+        : "Premium Car Rental and Private Driver in Bali | U-Move",
+    },
     description: id
       ? "Denza D9, Alphard, dan Hiace dengan sopir di seluruh Bali. Tarif terbuka, foto armada asli, ketersediaan bisa dicek per tanggal."
       : "Chauffeured Denza D9, Alphard and Hiace across Bali. Published rates, real fleet photos, and availability you can check by date.",

@@ -121,6 +121,7 @@ export function FleetReel({
                   locale === "id" ? card.categoryName.id : card.categoryName.en
                 }
                 fromRate={card.fromRate}
+                fromService={card.fromService}
               />
             </div>
           ))}

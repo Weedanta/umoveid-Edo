@@ -123,6 +123,24 @@ export function BookingFlow({
     return found;
   }, [fullDays, startISO, endISO, rangeInvalid]);
 
+  /**
+   * Put the cursor on the first field that failed.
+   *
+   * Validation used to leave focus on the Continue button, which on a
+   * keyboard or a screen reader means shift-tabbing back up a six-field
+   * form hunting for the one that is wrong. The errors render on the
+   * next paint, so this waits a frame before looking for them.
+   */
+  function focusFirstInvalid() {
+    requestAnimationFrame(() => {
+      const first = document.querySelector<HTMLElement>(
+        '[aria-invalid="true"]',
+      );
+      first?.focus();
+      first?.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  }
+
   function next() {
     if (step === 0) {
       if (rangeInvalid) {
@@ -165,6 +183,7 @@ export function BookingFlow({
             id: "Periksa kolom yang ditandai.",
           }),
         );
+        focusFirstInvalid();
         return;
       }
       setErrors({});
