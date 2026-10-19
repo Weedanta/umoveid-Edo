@@ -66,6 +66,7 @@ export default async function FleetPage({ params }: PageProps<"/[locale]/fleet">
                   locale === "id" ? card.categoryName.id : card.categoryName.en
                 }
                 fromRate={card.fromRate}
+                fromService={card.fromService}
               />
             ))}
           </StaggerGroup>
