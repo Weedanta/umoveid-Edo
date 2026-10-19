@@ -54,7 +54,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* --- identity --- */}
           <div className="max-w-sm">
-            <Logo locale={locale} imageClassName="h-11 sm:h-12" />
+            {/* The mark, not the lockup. The footer already sets the
+                tagline as live text further down; the lockup's baked-in
+                copy rendered under 6px tall here and said it twice. */}
+            <Logo locale={locale} imageClassName="h-12 sm:h-14" />
             <p className="text-muted-foreground mt-5 text-[15px] leading-relaxed">
               {t(locale, {
                 en: "Premium chauffeured travel across Bali. Published rates, real fleet photos, and availability you can check before you commit.",

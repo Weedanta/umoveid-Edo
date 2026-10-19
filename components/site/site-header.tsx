@@ -3,13 +3,11 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/site/logo";
 import { LocaleSwitch } from "@/components/site/locale-switch";
 import { MobileMenuButton, MobileMenuPanel } from "@/components/site/mobile-nav";
 import { DesktopNav } from "@/components/site/nav/desktop-nav";
-import { WA_DISPLAY, generalEnquiry } from "@/lib/whatsapp";
 import { chrome, href, t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -106,16 +104,29 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             : "bg-ink-950/45 max-w-6xl backdrop-blur-xl",
         )}
       >
-        <div className="flex h-14 items-center gap-2 pr-2 pl-3 sm:h-16 sm:pr-3 sm:pl-5">
-          <div className="shrink-0">
-            <Logo locale={locale} />
+        {/* Left padding is deliberately larger than the right. The
+            capsule ends in a 32px curve; "Book now" is round and nests
+            into it at 12px, but the logo is a flat-edged shape and
+            needs more room before it stops looking pinned to the edge. */}
+        <div className="flex h-14 items-center gap-2 pr-2 pl-5 sm:h-16 sm:pr-3 sm:pl-7">
+          {/* `flex`, so the logo link is not sat on a text line box —
+              that left descender space under it and floated the mark 3px
+              above everything else in the bar, by accident.
+
+              The 3px lift is deliberate. The roofline sits above the
+              letters, so the "move" lettering is centred about 12% of
+              the art's height below the image's own middle. Lifting the
+              image by that much lines the letters up with the nav text,
+              which is the alignment the eye actually checks. */}
+          <div className="flex shrink-0 -translate-y-[3px]">
+            <Logo locale={locale} priority />
           </div>
 
           <div className="flex flex-1 justify-center">
             <DesktopNav locale={locale} />
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-2">
             <div className="hidden sm:block">
               <LocaleSwitch locale={locale} />
             </div>
@@ -124,26 +135,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               asChild
               size="sm"
               variant="outline"
-              className="hidden h-10 rounded-full border-white/15 bg-white/5 px-4 text-[13.5px] sm:inline-flex"
+              className="hidden h-10 rounded-full border-white/15 bg-white/5 px-4 text-sm sm:inline-flex"
             >
               <Link href={href(locale, "/fleet")}>{t(locale, chrome.nav.book)}</Link>
             </Button>
 
-            <Button
-              asChild
-              size="sm"
-              className="hidden h-10 rounded-full pr-4 pl-3.5 text-[13.5px] xl:inline-flex"
-            >
-              <a
-                href={generalEnquiry(locale)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${t(locale, chrome.nav.whatsapp)} ${WA_DISPLAY}`}
-              >
-                <Phone className="size-4" aria-hidden />
-                <span className="font-mono tabular-nums">{WA_DISPLAY}</span>
-              </a>
-            </Button>
+            {/* No phone pill here any more. Contact lives in one place —
+                the WhatsApp button pinned bottom-right on every page —
+                instead of two competing green buttons a screen apart. */}
 
             <MobileMenuButton
               open={open}
