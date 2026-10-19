@@ -25,7 +25,10 @@ export const customerSchema = z.object({
   fullName: z.string().trim().min(2, "Enter your full name").max(120),
   email: z.email("Enter a valid email address"),
   whatsapp,
-  country: z.string().trim().min(2, "Select your country").max(80),
+  /* "Enter", not "Select" — the control is a text input, and telling
+     someone to select from a list that is not there is its own small
+     dead end. */
+  country: z.string().trim().min(2, "Enter your country of residence").max(80),
   flightNumber: z.string().trim().max(12).optional().or(z.literal("")),
   note: z.string().trim().max(600).optional().or(z.literal("")),
 });

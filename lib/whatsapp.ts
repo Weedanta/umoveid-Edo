@@ -12,9 +12,12 @@ import type { Locale } from "@/lib/i18n";
 
 export const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER ?? "6282145452390";
 
+function body(lines: Array<string | false | undefined>) {
+  return lines.filter(Boolean).join("\n");
+}
+
 function link(lines: Array<string | false | undefined>) {
-  const body = lines.filter(Boolean).join("\n");
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(body)}`;
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(body(lines))}`;
 }
 
 export interface BookingSummary {
@@ -32,10 +35,24 @@ export interface BookingSummary {
   note?: string;
 }
 
-/** The "Continue on WhatsApp" button on the booking status page. */
+/**
+ * The "Continue on WhatsApp" button on the booking status page.
+ *
+ * Built on top of `bookingMessageText` so the status page can show the
+ * reader the same words the button is about to send. It used to exist
+ * only inside the encoded href, while the page said "send the message
+ * below" above a message that was nowhere on the page.
+ */
 export function bookingMessage(b: BookingSummary, locale: Locale) {
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+    bookingMessageText(b, locale),
+  )}`;
+}
+
+/** The same message as plain text, for showing and for copying. */
+export function bookingMessageText(b: BookingSummary, locale: Locale) {
   if (locale === "id") {
-    return link([
+    return body([
       "Halo U-Move, saya ingin mengonfirmasi pemesanan ini:",
       "",
       `Kode booking : ${b.code}`,
@@ -52,7 +69,7 @@ export function bookingMessage(b: BookingSummary, locale: Locale) {
     ]);
   }
 
-  return link([
+  return body([
     "Hi U-Move, I would like to confirm this booking:",
     "",
     `Booking code : ${b.code}`,

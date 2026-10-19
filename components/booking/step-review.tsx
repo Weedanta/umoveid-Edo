@@ -94,6 +94,18 @@ export function StepReview({
             onCheckedChange={(v) => onAcceptChange(v === true)}
             className="mt-0.5 cursor-pointer"
             aria-describedby={error ? "bk-terms-error" : undefined}
+            aria-invalid={error ? true : undefined}
+            /* The visible label is this same sentence, but its two links
+               fall out of the computed accessible name, so the control
+               announced as "I have read and accept the and the ,
+               including the processing of my personal data" — a consent
+               box with the two things being consented to missing.
+               Spelling it out here keeps the announcement whole; the
+               label still toggles on click and the links still open. */
+            aria-label={t(locale, {
+              en: "I have read and accept the rental terms and the privacy policy, including the processing of my personal data for this booking.",
+              id: "Saya telah membaca dan menyetujui ketentuan sewa serta kebijakan privasi, termasuk pemrosesan data pribadi saya untuk pemesanan ini.",
+            })}
           />
           <Label
             htmlFor="bk-terms"
