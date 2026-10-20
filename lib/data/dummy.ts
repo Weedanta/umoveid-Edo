@@ -241,61 +241,80 @@ interface Frame {
  *
  * The descriptions below are written against the frame that is actually
  * there, which is why they are per-image rather than positional.
+ *
+ * Every vehicle now carries its own exterior and interior, shot to the
+ * same brief, so no gallery is padded and none borrows another model's
+ * car. The frame that showed a Honda Odyssey under the Zenix is gone.
  */
 const IMG_SETS: Record<string, Frame[]> = {
   "veh-denza-d9": [
     {
-      src: "/fleet/hero-coastal.webp",
+      src: "/fleet/denza-d9-exterior.webp",
       view: "exterior",
-      en: "front three-quarter on a coast road at sunset",
-      id: "tampak depan serong di jalan pesisir saat matahari terbenam",
+      en: "front three-quarter on a wet coastal road",
+      id: "tampak depan serong di jalan pesisir yang basah",
     },
     {
-      src: "/fleet/cabin-detail.webp",
+      src: "/fleet/denza-d9-interior.webp",
       view: "interior",
-      en: "second row captain seats",
-      id: "kursi kapten baris kedua",
+      en: "second row captain seats with the leg rests out",
+      id: "kursi kapten baris kedua dengan sandaran kaki terbuka",
     },
   ],
   "veh-alphard": [
     {
-      src: "/fleet/mpv-driveway.webp",
+      src: "/fleet/alphard-exterior.webp",
       view: "exterior",
-      en: "front three-quarter on a villa driveway at dusk",
-      id: "tampak depan serong di halaman vila menjelang malam",
+      en: "front three-quarter on a villa driveway",
+      id: "tampak depan serong di halaman vila",
     },
     {
-      src: "/fleet/chauffeur-door.webp",
-      view: "exterior",
-      en: "driver holding the rear door open",
-      id: "sopir membukakan pintu belakang",
+      src: "/fleet/alphard-interior.webp",
+      view: "interior",
+      en: "second row leather captain seats through the open sliding door",
+      id: "kursi kapten kulit baris kedua dari pintu geser yang terbuka",
     },
   ],
   "veh-hiace": [
     {
-      src: "/fleet/van-airport.webp",
+      src: "/fleet/hiace-exterior.webp",
       view: "exterior",
-      en: "side profile at the airport arrivals kerb",
-      id: "tampak samping di area kedatangan bandara",
+      en: "side profile at an arrivals kerb with a luggage trolley alongside",
+      id: "tampak samping di area kedatangan dengan troli bagasi di sebelahnya",
+    },
+    {
+      src: "/fleet/hiace-interior.webp",
+      view: "interior",
+      en: "passenger cabin looking down the aisle from the sliding door",
+      id: "kabin penumpang dilihat dari pintu geser ke arah lorong",
     },
   ],
   "veh-fortuner": [
     {
-      src: "/fleet/suv-mountain.webp",
+      src: "/fleet/fortuner-exterior.webp",
       view: "exterior",
-      en: "front three-quarter on a mountain road",
-      id: "tampak depan serong di jalan pegunungan",
+      en: "front three-quarter on a muddy jungle track",
+      id: "tampak depan serong di jalur hutan berlumpur",
+    },
+    {
+      src: "/fleet/fortuner-interior.webp",
+      view: "interior",
+      en: "front cabin, leather seats and the centre touchscreen",
+      id: "kabin depan, jok kulit dan layar sentuh di tengah",
     },
   ],
-  /* TODO before launch: `mpv-village.webp` is a Honda Odyssey. It is the
-     only frame this model has, so it stays rather than leaving the page
-     imageless, but it must not ship — see the note in the QA report. */
   "veh-zenix": [
     {
-      src: "/fleet/mpv-village.webp",
+      src: "/fleet/zenix-exterior.webp",
       view: "exterior",
-      en: "seven-seat MPV parked in a village lane",
-      id: "MPV tujuh kursi terparkir di gang desa",
+      en: "front three-quarter in a village lane beside a temple wall",
+      id: "tampak depan serong di gang desa di samping tembok pura",
+    },
+    {
+      src: "/fleet/zenix-interior.webp",
+      view: "interior",
+      en: "second row captain seats through the open rear door",
+      id: "kursi kapten baris kedua dari pintu belakang yang terbuka",
     },
   ],
 };

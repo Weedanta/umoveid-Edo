@@ -81,7 +81,7 @@ export function ServicesMegaMenu({ locale }: { locale: Locale }) {
         className="border-ink-700 group relative flex min-h-[14rem] flex-col justify-end overflow-hidden rounded-[12px] border p-5"
       >
         <Image
-          src="/fleet/mpv-village.webp"
+          src="/fleet/zenix-exterior.webp"
           alt=""
           fill
           sizes="20rem"
