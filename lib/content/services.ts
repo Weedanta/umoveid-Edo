@@ -69,6 +69,12 @@ export interface ServiceCta {
   label: Copy;
   /** Locale-less path, passed through href() at render time. */
   path: string;
+  /**
+   * Frame behind the closing band. Local `/fleet` asset showing this
+   * service, not a mood shot: the band is scrimmed, so anything busier
+   * than one vehicle in one setting reads as noise.
+   */
+  image?: string;
 }
 
 export interface ServiceContent {
@@ -314,6 +320,7 @@ const carRental: ServiceContent = {
     },
     label: { en: "See the fleet", id: "Lihat armada" },
     path: "/fleet",
+    image: "/fleet/suv-mountain.webp",
   },
 };
 
@@ -482,6 +489,7 @@ const airportTransfer: ServiceContent = {
     },
     label: { en: "Start a booking", id: "Mulai pemesanan" },
     path: "/fleet",
+    image: "/fleet/van-airport.webp",
   },
 };
 
@@ -653,6 +661,7 @@ const privateDriver: ServiceContent = {
     },
     label: { en: "Choose a car", id: "Pilih mobil" },
     path: "/fleet",
+    image: "/fleet/chauffeur-door.webp",
   },
 };
 
@@ -907,6 +916,7 @@ const tourPackage: ServiceContent = {
     },
     label: { en: "See the fleet", id: "Lihat armada" },
     path: "/fleet",
+    image: "/fleet/rice-terrace.webp",
   },
 };
 
