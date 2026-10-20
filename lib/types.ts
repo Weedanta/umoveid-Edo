@@ -132,6 +132,15 @@ export interface DeliveryZone {
   transfer_fare: number;
   eta_minutes: number;
   active: boolean;
+  /**
+   * Square thumbnail of the area, shown beside the name in the
+   * pick-up pickers. A zone name on its own means nothing to someone
+   * who has not been to Bali; the photo gives them a place to picture.
+   */
+  photo_url: string;
+  /** The neighbourhoods this zone actually covers, named. */
+  landmark_en: string;
+  landmark_id: string;
 }
 
 export interface Driver {

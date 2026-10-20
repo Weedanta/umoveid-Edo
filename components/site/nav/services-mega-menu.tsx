@@ -7,7 +7,6 @@ import {
   Map,
   Plane,
   UserRound,
-  ArrowRight,
 } from "lucide-react";
 import {
   chrome,
@@ -66,14 +65,6 @@ export function ServicesMegaMenu({ locale }: { locale: Locale }) {
             );
           })}
         </ul>
-
-        <Link
-          href={href(locale, "/services")}
-          className="text-fg-muted hover:text-primary mt-1 flex items-center gap-1.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] tracking-wider uppercase transition-colors"
-        >
-          {t(locale, chrome.nav.allServices)}
-          <ArrowRight className="size-3.5" aria-hidden />
-        </Link>
       </div>
 
       <Link
@@ -81,7 +72,7 @@ export function ServicesMegaMenu({ locale }: { locale: Locale }) {
         className="border-ink-700 group relative flex min-h-[14rem] flex-col justify-end overflow-hidden rounded-[12px] border p-5"
       >
         <Image
-          src="/fleet/mpv-village.webp"
+          src="/fleet/zenix-exterior.webp"
           alt=""
           fill
           sizes="20rem"

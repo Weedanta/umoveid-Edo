@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { BrandNode } from "@/components/home/hall-of-fame/brand-node";
 import { FunnelBeam } from "@/components/home/hall-of-fame/funnel-beam";
 import { MarqueeRow } from "@/components/home/hall-of-fame/marquee-row";
 import { useCurvedMarquee } from "@/components/home/hall-of-fame/use-curved-marquee";
@@ -54,6 +55,7 @@ export function HallOfFame({
         <MarqueeRow row="row-top" items={items} locale={locale} />
         <MarqueeRow row="row-middle" items={items} locale={locale} reversed />
         <MarqueeRow row="row-bottom" items={items} locale={locale} />
+        <BrandNode />
       </div>
 
       <Reveal className="shell relative z-40 text-center">

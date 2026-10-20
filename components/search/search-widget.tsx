@@ -4,16 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { DateRangeField } from "@/components/search/date-range-field";
 import { ServiceTabs } from "@/components/search/service-tabs";
+import { ZoneSelect } from "@/components/search/zone-select";
 import { witaInputAt } from "@/lib/dates";
 import { href, t, type Locale } from "@/lib/i18n";
 import type { DeliveryZone, ServiceType } from "@/lib/types";
@@ -137,21 +131,14 @@ export function SearchWidget({
             icon={<MapPin className="size-3.5" aria-hidden />}
             htmlFor="sw-zone"
           >
-            <Select value={zone} onValueChange={setZone}>
-              <SelectTrigger
-                id="sw-zone"
-                className="!h-9 w-full border-0 bg-transparent px-0 shadow-none focus-visible:ring-0"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {zones.map((z) => (
-                  <SelectItem key={z.slug} value={z.slug}>
-                    {locale === "id" ? z.name_id : z.name_en}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <ZoneSelect
+              locale={locale}
+              zones={zones}
+              value={zone}
+              onChange={setZone}
+              id="sw-zone"
+              className="!h-9 w-full border-0 bg-transparent px-0 shadow-none focus-visible:ring-0"
+            />
           </Field>
 
           <Button
