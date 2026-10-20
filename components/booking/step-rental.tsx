@@ -6,6 +6,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { DateRangeField } from "@/components/search/date-range-field";
+import { ZoneSelect } from "@/components/search/zone-select";
 import { FieldRow, Stepper } from "@/components/fleet/calculator-helpers";
 import { SERVICE_LABELS } from "@/lib/pricing";
 import { t, type Locale } from "@/lib/i18n";
@@ -53,10 +54,8 @@ export function StepRental({
   /** Days the model is fully booked, as `yyyy-MM-dd`. */
   unavailable?: ReadonlySet<string>;
 }) {
-  const zoneName = (z: DeliveryZone) => (locale === "id" ? z.name_id : z.name_en);
   const needsAddress = (slug: string) => slug !== "ngurah-rai";
   const addonCount = Object.values(draft.addons).reduce((a, b) => a + b, 0);
-  const zoneFee = (z: DeliveryZone) => (z.fee > 0 ? " · " + idr(z.fee) : "");
 
   return (
     <div className="space-y-8">
@@ -101,22 +100,14 @@ export function StepRental({
               id="bk-pickup-zone"
               label={t(locale, { en: "Pick-up area", id: "Area penjemputan" })}
             >
-              <Select
+              <ZoneSelect
+                locale={locale}
+                zones={zones}
                 value={draft.pickupZone}
-                onValueChange={(v) => onChange({ pickupZone: v })}
-              >
-                <SelectTrigger id="bk-pickup-zone" className="h-11 w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {zones.map((z) => (
-                    <SelectItem key={z.slug} value={z.slug}>
-                      {zoneName(z)}
-                      {zoneFee(z)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                onChange={(v) => onChange({ pickupZone: v })}
+                id="bk-pickup-zone"
+                className="h-11 w-full"
+              />
             </FieldRow>
 
             {needsAddress(draft.pickupZone) && (
@@ -143,22 +134,14 @@ export function StepRental({
               id="bk-return-zone"
               label={t(locale, { en: "Return area", id: "Area pengembalian" })}
             >
-              <Select
+              <ZoneSelect
+                locale={locale}
+                zones={zones}
                 value={draft.returnZone}
-                onValueChange={(v) => onChange({ returnZone: v })}
-              >
-                <SelectTrigger id="bk-return-zone" className="h-11 w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {zones.map((z) => (
-                    <SelectItem key={z.slug} value={z.slug}>
-                      {zoneName(z)}
-                      {zoneFee(z)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                onChange={(v) => onChange({ returnZone: v })}
+                id="bk-return-zone"
+                className="h-11 w-full"
+              />
             </FieldRow>
 
             {needsAddress(draft.returnZone) && (
