@@ -46,7 +46,6 @@ export const chrome = {
     contact: { en: "Contact", id: "Kontak" },
     book: { en: "Book now", id: "Pesan sekarang" },
     whatsapp: { en: "WhatsApp", id: "WhatsApp" },
-    allServices: { en: "All services", id: "Semua layanan" },
     viewFleet: { en: "See the full fleet", id: "Lihat armada lengkap" },
     fleetBlurb: {
       en: "Every unit photographed as it is, listed under the plate you are booked on.",

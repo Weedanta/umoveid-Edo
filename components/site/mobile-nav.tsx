@@ -100,16 +100,16 @@ export function MobileMenuPanel({
         {navItems.map((item, i) =>
           item.children ? (
             <div key={item.path} className={row} style={step(i)}>
-              <Link
-                href={href(locale, item.path)}
-                onClick={onClose}
+              {/* A heading, not a link. There is no /services index to
+                  send anyone to; the six chips below are the section. */}
+              <p
                 className={cn(
                   "flex min-h-12 items-center text-[19px] font-medium tracking-tight",
                   isActive(item.path) ? "text-fg" : "text-fg-muted",
                 )}
               >
                 {t(locale, item.label)}
-              </Link>
+              </p>
               <div className="grid grid-cols-2 gap-1.5 pt-0.5 pb-2">
                 {item.children.map((child) => (
                   <Link
