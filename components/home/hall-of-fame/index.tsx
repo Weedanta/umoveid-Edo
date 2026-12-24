@@ -5,23 +5,11 @@ import { BrandNode } from "@/components/home/hall-of-fame/brand-node";
 import { FunnelBeam } from "@/components/home/hall-of-fame/funnel-beam";
 import { MarqueeRow } from "@/components/home/hall-of-fame/marquee-row";
 import { useCurvedMarquee } from "@/components/home/hall-of-fame/use-curved-marquee";
-import { Reveal } from "@/components/motion/reveal";
 import { generalEnquiry } from "@/lib/whatsapp";
 import { t, type Locale } from "@/lib/i18n";
 import type { Testimonial } from "@/lib/types";
 
-/**
- * Guest reviews. PRD HP-06.
- *
- * Replaces the masonry column of quote cards. A column asked a visitor
- * to read six reviews to believe there were sixty; a wall shows the
- * volume in one glance and lets them read whichever card happens to be
- * in front of them.
- *
- * Every review here is also rendered in full further down the page for
- * crawlers and for anyone who cannot use the moving version, so nothing
- * about this section is load bearing for SEO.
- */
+/** Guest reviews passing through the brand mark. PRD HP-06. */
 export function HallOfFame({
   locale,
   items,
@@ -34,22 +22,15 @@ export function HallOfFame({
 
   return (
     <section className="border-border relative overflow-hidden border-y py-section lg:py-section-lg">
-      <Reveal className="shell relative z-40 text-center">
+      <div className="shell relative z-40 text-center">
         <h2 className="font-display text-headline mx-auto max-w-3xl">
-          {t(locale, {
-            en: "Sixty trips, sixty verdicts.",
-            id: "Enam puluh perjalanan, enam puluh penilaian.",
-          })}
-          <br />
-          <span className="text-primary">
-            {t(locale, { en: "In their words.", id: "Dalam kata mereka." })}
-          </span>
+          {t(locale, { en: "What our guests say", id: "Kata tamu kami" })}
         </h2>
-      </Reveal>
+      </div>
 
       <div
         ref={canvasRef}
-        className="edge-fade-x relative mt-14 h-[560px] w-full sm:h-[680px] lg:h-[760px]"
+        className="edge-fade-x relative mt-6 h-[660px] w-full lg:h-[800px]"
       >
         <FunnelBeam />
         <MarqueeRow row="row-top" items={items} locale={locale} />
@@ -58,8 +39,8 @@ export function HallOfFame({
         <BrandNode />
       </div>
 
-      <Reveal className="shell relative z-40 text-center">
-        <p className="text-muted-foreground text-sm">
+      <div className="shell relative z-40 text-center">
+        <p className="text-muted-foreground text-body">
           {t(locale, {
             en: "Travelled with us and want to add yours?",
             id: "Pernah jalan bersama kami dan ingin menambahkan?",
@@ -76,7 +57,7 @@ export function HallOfFame({
             })}
           </a>
         </p>
-      </Reveal>
+      </div>
     </section>
   );
 }

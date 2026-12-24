@@ -94,7 +94,7 @@ export function resolveRate(
   };
 }
 
-/** Daily headline rate, the number printed on fleet cards. */
+/** Lowest published daily rate, for one service or across all of them. */
 export function dailyRate(
   rules: PricingRule[],
   vehicleId: string,
@@ -110,32 +110,23 @@ export function dailyRate(
   return Math.min(...candidates.map((r) => r.price));
 }
 
-/**
- * The headline rate *and* the service it actually buys.
- *
- * `dailyRate` collapses every service into one number, which on a model
- * priced for both self-drive and with-driver quietly advertises the
- * self-drive rate. On the Zenix that is Rp 700.000 against a real
- * with-driver rate of Rp 1.150.000 — a 64% jump between the card and
- * the quote, on a site whose first promise is transparent pricing.
- *
- * Returning the service alongside the number lets the card say which
- * one the price is for, and whether a dearer one exists.
- */
-export function cheapestDailyRate(
-  rules: PricingRule[],
-  vehicleId: string,
-): { price: number; serviceType: ServiceType; hasDearerService: boolean } | null {
-  const candidates = rules.filter(
-    (r) => r.vehicle_id === vehicleId && r.duration_unit === "daily",
-  );
-  if (candidates.length === 0) return null;
+/** The two rates U-Move always prints together, null where not offered. */
+export interface DailyRates {
+  selfDrive: number | null;
+  withDriver: number | null;
+}
 
-  const cheapest = candidates.reduce((a, b) => (b.price < a.price ? b : a));
+/**
+ * Both daily rates for a model.
+ *
+ * A card that shows only the lower one advertises the self-drive price
+ * to someone who expects a driver. The posters print the pair, and so
+ * does the site.
+ */
+export function dailyRates(rules: PricingRule[], vehicleId: string): DailyRates {
   return {
-    price: cheapest.price,
-    serviceType: cheapest.service_type,
-    hasDearerService: candidates.some((r) => r.price > cheapest.price),
+    selfDrive: dailyRate(rules, vehicleId, "self_drive") || null,
+    withDriver: dailyRate(rules, vehicleId, "with_driver") || null,
   };
 }
 
@@ -236,15 +227,6 @@ export function quote(input: QuoteInput): Quote {
     total,
     securityDeposit: vehicle.security_deposit,
     lines,
-  };
-}
-
-/** Flat fare quote for an airport transfer. No per-day maths involved. */
-export function transferQuote(zone: DeliveryZone, addonsTotal = 0) {
-  return {
-    fare: zone.transfer_fare,
-    addonsTotal,
-    total: zone.transfer_fare + addonsTotal,
   };
 }
 

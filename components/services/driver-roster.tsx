@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { StaggerGroup } from "@/components/motion/stagger-group";
 import { t, type Copy, type Locale } from "@/lib/i18n";
 import type { Driver } from "@/lib/types";
 
@@ -12,10 +11,8 @@ const LANGUAGE_NAMES: Record<string, Copy> = {
 /**
  * The actual roster. PRD SV-03.
  *
- * Real names, real years, real photographs. A private driver page that
- * shows a stock image of a man in a suit is asking a stranger to trust
- * a person the page will not name, which is the opposite of what the
- * service is selling.
+ * The profiles are still placeholder data. Replace them with the real
+ * drivers before launch.
  */
 export function DriverRoster({
   locale,
@@ -25,10 +22,7 @@ export function DriverRoster({
   drivers: Driver[];
 }) {
   return (
-    <StaggerGroup
-      className="grid gap-5 sm:grid-cols-2"
-      selector=":scope > article"
-    >
+    <div className="grid gap-5 sm:grid-cols-2">
       {drivers.map((driver) => (
         <article key={driver.id} className="card card-hover p-6">
           <div className="flex items-center gap-4">
@@ -64,6 +58,6 @@ export function DriverRoster({
           </p>
         </article>
       ))}
-    </StaggerGroup>
+    </div>
   );
 }

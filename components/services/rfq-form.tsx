@@ -71,7 +71,7 @@ export function RfqForm({
 
     const parsed = inquirySchema.safeParse({ ...values, inquiryType: type });
     if (!parsed.success) {
-      setErrors(fieldErrors(parsed.error));
+      setErrors(fieldErrors(parsed.error, locale));
       return;
     }
 
@@ -86,10 +86,6 @@ export function RfqForm({
       });
 
       if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as
-          | { fields?: Record<string, string> }
-          | null;
-        if (body?.fields) setErrors(body.fields);
         throw new Error("request failed");
       }
 
@@ -316,7 +312,7 @@ function Field({
     <div className={className}>
       <Label
         htmlFor={id}
-        className="text-muted-foreground mb-1.5 block text-[11px] font-semibold tracking-[0.14em] uppercase"
+        className="text-muted-foreground mb-1.5 block text-[13px] font-medium"
       >
         {label}
       </Label>

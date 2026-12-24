@@ -2,6 +2,7 @@ import {
   Armchair, Briefcase, Cog, Fuel, Users, CalendarDays, KeyRound, ShieldCheck,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { featureName } from "@/lib/content/features";
 import { t, type Locale } from "@/lib/i18n";
 import { idr } from "@/lib/utils";
 import type { Vehicle } from "@/lib/types";
@@ -85,7 +86,7 @@ export function SpecTable({
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border bg-border sm:grid-cols-4">
         {rows.map((row) => (
           <div key={row.label.en} className="bg-card p-4">
-            <dt className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase">
+            <dt className="text-muted-foreground flex items-center gap-1.5 text-[13px] font-medium">
               <span className="text-primary">{row.icon}</span>
               {t(locale, row.label)}
             </dt>
@@ -103,7 +104,7 @@ export function SpecTable({
           {vehicle.features.map((feature) => (
             <li key={feature}>
               <Badge variant="secondary" className="font-normal">
-                {feature}
+                {featureName(feature, locale)}
               </Badge>
             </li>
           ))}

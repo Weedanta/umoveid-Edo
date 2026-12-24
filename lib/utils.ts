@@ -46,14 +46,6 @@ export function roundRupiah(value: number) {
   return Math.round(value / 1000) * 1000
 }
 
-export function slugify(input: string) {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-}
-
 /** Clamps a number into a range. Used by sliders and the calendar grid. */
 export function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max)

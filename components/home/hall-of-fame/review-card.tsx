@@ -3,14 +3,7 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@/lib/types";
 
-/**
- * One published review, at the size the wall reads it.
- *
- * Deliberately not a photograph avatar. The reviews are real and the
- * guests are not stock models, so a monogram is the honest option and
- * seventy of them scrolling past stay quiet instead of turning the
- * section into a face collage.
- */
+/** One review. A monogram rather than a stock face. */
 export function ReviewCard({
   item,
   locale,
@@ -19,7 +12,7 @@ export function ReviewCard({
   locale: Locale;
 }) {
   return (
-    <figure className="hof-wrapper h-[132px] w-[320px] shrink-0">
+    <figure className="hof-wrapper h-[168px] w-[360px] shrink-0">
       <div className="hof-inner bg-card border-border h-full w-full origin-center rounded-2xl border p-4 will-change-transform">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -30,10 +23,10 @@ export function ReviewCard({
               {item.author_name.slice(0, 1)}
             </span>
             <figcaption className="min-w-0">
-              <span className="block truncate text-[13px] font-semibold">
+              <span className="block truncate text-[15px] font-semibold">
                 {item.author_name}
               </span>
-              <span className="text-muted-foreground block truncate text-[11px]">
+              <span className="text-muted-foreground block truncate text-[13px]">
                 {item.country}
               </span>
             </figcaption>
@@ -41,13 +34,13 @@ export function ReviewCard({
 
           <div className="flex shrink-0 flex-col items-end gap-1">
             <Rating value={item.rating} />
-            <span className="bg-secondary text-muted-foreground rounded-full px-2 py-0.5 text-[9px] font-semibold tracking-wide uppercase">
+            <span className="bg-secondary text-muted-foreground rounded-full px-2 py-0.5 text-[12px]">
               {item.vehicle_label}
             </span>
           </div>
         </div>
 
-        <blockquote className="text-muted-foreground mt-3 line-clamp-2 text-[12.5px] leading-relaxed">
+        <blockquote className="text-muted-foreground mt-3 line-clamp-3 text-[15px] leading-normal">
           {t(locale, { en: item.body_en, id: item.body_id })}
         </blockquote>
       </div>
@@ -71,7 +64,7 @@ function Rating({ value }: { value: number }) {
           )}
         />
       ))}
-      <span className="tnum ml-1 text-[10px] font-bold">
+      <span className="tnum ml-1 text-[12px] font-bold">
         {value.toFixed(1)}
       </span>
     </span>

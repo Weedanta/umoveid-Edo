@@ -32,7 +32,7 @@ import {
   type AvailabilityDataset,
   type SearchParams,
 } from "@/lib/availability";
-import { cheapestDailyRate, dailyRate } from "@/lib/pricing";
+import { dailyRate, dailyRates, type DailyRates } from "@/lib/pricing";
 import type {
   Booking,
   BookingAddon,
@@ -130,17 +130,13 @@ export async function getTestimonials() {
     .sort((a, b) => a.sort_order - b.sort_order);
 }
 
-/** A catalog card: model plus its headline price and hero image. */
+/** A catalog card: model, primary photo and both published rates. */
 export interface FleetCard {
   vehicle: Vehicle;
   categoryName: { en: string; id: string };
   image: string;
   fromRate: number;
-  /** The service `fromRate` buys, so the card can label it. */
-  fromService: ServiceType | null;
-  /** True when another service on this model costs more than `fromRate`. */
-  fromHasDearerService: boolean;
-  serviceTypes: ServiceType[];
+  rates: DailyRates;
   unitCount: number;
 }
 
@@ -148,21 +144,12 @@ export async function getFleetCards(): Promise<FleetCard[]> {
   const vehicles = await getVehicles();
   return vehicles.map((v) => {
     const category = _categories.find((c) => c.id === v.category_id);
-    const serviceTypes = Array.from(
-      new Set(_pricing.filter((p) => p.vehicle_id === v.id).map((p) => p.service_type)),
-    );
-    const cheapest = cheapestDailyRate(_pricing, v.id);
     return {
       vehicle: v,
       categoryName: { en: category?.name_en ?? "", id: category?.name_id ?? "" },
       image: primaryImage(v.id, _images),
       fromRate: dailyRate(_pricing, v.id),
-      /* Which service that headline rate actually buys, so the card can
-         say "self-drive" instead of letting a visitor carry a
-         with-driver assumption into a 64% dearer quote. */
-      fromService: cheapest?.serviceType ?? null,
-      fromHasDearerService: cheapest?.hasDearerService ?? false,
-      serviceTypes,
+      rates: dailyRates(_pricing, v.id),
       unitCount: _units.filter((u) => u.vehicle_id === v.id && u.status === "active").length,
     };
   });

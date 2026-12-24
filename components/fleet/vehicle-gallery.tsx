@@ -109,8 +109,8 @@ export function VehicleGallery({
 
       {/* This line used to promise "photographs of the actual
           <model> in our fleet, not manufacturer press images". The
-          current assets do not support that claim — see the fleet
-          photography note in the QA report — and a promise of
+          current assets do not support that claim, see the fleet
+          photography note in the QA report, and a promise of
           authenticity is exactly the kind a visitor checks. Put the
           original sentence back once the real shoot lands; until then
           the caption says only what is true. */}

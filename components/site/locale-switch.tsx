@@ -31,7 +31,7 @@ export function LocaleSwitch({ locale }: { locale: Locale }) {
     <div
       role="group"
       aria-label="Language"
-      /* 40px overall — 1px hairline, 3px padding, 32px buttons — the
+      /* 40px overall, 1px hairline, 3px padding, 32px buttons, the
          same height as "Book now" beside it. The fill and hairline are
          there so the two flags read as one control; at 7% white the
          container vanished against the glass and the idle flag floated
@@ -68,7 +68,7 @@ export function LocaleSwitch({ locale }: { locale: Locale }) {
  * Round flags as inline SVG, not emoji.
  *
  * Regional-indicator emoji have no flag glyphs in the Windows system
- * font, so the Indonesian flag renders there as the letters "ID" — the
+ * font, so the Indonesian flag renders there as the letters "ID", the
  * wrong look, and on a control whose whole job is to be a flag, no
  * information at all. Drawn shapes look the same on every platform.
  *
@@ -97,7 +97,7 @@ export function Flag({
   }
 
   /* English gets the Union Flag. At 20px the pinwheel offset of the red
-     diagonals would be a fraction of a pixel, so they sit centred — the
+     diagonals would be a fraction of a pixel, so they sit centred, the
      shape still reads as the flag, which is the entire job here. */
   return (
     <svg viewBox="10 0 40 40" className={shared} aria-hidden>

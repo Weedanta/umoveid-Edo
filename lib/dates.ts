@@ -24,11 +24,6 @@ const MONTHS: Record<Locale, string[]> = {
   id: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
 };
 
-const DAYS: Record<Locale, string[]> = {
-  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-  id: ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
-};
-
 /** "12 Sep 2026, 10:00" in the active language. */
 export function fmtDateTime(value: string | Date, locale: Locale = "en") {
   const d = toWita(value);
@@ -46,11 +41,6 @@ export function fmtDateTime(value: string | Date, locale: Locale = "en") {
 export function fmtDate(value: string | Date, locale: Locale = "en") {
   const d = toWita(value);
   return `${d.getDate()} ${MONTHS[locale][d.getMonth()]} ${d.getFullYear()}`;
-}
-
-export function fmtDayLabel(value: string | Date, locale: Locale = "en") {
-  const d = toWita(value);
-  return DAYS[locale][d.getDay()];
 }
 
 export function monthLabel(year: number, monthIndex: number, locale: Locale = "en") {
@@ -83,10 +73,6 @@ export function rangesOverlap(
   return new Date(aStart) < new Date(bEnd) && new Date(bStart) < new Date(aEnd);
 }
 
-export function eachDay(from: Date, count: number) {
-  return Array.from({ length: count }, (_, i) => addDays(startOfDay(from), i));
-}
-
 export { addDays, startOfDay, isSameDay };
 
 /** Value for a datetime-local input, expressed in WITA. */
@@ -111,6 +97,28 @@ export function toLocalInput(value: string | Date) {
  */
 export function fromWitaInput(value: string): string {
   return fromZonedTime(value, WITA).toISOString();
+}
+
+const WITA_INPUT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+
+/** True for a well-formed datetime-local string that names a real moment. */
+export function isWitaInput(value: string) {
+  return WITA_INPUT.test(value) && !Number.isNaN(fromZonedTime(value, WITA).getTime());
+}
+
+/**
+ * A rental window read from a URL, or null when it cannot be rented.
+ *
+ * Links get edited, truncated and reopened weeks later. A malformed
+ * date, a return before the collection and a window that already
+ * started all mean the same thing here: ask for the dates again.
+ */
+export function readRentalWindow(from?: string, to?: string) {
+  if (!from || !to || !isWitaInput(from) || !isWitaInput(to)) return null;
+
+  const start = new Date(fromWitaInput(from)).getTime();
+  const end = new Date(fromWitaInput(to)).getTime();
+  return end > start && start > Date.now() ? { from, to } : null;
 }
 
 /**

@@ -30,12 +30,12 @@ export const faqItems: FaqItem[] = [
     id: "same-car",
     featured: true,
     question: {
-      en: "Will I get the exact car in the photos?",
-      id: "Apakah saya mendapat mobil yang persis seperti di foto?",
+      en: "Will I get the model I booked?",
+      id: "Apakah saya mendapat model yang saya pesan?",
     },
     answer: {
-      en: "Yes. Availability here is tracked per number plate rather than per model, so when you book a Denza D9 the system assigns a specific unit and holds that plate for your dates. If that unit goes off the road before your trip we tell you and offer an equivalent or better one, we do not quietly substitute.",
-      id: "Ya. Ketersediaan di sini dilacak per plat nomor, bukan per model, jadi saat Anda memesan Denza D9 sistem menugaskan satu unit tertentu dan menahan plat itu untuk tanggal Anda. Bila unit itu tidak bisa jalan sebelum perjalanan Anda, kami memberi tahu dan menawarkan yang setara atau lebih baik, bukan menggantinya diam-diam.",
+      en: "Yes. When you book a Denza D9, one specific Denza D9 is held for your dates by number plate. Colour can differ from the photos on this site. If that unit goes off the road before your trip we tell you and offer an equivalent or better one, we do not quietly substitute.",
+      id: "Ya. Saat Anda memesan Denza D9, satu unit Denza D9 ditahan untuk tanggal Anda berdasarkan plat nomor. Warnanya bisa berbeda dari foto di situs ini. Bila unit itu tidak bisa jalan sebelum perjalanan Anda, kami memberi tahu dan menawarkan yang setara atau lebih baik, bukan menggantinya diam-diam.",
     },
   },
   {
@@ -46,8 +46,8 @@ export const faqItems: FaqItem[] = [
       id: "Apakah ada deposit jaminan?",
     },
     answer: {
-      en: "Only for self-drive rentals, and the amount depends on the vehicle class: Rp 2.000.000 for an Innova Zenix up to Rp 5.000.000 for a Denza D9. It is refunded in full on the day the car comes back in the condition it left in. Chauffeured bookings carry no deposit, because the car never leaves our driver.",
-      id: "Hanya untuk sewa lepas kunci, dan nominalnya tergantung kelas kendaraan: Rp 2.000.000 untuk Innova Zenix sampai Rp 5.000.000 untuk Denza D9. Dikembalikan penuh pada hari mobil kembali dalam kondisi seperti saat keluar. Pemesanan dengan sopir tidak ada deposit, karena mobilnya tidak pernah lepas dari sopir kami.",
+      en: "Only for self-drive rentals, and the amount depends on the car: Rp 2.000.000 for the Innova Zenix and Rp 3.000.000 for the Fortuner. It is refunded in full on the day the car comes back in the condition it left in. Chauffeured bookings carry no deposit, because the car never leaves our driver.",
+      id: "Hanya untuk sewa lepas kunci, dan nominalnya tergantung mobilnya: Rp 2.000.000 untuk Innova Zenix dan Rp 3.000.000 untuk Fortuner. Dikembalikan penuh pada hari mobil kembali dalam kondisi seperti saat keluar. Pemesanan dengan sopir tidak ada deposit, karena mobilnya tidak pernah lepas dari sopir kami.",
     },
   },
   {
@@ -70,8 +70,8 @@ export const faqItems: FaqItem[] = [
       id: "Bisakah saya membatalkan atau mengubah tanggal?",
     },
     answer: {
-      en: "Free cancellation up to 48 hours before pick-up. Inside 48 hours we keep the deposit portion, and a no-show is charged the first day. Date changes are free whenever the same unit is open on your new dates, which you can check yourself on the vehicle page before you message us.",
-      id: "Pembatalan gratis sampai 48 jam sebelum pengambilan. Di dalam 48 jam, bagian deposit kami tahan, dan ketidakhadiran dikenakan biaya satu hari pertama. Perubahan tanggal gratis selama unit yang sama kosong di tanggal baru Anda, dan itu bisa Anda cek sendiri di halaman kendaraan sebelum menghubungi kami.",
+      en: "Free cancellation up to 48 hours before pick-up. Inside 48 hours we keep the 30% down payment, and a no-show is charged the first day. Date changes are free whenever the same unit is open on your new dates, which you can check yourself on the vehicle page before you message us.",
+      id: "Pembatalan gratis sampai 48 jam sebelum pengambilan. Kurang dari 48 jam, uang muka 30% tidak dikembalikan, dan ketidakhadiran dikenakan biaya satu hari pertama. Perubahan tanggal gratis selama unit yang sama kosong di tanggal baru Anda, dan itu bisa Anda cek sendiri di halaman kendaraan sebelum menghubungi kami.",
     },
   },
   {
@@ -81,8 +81,8 @@ export const faqItems: FaqItem[] = [
       id: "Bolehkah membawa mobil keluar Bali?",
     },
     answer: {
-      en: "Ferry crossings to Java or Lombok need written approval at least three days ahead and carry a surcharge that covers the ferry, the driver's accommodation and the extra insurance. Self-drive units may not leave the island under any arrangement.",
-      id: "Penyeberangan ke Jawa atau Lombok butuh persetujuan tertulis minimal tiga hari sebelumnya dan dikenakan biaya tambahan yang mencakup feri, akomodasi sopir, dan asuransi tambahan. Unit lepas kunci tidak boleh keluar pulau dalam kondisi apa pun.",
+      en: "Yes, with our driver. Private charters from Bali to Java in a Denza D9 have set prices, from Rp 14.000.000 to Malang or Surabaya. For Lombok or another car, ask us at least three days ahead and we quote the ferry, the driver's accommodation and the extra insurance. Self-drive units may not leave the island under any arrangement.",
+      id: "Boleh, dengan sopir kami. Charter privat dari Bali ke Jawa dengan Denza D9 punya harga tetap, mulai Rp 14.000.000 ke Malang atau Surabaya. Untuk Lombok atau mobil lain, hubungi kami minimal tiga hari sebelumnya dan kami hitung feri, akomodasi sopir, serta asuransi tambahannya. Unit lepas kunci tidak boleh keluar pulau dalam kondisi apa pun.",
     },
   },
   {

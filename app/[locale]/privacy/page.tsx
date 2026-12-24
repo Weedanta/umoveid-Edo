@@ -21,7 +21,7 @@ export async function generateMetadata({
     description: id
       ? "Bagaimana U-Move mengumpulkan, memakai, menyimpan, dan menghapus data pribadi, sesuai UU No. 27 Tahun 2022 dan GDPR bagi pengunjung dari Uni Eropa."
       : "How U-Move collects, uses, stores and deletes personal data, under Indonesia's Law 27 of 2022 and, for visitors from the EU, the GDPR.",
-    alternates: alternates("/privacy"),
+    alternates: alternates(locale, "/privacy"),
     robots: { index: true, follow: true },
   };
 }

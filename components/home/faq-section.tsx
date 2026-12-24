@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/section-heading";
-import { Reveal } from "@/components/motion/reveal";
 import { href, t, type Locale } from "@/lib/i18n";
 import type { FaqItem } from "@/lib/content/faq";
 
@@ -43,21 +42,21 @@ export function FaqSection({
             title={
               title ??
               t(locale, {
-                en: "Answered before you ask.",
-                id: "Dijawab sebelum ditanya.",
+                en: "Common questions",
+                id: "Pertanyaan umum",
               })
             }
             lede={
               lede ??
               t(locale, {
-                en: "The five things guests message about most, written out in full rather than summarised into nothing.",
-                id: "Lima hal yang paling sering ditanyakan tamu, ditulis utuh, bukan diringkas sampai tak berisi.",
+                en: "The five things guests ask us about most.",
+                id: "Lima hal yang paling sering ditanyakan tamu.",
               })
             }
           />
 
           {showAllLink && (
-            <Reveal delay={0.1} className="mt-7">
+            <div className="mt-7">
               <Button asChild variant="outline" className="group h-11 gap-2">
                 <Link href={href(locale, "/faq")}>
                   {t(locale, { en: "All questions", id: "Semua pertanyaan" })}
@@ -67,11 +66,11 @@ export function FaqSection({
                   />
                 </Link>
               </Button>
-            </Reveal>
+            </div>
           )}
         </div>
 
-        <Reveal from="left">
+        <div>
           <Accordion
             type="single"
             collapsible
@@ -80,16 +79,16 @@ export function FaqSection({
           >
             {items.map((item) => (
               <AccordionItem key={item.id} value={item.id}>
-                <AccordionTrigger className="cursor-pointer py-5 text-left text-base font-semibold hover:no-underline">
+                <AccordionTrigger className="cursor-pointer py-5 text-left text-lg font-semibold hover:no-underline">
                   {t(locale, item.question)}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-5 text-[15px] leading-relaxed">
+                <AccordionContent className="text-muted-foreground text-body pb-5">
                   {t(locale, item.answer)}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

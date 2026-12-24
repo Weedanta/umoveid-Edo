@@ -32,17 +32,16 @@ export function LedgerRow({
 }: LedgerRowProps) {
   return (
     <article
-      data-reveal
       onMouseEnter={onEnter}
       className={cn(
         "border-ink-700 grid grid-cols-[2.5rem_1fr] items-start border-t py-8",
-        "lg:grid-cols-[3.5rem_1fr_11rem] lg:py-11",
+        "lg:grid-cols-[3.5rem_1fr_11rem] lg:py-9",
       )}
     >
       <span
         aria-hidden
         className={cn(
-          "pt-2 font-mono text-xs tabular-nums transition-colors duration-300",
+          "pt-2 font-mono text-[13px] tabular-nums transition-colors duration-300",
           active ? "text-primary" : "text-fg-faint",
         )}
       >
@@ -64,8 +63,8 @@ export function LedgerRow({
       <p className="col-start-2 mt-5 lg:col-start-3 lg:mt-2.5 lg:text-right">
         <span
           className={cn(
-            "rounded-chip inline-flex border px-3 py-1.5 font-mono text-[11px]",
-            "tracking-wider uppercase transition-colors duration-300",
+            "rounded-chip inline-flex border px-3 py-1.5 font-mono text-[13px]",
+            "transition-colors duration-300",
             active
               ? "border-primary/40 text-primary"
               : "border-ink-700 text-fg-faint",

@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Clock, PlaneLanding } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/section-heading";
 import {
   ResponsiveTable,
   type TableColumn,
 } from "@/components/ui/responsive-table";
-import { Reveal } from "@/components/motion/reveal";
 import { href, t, type Locale } from "@/lib/i18n";
 import { idr } from "@/lib/utils";
 import type { DeliveryZone } from "@/lib/types";
@@ -55,46 +53,30 @@ export function AirportTransferBlock({
   ];
 
   return (
-    <section className="py-section lg:py-section-lg">
+    <section className="border-t py-section lg:py-section-lg">
       <div className="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <SectionHeading
             title={t(locale, {
-              en: "One fare, agreed before you land.",
-              id: "Satu tarif, disepakati sebelum mendarat.",
+              en: "Airport transfer at one fixed fare",
+              id: "Jemput bandara dengan satu tarif tetap",
             })}
             lede={t(locale, {
-              en: "Your driver waits inside the terminal with a name board. Sixty minutes of free waiting on every arrival, and the price never moves because your flight was late.",
-              id: "Sopir menunggu di dalam terminal dengan papan nama. Enam puluh menit waktu tunggu gratis tiap kedatangan, dan tarifnya tidak berubah hanya karena pesawat Anda telat.",
+              en: "Your driver waits in the arrivals hall with a name board. We follow your flight number, so a delay does not change the fare. The first 60 minutes of waiting are free, 120 on a delayed international flight.",
+              id: "Sopir menunggu di ruang kedatangan dengan papan nama. Nomor penerbangan Anda kami pantau, jadi keterlambatan tidak mengubah tarif. Gratis tunggu 60 menit, atau 120 menit bila penerbangan internasional tertunda.",
             })}
           />
 
-          <Reveal delay={0.1} className="mt-8 space-y-3">
-            <Perk icon={<Clock className="size-4" aria-hidden />}>
-              {t(locale, {
-                en: "60 minutes free waiting, 120 for delayed international arrivals",
-                id: "60 menit tunggu gratis, 120 menit untuk kedatangan internasional yang tertunda",
-              })}
-            </Perk>
-            <Perk icon={<PlaneLanding className="size-4" aria-hidden />}>
-              {t(locale, {
-                en: "Flight number tracked, so a schedule change is our problem",
-                id: "Nomor penerbangan dipantau, jadi perubahan jadwal jadi urusan kami",
-              })}
-            </Perk>
-          </Reveal>
-
-          <Reveal delay={0.2} className="mt-8">
-            <Button asChild size="lg" className="h-12 gap-2 px-6">
-              <Link href={href(locale, "/services/airport-transfer")}>
-                {t(locale, { en: "Transfer details", id: "Detail antar-jemput" })}
-                <ArrowRight className="size-4" aria-hidden />
+          <div className="mt-8">
+            <Button asChild size="lg" className="h-12 px-6 text-[15px]">
+              <Link href={href(locale, "/services/airport-transfer#book")}>
+                {t(locale, { en: "Book a transfer", id: "Pesan jemputan" })}
               </Link>
             </Button>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal from="left">
+        <div>
           <ResponsiveTable
             caption={t(locale, {
               en: "Airport transfer fares from Ngurah Rai by area",
@@ -108,23 +90,8 @@ export function AirportTransferBlock({
               id: "Tarif per kendaraan, sampai 7 penumpang. Hiace dan kedatangan larut malam dihitung terpisah.",
             })}
           />
-        </Reveal>
+        </div>
       </div>
     </section>
-  );
-}
-
-function Perk({
-  icon,
-  children,
-}: {
-  icon: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="text-muted-foreground text-body flex items-start gap-3">
-      <span className="text-primary mt-0.5 shrink-0">{icon}</span>
-      {children}
-    </div>
   );
 }

@@ -111,11 +111,16 @@ export function breadcrumbSchema(
   };
 }
 
-/** Reciprocal hreflang for a path, per PRD 17.3. */
-export function alternates(path: string) {
+/**
+ * Canonical and reciprocal hreflang for a path. PRD 17.3.
+ *
+ * Each language is canonical to itself. Pointing the Indonesian pages at
+ * the English ones tells Google to drop them from Indonesian results.
+ */
+export function alternates(locale: string, path: string) {
   const clean = path === "/" ? "" : path;
   return {
-    canonical: `${SITE_URL}/en${clean}`,
+    canonical: `${SITE_URL}/${locale}${clean}`,
     languages: {
       en: `${SITE_URL}/en${clean}`,
       id: `${SITE_URL}/id${clean}`,

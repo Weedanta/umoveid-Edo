@@ -1,8 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 
 /**
- * The site has two root layouts — one per language under `[locale]`,
- * one for `/admin` — because `<html lang>` has to be able to say `id`
+ * The site has two root layouts, one per language under `[locale]`,
+ * one for `/admin`, because `<html lang>` has to be able to say `id`
  * on the Indonesian pages. Both need the same faces, and `next/font`
  * dedupes by module, so they are declared once here rather than twice.
  *

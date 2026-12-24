@@ -5,30 +5,48 @@
  */
 
 import { z } from "zod";
+import { isWitaInput } from "@/lib/dates";
+import { t, type Copy, type Locale } from "@/lib/i18n";
+
+/** Messages by key, so the schema stays free of any one language. */
+const MESSAGES = {
+  fullName: { en: "Enter your full name", id: "Isi nama lengkap Anda" },
+  email: { en: "Enter a valid email address", id: "Isi alamat email yang valid" },
+  whatsapp: {
+    en: "Enter a WhatsApp number with its country code, for example +61",
+    id: "Isi nomor WhatsApp yang aktif, misalnya 0812 atau +62",
+  },
+  country: { en: "Enter your country of residence", id: "Isi negara tempat tinggal Anda" },
+  message: {
+    en: "Tell us a little about what you need",
+    id: "Ceritakan sedikit kebutuhan Anda, minimal 20 karakter",
+  },
+  terms: {
+    en: "You need to accept the rental terms to continue",
+    id: "Setujui ketentuan sewa untuk melanjutkan",
+  },
+} satisfies Record<string, Copy>;
+
+const FALLBACK: Copy = { en: "Check this field", id: "Periksa kolom ini" };
 
 /**
- * International WhatsApp numbers. Deliberately permissive about
- * separators and strict about the essentials, because the primary
- * persona is a foreign visitor typing +61 412 887 340 with spaces in it
- * and being told "invalid number" is the fastest way to lose them.
+ * WhatsApp numbers, permissive about separators. A visitor types
+ * +61 412 887 340 and a local types 0821 4545 2390; both are right, so
+ * a leading zero is read as an Indonesian number.
  */
 const whatsapp = z
   .string()
   .trim()
-  .min(8, "Enter a WhatsApp number including the country code")
-  .transform((value) => value.replace(/[\s()-]/g, ""))
-  .refine((value) => /^\+?[1-9]\d{7,15}$/.test(value), {
-    message: "Include the country code, for example +61 or +62",
-  });
+  .transform((value) => value.replace(/[\s().-]/g, "").replace(/^0/, "+62"))
+  .refine((value) => /^\+?[1-9]\d{7,14}$/.test(value), { message: "whatsapp" });
+
+const witaInput = z.string().refine(isWitaInput);
 
 export const customerSchema = z.object({
-  fullName: z.string().trim().min(2, "Enter your full name").max(120),
-  email: z.email("Enter a valid email address"),
+  fullName: z.string().trim().min(2, "fullName").max(120),
+  email: z.email("email"),
   whatsapp,
-  /* "Enter", not "Select" — the control is a text input, and telling
-     someone to select from a list that is not there is its own small
-     dead end. */
-  country: z.string().trim().min(2, "Enter your country of residence").max(80),
+  country: z.string().trim().min(2, "country").max(80),
   flightNumber: z.string().trim().max(12).optional().or(z.literal("")),
   note: z.string().trim().max(600).optional().or(z.literal("")),
 });
@@ -45,8 +63,8 @@ export const bookingSchema = z.object({
     "long_term",
   ]),
   /** WITA wall-clock, converted server-side. See lib/dates.fromWitaInput. */
-  startAt: z.string().min(1),
-  endAt: z.string().min(1),
+  startAt: witaInput,
+  endAt: witaInput,
   pickupZoneSlug: z.string().min(1),
   returnZoneSlug: z.string().min(1),
   pickupAddress: z.string().trim().max(240).optional().or(z.literal("")),
@@ -55,7 +73,7 @@ export const bookingSchema = z.object({
   customer: customerSchema,
   /** PRD BK-09: consent must be explicit and is stamped server-side. */
   termsAccepted: z.literal(true, {
-    message: "You need to accept the rental terms to continue",
+    message: "terms",
   }),
 });
 
@@ -63,21 +81,24 @@ export type BookingInput = z.infer<typeof bookingSchema>;
 
 export const inquirySchema = z.object({
   inquiryType: z.enum(["corporate", "long_term", "tour", "other"]),
-  name: z.string().trim().min(2, "Enter your name").max(120),
+  name: z.string().trim().min(2, "fullName").max(120),
   company: z.string().trim().max(160).optional().or(z.literal("")),
-  email: z.email("Enter a valid email address"),
+  email: z.email("email"),
   whatsapp,
-  message: z.string().trim().min(20, "Tell us a little about what you need").max(2000),
+  message: z.string().trim().min(20, "message").max(2000),
 });
 
 export type InquiryInput = z.infer<typeof inquirySchema>;
 
 /** Turns a ZodError into a field-keyed map the form can render inline. */
-export function fieldErrors(error: z.ZodError): Record<string, string> {
+export function fieldErrors(
+  error: z.ZodError,
+  locale: Locale = "en",
+): Record<string, string> {
   const out: Record<string, string> = {};
   for (const issue of error.issues) {
-    const key = issue.path.join(".");
-    if (!out[key]) out[key] = issue.message;
+    const copy = MESSAGES[issue.message as keyof typeof MESSAGES] ?? FALLBACK;
+    out[issue.path.join(".")] ??= t(locale, copy);
   }
   return out;
 }

@@ -48,8 +48,8 @@ export const chrome = {
     whatsapp: { en: "WhatsApp", id: "WhatsApp" },
     viewFleet: { en: "See the full fleet", id: "Lihat armada lengkap" },
     fleetBlurb: {
-      en: "Every unit photographed as it is, listed under the plate you are booked on.",
-      id: "Tiap unit difoto apa adanya, terdaftar dengan plat yang Anda pesan.",
+      en: "Five models with their daily prices.",
+      id: "Lima model lengkap dengan harga hariannya.",
     },
   },
   services: {

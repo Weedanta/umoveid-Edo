@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/motion/reveal";
 import { t, type Copy, type Locale } from "@/lib/i18n";
 
 export interface LegalSection {
@@ -68,12 +67,7 @@ export function LegalDoc({
 
         <div className="min-w-0 space-y-14">
           {sections.map((section, index) => (
-            <Reveal
-              as="article"
-              key={section.id}
-              id={section.id}
-              className="scroll-mt-28"
-            >
+            <article key={section.id} id={section.id} className="scroll-mt-28">
               <p className="eyebrow tnum">{String(index + 1).padStart(2, "0")}</p>
               <h2 className="mt-3 text-2xl font-bold sm:text-[1.75rem]">
                 {t(locale, section.title)}
@@ -117,7 +111,7 @@ export function LegalDoc({
                   ))}
                 </dl>
               )}
-            </Reveal>
+            </article>
           ))}
         </div>
       </div>

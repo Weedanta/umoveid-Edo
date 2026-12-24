@@ -5,7 +5,6 @@ import { ArrowRight, MessageCircleMore } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/site/page-header";
 import { JsonLd } from "@/components/site/json-ld";
-import { Reveal } from "@/components/motion/reveal";
 import { FaqSection } from "@/components/home/faq-section";
 import { faqItems } from "@/lib/content/faq";
 import { alternates, breadcrumbSchema, faqSchema } from "@/lib/seo";
@@ -25,7 +24,7 @@ export async function generateMetadata({
     description: id
       ? "Deposit, syarat lepas kunci, pembatalan, biaya antar, dan apa saja yang termasuk dalam tarif harian U-Move di Bali."
       : "Deposits, self-drive requirements, cancellation, delivery fees, and exactly what the U-Move daily rate covers in Bali.",
-    alternates: alternates("/faq"),
+    alternates: alternates(locale, "/faq"),
   };
 }
 
@@ -76,7 +75,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
 
       <section className="border-t py-section">
         <div className="shell">
-          <Reveal className="card flex flex-col items-start gap-6 p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
+          <div className="card flex flex-col items-start gap-6 p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
             <div className="max-w-xl">
               <h2 className="text-2xl font-bold">
                 {t(lang, {
@@ -110,7 +109,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
                 </Link>
               </Button>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

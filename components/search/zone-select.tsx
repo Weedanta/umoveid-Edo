@@ -20,6 +20,8 @@ function landmark(zone: DeliveryZone, locale: Locale) {
   return locale === "id" ? zone.landmark_id : zone.landmark_en;
 }
 
+type ZonePrice = "delivery" | "transfer";
+
 /** Drive time from Ngurah Rai, which is where most arrivals start. */
 function eta(zone: DeliveryZone, locale: Locale) {
   if (zone.eta_minutes === 0) {
@@ -31,8 +33,9 @@ function eta(zone: DeliveryZone, locale: Locale) {
   });
 }
 
-/** Delivery charge, or the absence of one, said in two words. */
-function fee(zone: DeliveryZone, locale: Locale) {
+/** What the row costs: the transfer fare, or the car delivery fee. */
+function priceLabel(zone: DeliveryZone, price: ZonePrice, locale: Locale) {
+  if (price === "transfer") return idr(zone.transfer_fare);
   if (zone.fee === 0) return t(locale, { en: "No delivery fee", id: "Antar gratis" });
   return `+ ${idr(zone.fee)}`;
 }
@@ -41,11 +44,9 @@ function fee(zone: DeliveryZone, locale: Locale) {
  * Pick-up and drop-off area picker.
  *
  * "Nusa Dua / Jimbaran" is a line of text to anyone who has been to
- * Bali and nothing at all to anyone who has not, which is most of the
- * people filling this in. Each row therefore carries a photograph of
- * the area, the neighbourhoods it actually covers, the drive from the
- * airport and what delivery there costs — enough to pick a zone
- * without opening a map in another tab.
+ * Bali and nothing at all to anyone who has not. Each row therefore
+ * carries a photo of the area, the neighbourhoods it covers, the drive
+ * from the airport and what it costs.
  *
  * The trigger stays a single line. The detail is what helps during the
  * choice; once the choice is made it is noise, and the control sits in
@@ -56,6 +57,7 @@ export function ZoneSelect({
   zones,
   value,
   onChange,
+  price = "delivery",
   id,
   className,
 }: {
@@ -63,6 +65,7 @@ export function ZoneSelect({
   zones: DeliveryZone[];
   value: string;
   onChange: (slug: string) => void;
+  price?: ZonePrice;
   id?: string;
   className?: string;
 }) {
@@ -99,10 +102,10 @@ export function ZoneSelect({
                   <span
                     className={cn(
                       "shrink-0 text-[11.5px] whitespace-nowrap",
-                      zone.fee === 0 ? "text-muted-foreground" : "text-foreground/80",
+                      price === "delivery" && zone.fee === 0 ? "text-muted-foreground" : "text-foreground/80",
                     )}
                   >
-                    {fee(zone, locale)}
+                    {priceLabel(zone, price, locale)}
                   </span>
                 </span>
                 <span className="text-muted-foreground mt-0.5 block truncate text-[12px] leading-snug">

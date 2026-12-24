@@ -1,26 +1,29 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SearchX } from "lucide-react";
 import { SearchWidget } from "@/components/search/search-widget";
 import { SearchFilters } from "@/components/search/search-filters";
 import { UnavailableList } from "@/components/search/unavailable-list";
 import { VehicleCard } from "@/components/fleet/vehicle-card";
-import { StaggerGroup } from "@/components/motion/stagger-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCategories, getDeliveryZones, searchUnits } from "@/lib/data/repo";
-import { fmtDateTime, fromWitaInput } from "@/lib/dates";
+import { fmtDateTime, fromWitaInput, readRentalWindow } from "@/lib/dates";
 import { SERVICE_LABELS } from "@/lib/pricing";
+import { isRentalService, isSearchService } from "@/lib/search";
 import { isLocale, t, type Locale } from "@/lib/i18n";
-import type { ServiceType } from "@/lib/types";
 
 /** Results depend on the requested range, so nothing here is cacheable. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Availability",
-  robots: { index: false, follow: true },
-};
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/search">): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: locale === "id" ? "Ketersediaan mobil" : "Available cars",
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function SearchPage({
   params,
@@ -32,33 +35,35 @@ export default async function SearchPage({
   const sp = await searchParams;
   const lang = locale as Locale;
 
-  const service = (asString(sp.service) ?? "with_driver") as ServiceType;
-  const from = asString(sp.from);
-  const to = asString(sp.to);
+  const requested = asString(sp.service);
+  const service = isSearchService(requested) ? requested : "with_driver";
+  const range = readRentalWindow(asString(sp.from), asString(sp.to));
 
   const [zones, categories] = await Promise.all([
     getDeliveryZones(),
     getCategories(),
   ]);
+  const zone = zones.find((z) => z.slug === asString(sp.zone))?.slug;
 
-  /* Without a range there is nothing to compute; show the widget only. */
-  if (!from || !to) {
+  /* Without a usable window there is nothing to compute, and a transfer
+     or a monthly contract is arranged in the form itself. */
+  if (!range || !isRentalService(service)) {
     return (
-      <SearchShell locale={lang} zones={zones} service={service}>
-        <EmptyState
-          locale={lang}
-          title={t(lang, {
-            en: "Pick your dates to see what is free",
-            id: "Pilih tanggal untuk melihat yang kosong",
-          })}
-          body={t(lang, {
-            en: "Availability is tracked per number plate, so the list you get back is the real yard, not a catalogue.",
-            id: "Ketersediaan dilacak per plat nomor, jadi daftar yang muncul adalah isi pool sebenarnya, bukan katalog.",
-          })}
-        />
+      <SearchShell locale={lang} zones={zones} initial={{ service, zone }}>
+        {isRentalService(service) && (
+          <EmptyState
+            title={t(lang, { en: "Pick your dates", id: "Pilih tanggal Anda" })}
+            body={t(lang, {
+              en: "Choose when you need the car and we show every model that is free, with the total for those days.",
+              id: "Tentukan kapan Anda butuh mobil, lalu kami tampilkan semua model yang kosong beserta total harganya.",
+            })}
+          />
+        )}
       </SearchShell>
     );
   }
+
+  const { from, to } = range;
 
   /* The widget hands over Bali wall-clock time, never a UTC instant. */
   const fromISO = fromWitaInput(from);
@@ -73,26 +78,26 @@ export default async function SearchPage({
     maxPrice: numberOrNull(asString(sp.maxPrice)),
   });
 
-  const carryQuery = new URLSearchParams({ service, from, to }).toString();
+  const carryQuery = new URLSearchParams({
+    service,
+    from,
+    to,
+    ...(zone && { zone }),
+  }).toString();
 
   return (
     <SearchShell
       locale={lang}
       zones={zones}
-      service={service}
-      from={from}
-      to={to}
+      initial={{ service, from, to, zone }}
       summary={
-        <p className="text-muted-foreground mt-4 text-sm">
-          <span className="text-foreground font-medium">
-            {SERVICE_LABELS[service][lang]}
-          </span>
-          {" · "}
-          <time dateTime={fromISO}>{fmtDateTime(fromISO, lang)}</time>
-          {" → "}
-          <time dateTime={toISO}>{fmtDateTime(toISO, lang)}</time>
-          {" · "}
-          {results.days} {t(lang, { en: "days", id: "hari" })}
+        <p className="text-muted-foreground text-body mt-4">
+          {SERVICE_LABELS[service][lang]},{" "}
+          <time dateTime={fromISO}>{fmtDateTime(fromISO, lang)}</time>{" "}
+          {t(lang, { en: "to", id: "sampai" })}{" "}
+          <time dateTime={toISO}>{fmtDateTime(toISO, lang)}</time>{" "}
+          ({results.days}{" "}
+          {t(lang, { en: results.days > 1 ? "days" : "day", id: "hari" })})
         </p>
       }
     >
@@ -108,7 +113,6 @@ export default async function SearchPage({
         <div>
           {results.available.length === 0 ? (
             <EmptyState
-              locale={lang}
               title={t(lang, {
                 en: "Nothing free in that window",
                 id: "Tidak ada yang kosong di rentang itu",
@@ -119,23 +123,19 @@ export default async function SearchPage({
               })}
             />
           ) : (
-            <StaggerGroup className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2">
               {results.available.map((unit) => (
                 <VehicleCard
                   key={unit.unit_id}
                   locale={lang}
                   vehicle={unit.vehicle}
                   image={unit.primary_image}
-                  categoryName={
-                    lang === "id" ? unit.category.name_id : unit.category.name_en
-                  }
-                  fromRate={unit.daily_rate}
                   computed={{ days: unit.days, subtotal: unit.subtotal }}
                   unitsLeft={unit.units_left}
                   query={carryQuery}
                 />
               ))}
-            </StaggerGroup>
+            </div>
           )}
 
           <UnavailableList locale={lang} items={results.unavailable} />
@@ -148,13 +148,11 @@ export default async function SearchPage({
 /* ------------------------------ layout ------------------------------ */
 
 function SearchShell({
-  locale, zones, service, from, to, summary, children,
+  locale, zones, initial, summary, children,
 }: {
   locale: Locale;
   zones: Awaited<ReturnType<typeof getDeliveryZones>>;
-  service: ServiceType;
-  from?: string;
-  to?: string;
+  initial: React.ComponentProps<typeof SearchWidget>["initial"];
   summary?: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -162,7 +160,9 @@ function SearchShell({
     <section className="pt-28 pb-section lg:pt-36 lg:pb-section-lg">
       <div className="shell">
         <h1 className="font-display text-headline">
-          {t(locale, { en: "What is actually free.", id: "Yang benar-benar kosong." })}
+          {summary
+            ? t(locale, { en: "Available cars", id: "Mobil yang tersedia" })
+            : t(locale, { en: "Where and when?", id: "Kapan dan ke mana?" })}
         </h1>
         {summary}
 
@@ -171,7 +171,7 @@ function SearchShell({
             locale={locale}
             zones={zones}
             variant="inline"
-            initial={{ service, from, to }}
+            initial={initial}
           />
         </div>
 
@@ -181,20 +181,10 @@ function SearchShell({
   );
 }
 
-function EmptyState({
-  locale, title, body,
-}: {
-  locale: Locale;
-  title: string;
-  body: string;
-}) {
-  void locale;
+function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <div className="card flex flex-col items-center px-6 py-16 text-center">
-      <span className="bg-secondary text-muted-foreground grid size-14 place-items-center rounded-full">
-        <SearchX className="size-6" aria-hidden />
-      </span>
-      <h2 className="mt-5 text-lg font-bold">{title}</h2>
+      <h2 className="text-xl font-bold">{title}</h2>
       <p className="text-muted-foreground text-body mt-2 max-w-md">
         {body}
       </p>

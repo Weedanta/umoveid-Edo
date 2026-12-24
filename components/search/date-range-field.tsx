@@ -66,7 +66,7 @@ interface DateRangeFieldProps {
  *
  * On a phone the panel is a bottom sheet rather than a popover. A
  * popover anchors to its trigger and sizes to its content, which on a
- * 390px screen puts half the calendar past the right edge — the hour
+ * 390px screen puts half the calendar past the right edge, the hour
  * pickers were being cut off mid-word. A sheet is the width of the
  * device by construction, so nothing can fall outside it.
  */
@@ -81,8 +81,8 @@ export function DateRangeField({
 }: DateRangeFieldProps) {
   const [open, setOpen] = useState(false);
   /* Height matters as much as width here. The two-month grid plus the
-     hour pickers needs about 500px, so a 1366x768 laptop — the single
-     most common desktop size — has nowhere to put an anchored popover
+     hour pickers needs about 500px, so a 1366x768 laptop, the single
+     most common desktop size, has nowhere to put an anchored popover
      and used to hang it off the top of the screen. Anything shorter
      than the panel gets the sheet, which is the better panel anyway. */
   const wide = useMediaQuery("(min-width: 768px) and (min-height: 820px)");
@@ -114,7 +114,7 @@ export function DateRangeField({
         className,
       )}
     >
-      <span className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase">
+      <span className="text-muted-foreground flex items-center gap-1.5 text-[13px] font-medium">
         <CalendarRange className="text-primary size-3.5" aria-hidden />
         {label ?? t(locale, { en: "Dates", id: "Tanggal" })}
       </span>
@@ -127,7 +127,7 @@ export function DateRangeField({
         />
         <Edge date={end.date} hour={end.hour} locale={locale} />
         <span className="text-muted-foreground ml-auto shrink-0 text-xs">
-          {nights} {t(locale, { en: "days", id: "hari" })}
+          {nights} {t(locale, { en: nights === 1 ? "day" : "days", id: "hari" })}
         </span>
       </span>
     </button>
@@ -191,7 +191,7 @@ export function DateRangeField({
           <SheetClose asChild>
             <Button size="lg" className="mt-5 h-12 w-full">
               {t(locale, { en: "Done", id: "Selesai" })} &middot; {nights}{" "}
-              {t(locale, { en: "days", id: "hari" })}
+              {t(locale, { en: nights === 1 ? "day" : "days", id: "hari" })}
             </Button>
           </SheetClose>
         </SheetContent>
@@ -209,12 +209,12 @@ export function DateRangeField({
 
         {/* The sheet has always confirmed the choice back to you. The
             popover used to just sit there until you clicked away, which
-            left the day count — the number the price is built from —
+            left the day count, the number the price is built from,
             unacknowledged. */}
         <div className="mt-5 flex justify-end">
           <Button type="button" onClick={() => setOpen(false)}>
             {t(locale, { en: "Done", id: "Selesai" })} &middot; {nights}{" "}
-            {t(locale, { en: "days", id: "hari" })}
+            {t(locale, { en: nights === 1 ? "day" : "days", id: "hari" })}
           </Button>
         </div>
       </PopoverContent>
@@ -255,7 +255,7 @@ function HourPicker({
 }) {
   return (
     <label className="block">
-      <span className="text-muted-foreground mb-1.5 block text-[11px] font-semibold tracking-[0.14em] uppercase">
+      <span className="text-muted-foreground mb-1.5 block text-[13px] font-medium">
         {label}
       </span>
       <Select

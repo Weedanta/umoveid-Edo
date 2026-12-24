@@ -1,4 +1,3 @@
-import { StaggerGroup } from "@/components/motion/stagger-group";
 import { t, type Locale } from "@/lib/i18n";
 import type { ServiceFact } from "@/lib/content/services";
 
@@ -15,14 +14,11 @@ export function ServiceFacts({
   facts: ServiceFact[];
 }) {
   return (
-    <StaggerGroup
-      className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border bg-border lg:grid-cols-4"
-      selector=":scope > div"
-    >
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border bg-border lg:grid-cols-4">
       {facts.map((fact) => (
         <div key={fact.label.en} className="bg-card px-5 py-6">
           <dl>
-            <dt className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
+            <dt className="text-muted-foreground text-[13px] font-medium">
               {t(locale, fact.label)}
             </dt>
             <dd className="tnum mt-2.5 text-lg leading-snug font-bold">
@@ -31,6 +27,6 @@ export function ServiceFacts({
           </dl>
         </div>
       ))}
-    </StaggerGroup>
+    </div>
   );
 }

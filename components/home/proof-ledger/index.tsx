@@ -1,16 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
 import Image from "next/image";
-import { useGSAP } from "@gsap/react";
-import {
-  gsap,
-  ScrollTrigger,
-  prefersReducedMotion,
-} from "@/components/motion/gsap-setup";
 import { SectionHeading } from "@/components/site/section-heading";
 import { LedgerRow } from "@/components/home/proof-ledger/ledger-row";
 import { ProofMedia } from "@/components/home/proof-ledger/proof-media";
+import { useActiveRow } from "@/components/home/proof-ledger/use-active-row";
 import { proofPoints } from "@/components/home/proof-ledger/promises";
 import { t, type Locale } from "@/lib/i18n";
 
@@ -25,52 +19,10 @@ import { t, type Locale } from "@/lib/i18n";
  * photograph of the fleet rather than a picture of software.
  */
 export function ProofLedger({ locale }: { locale: Locale }) {
-  const [active, setActive] = useState(0);
-  const listRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const rows = listRef.current?.querySelectorAll<HTMLElement>("[data-reveal]");
-      if (!rows?.length) return;
-
-      if (prefersReducedMotion()) {
-        gsap.set(rows, { opacity: 1, y: 0 });
-      } else {
-        gsap.fromTo(
-          rows,
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.06,
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: "top 80%",
-              toggleActions: "play none none reverse",
-            },
-          },
-        );
-      }
-
-      /* Whichever row currently crosses the upper third of the viewport
-         owns the photograph. Created per row rather than as one scrubbed
-         timeline, so adding a seventh promise needs no arithmetic. */
-      rows.forEach((row, index) => {
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 62%",
-          end: "bottom 62%",
-          onEnter: () => setActive(index),
-          onEnterBack: () => setActive(index),
-        });
-      });
-    },
-    { scope: listRef },
-  );
+  const { listRef, active, setActive } = useActiveRow<HTMLDivElement>();
 
   return (
-    <section className="py-section lg:py-section-lg">
+    <section className="border-t py-section lg:py-section-lg">
       <div className="shell">
         <SectionHeading
           title={t(locale, { en: "Six promises.", id: "Enam janji." })}

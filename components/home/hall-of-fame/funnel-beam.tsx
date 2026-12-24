@@ -4,8 +4,7 @@
  * Read top to bottom, not left to right. It opens wide under the
  * headline, narrows to a waist at the exact centre of the canvas where
  * the brand node sits, then opens out again toward the foot of the
- * section. That is the sentence the section is making: sixty separate
- * verdicts, one operator.
+ * section. Many guests, one operator.
  *
  * The previous version pinched horizontally, which laid a hard wedge of
  * green across the middle of the wall and read as a stray shape rather

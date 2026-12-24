@@ -98,7 +98,7 @@ export function StepReview({
             /* The visible label is this same sentence, but its two links
                fall out of the computed accessible name, so the control
                announced as "I have read and accept the and the ,
-               including the processing of my personal data" — a consent
+               including the processing of my personal data", a consent
                box with the two things being consented to missing.
                Spelling it out here keeps the announcement whole; the
                label still toggles on click and the links still open. */
@@ -109,7 +109,7 @@ export function StepReview({
           />
           <Label
             htmlFor="bk-terms"
-            className="cursor-pointer text-sm leading-relaxed font-normal"
+            className="block min-w-0 cursor-pointer text-[15px] leading-relaxed font-normal"
           >
             {t(locale, {
               en: "I have read and accept the",

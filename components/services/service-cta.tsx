@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/motion/reveal";
 import { href, t, type Locale } from "@/lib/i18n";
 import { generalEnquiry } from "@/lib/whatsapp";
 import type { ServiceCta as ServiceCtaContent } from "@/lib/content/services";
@@ -30,7 +29,7 @@ export function ServiceCta({
   return (
     <section className="border-t py-section">
       <div className="shell">
-        <Reveal className="relative isolate overflow-hidden rounded-[18px] border p-8 lg:p-14">
+        <div className="relative isolate overflow-hidden rounded-[18px] border p-8 lg:p-14">
           {cta.image ? (
             <>
               <Image
@@ -69,7 +68,7 @@ export function ServiceCta({
               </Button>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

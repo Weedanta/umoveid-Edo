@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/site/page-header";
+import { TransferFields } from "@/components/search/transfer-fields";
 import { SectionHeading } from "@/components/site/section-heading";
 import { JsonLd } from "@/components/site/json-ld";
-import { Reveal } from "@/components/motion/reveal";
 import { FaqSection } from "@/components/home/faq-section";
 import { ServiceFacts } from "@/components/services/service-facts";
 import { ServicePoints } from "@/components/services/service-points";
@@ -56,7 +56,7 @@ export async function generateMetadata({
   return {
     title: t(locale, content.meta.title),
     description: t(locale, content.meta.description),
-    alternates: alternates(`/services/${service}`),
+    alternates: alternates(locale, `/services/${service}`),
     openGraph: {
       title: t(locale, content.meta.title),
       description: t(locale, content.meta.description),
@@ -105,15 +105,21 @@ export default async function ServicePage({
 
       <section className="pb-14 lg:pb-20">
         <div className="shell">
-          <Reveal from="none">
-            <ServiceFacts locale={lang} facts={content.facts} />
-          </Reveal>
+          <ServiceFacts locale={lang} facts={content.facts} />
+          {content.slug === "airport-transfer" && (
+            <div
+              id="book"
+              className="border-ink-700 bg-ink-900 mt-5 scroll-mt-28 rounded-[24px] border p-2"
+            >
+              <TransferFields locale={lang} zones={await getDeliveryZones()} />
+            </div>
+          )}
         </div>
       </section>
 
       <section className="border-t py-section">
         <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 className="font-display text-headline">
               {t(lang, { en: "How this works", id: "Cara kerjanya" })}
             </h2>
@@ -122,7 +128,7 @@ export default async function ServicePage({
                 <p key={paragraph.en}>{t(lang, paragraph)}</p>
               ))}
             </div>
-          </Reveal>
+          </div>
 
           <ServicePoints locale={lang} points={content.points} />
         </div>
@@ -134,12 +140,12 @@ export default async function ServicePage({
         <div className="shell">
           <SectionHeading
             title={t(lang, {
-              en: "What the number covers.",
-              id: "Apa yang ditanggung angkanya.",
+              en: "What the price covers",
+              id: "Yang termasuk dan tidak termasuk",
             })}
             lede={t(lang, {
-              en: "Both columns are published here rather than read out at handover, because a rate is only transparent if the exclusions are as easy to find as the price.",
-              id: "Kedua kolom dipublikasikan di sini, bukan dibacakan saat serah terima, karena tarif baru transparan bila pengecualiannya semudah harganya untuk ditemukan.",
+              en: "Check both lists before you book, so nothing comes as a surprise at handover.",
+              id: "Cek kedua daftar ini sebelum memesan, supaya tidak ada kejutan saat serah terima.",
             })}
           />
           <div className="mt-10">
@@ -162,8 +168,8 @@ export default async function ServicePage({
         <div className="shell">
           <SectionHeading
             title={t(lang, {
-              en: "Four steps, start to keys.",
-              id: "Empat langkah, dari awal sampai kunci.",
+              en: "How to book",
+              id: "Cara memesan",
             })}
           />
           <ProcessSteps locale={lang} steps={content.steps} />
@@ -176,12 +182,12 @@ export default async function ServicePage({
           items={faqs}
           showAllLink
           title={t(lang, {
-            en: "About this service.",
-            id: "Tentang layanan ini.",
+            en: "Common questions",
+            id: "Pertanyaan umum",
           })}
           lede={t(lang, {
-            en: "The questions that come up most on this particular service, answered in full.",
-            id: "Pertanyaan yang paling sering muncul pada layanan ini, dijawab selengkapnya.",
+            en: "What guests ask most about this service.",
+            id: "Yang paling sering ditanyakan tamu tentang layanan ini.",
           })}
         />
       </div>
@@ -189,18 +195,13 @@ export default async function ServicePage({
       {rfqType ? (
         <section id="quote" className="border-t py-section scroll-mt-24">
           <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div>
-              <SectionHeading
-                title={t(lang, {
-                  en: "Tell us the shape of it.",
-                  id: "Ceritakan bentuk kebutuhannya.",
-                })}
-                lede={t(lang, {
-                  en: "There is no checkout on this service, and there should not be. Send the outline and a written quote comes back inside one business day.",
-                  id: "Tidak ada tombol checkout untuk layanan ini, dan memang tidak seharusnya ada. Kirim garis besarnya dan penawaran tertulis kembali dalam satu hari kerja.",
-                })}
-              />
-            </div>
+            <SectionHeading
+              title={t(lang, { en: "Ask for a quote", id: "Minta penawaran" })}
+              lede={t(lang, {
+                en: "Send the outline of what you need. A written quote comes back within one business day.",
+                id: "Kirim garis besar kebutuhan Anda. Penawaran tertulis kami kirim dalam satu hari kerja.",
+              })}
+            />
 
             <RfqForm
               locale={lang}
@@ -245,12 +246,12 @@ async function ServiceDetail({
     return (
       <Section
         title={t(locale, {
-          en: "Every area, every number.",
-          id: "Setiap area, setiap angka.",
+          en: "Fares by area",
+          id: "Tarif per area",
         })}
         lede={t(locale, {
-          en: "Read from the same zone table the booking engine prices against, so nothing here can drift away from what you are actually charged.",
-          id: "Dibaca dari tabel zona yang sama dengan yang dipakai mesin pemesanan, jadi tidak ada angka di sini yang bisa melenceng dari yang Anda bayar.",
+          en: "From Ngurah Rai to your door, per vehicle. This is the amount you pay.",
+          id: "Dari Ngurah Rai sampai depan pintu, per kendaraan. Ini jumlah yang Anda bayar.",
         })}
       >
         <ZoneFareTable locale={locale} zones={zones} />
@@ -399,7 +400,7 @@ function Section({
     <section className="border-t py-section">
       <div className="shell">
         <SectionHeading title={title} lede={lede} />
-        <Reveal className="mt-10">{children}</Reveal>
+        <div className="mt-10">{children}</div>
       </div>
     </section>
   );

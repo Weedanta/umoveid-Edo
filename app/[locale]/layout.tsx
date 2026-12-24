@@ -4,7 +4,6 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { WhatsAppFab } from "@/components/site/whatsapp-fab";
 import { Toaster } from "@/components/ui/sonner";
-import { MotionRoot } from "@/components/motion/motion-root";
 import { fontVariables } from "@/app/fonts";
 import { isLocale, locales, t } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
@@ -15,32 +14,32 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "U-Move | Premium Car Rental and Private Driver in Bali",
-    template: "%s | U-Move",
-  },
-  description:
-    "Chauffeured Denza D9, Alphard, Hiace and Fortuner across Bali. Real photos, published rates, and availability you can check by date before you book.",
-  keywords: [
-    "car rental bali",
-    "private driver bali",
-    "denza d9 rental bali",
-    "alphard rental bali",
-    "ngurah rai airport transfer",
-  ],
-  openGraph: {
-    type: "website",
-    siteName: "U-Move",
-    locale: "en_US",
-    alternateLocale: "id_ID",
-    title: "U-Move | Moving You Better",
-    description:
-      "Premium chauffeured travel in Bali. Transparent pricing, real fleet photos, live availability.",
-  },
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const id = (await params).locale === "id";
+  const title = id
+    ? "U-Move | Sewa Mobil Premium dan Sopir Pribadi di Bali"
+    : "U-Move | Premium Car Rental and Private Driver in Bali";
+  const description = id
+    ? "Denza D9, Alphard, Hiace, Fortuner, dan Innova Zenix di seluruh Bali. Tarif terbuka dan ketersediaan yang bisa dicek per tanggal."
+    : "Denza D9, Alphard, Hiace, Fortuner and Innova Zenix across Bali. Published rates and availability you can check by date.";
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: "%s | U-Move" },
+    description,
+    openGraph: {
+      type: "website",
+      siteName: "U-Move",
+      locale: id ? "id_ID" : "en_US",
+      alternateLocale: id ? "en_US" : "id_ID",
+      title: "U-Move | Moving You Better",
+      description,
+    },
+    robots: { index: true, follow: true },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#08090a",
@@ -57,7 +56,7 @@ export const viewport: Viewport = {
  * This owns `<html>` rather than a layout above it, which is the whole
  * point: `lang` has to read `id` on the Indonesian pages. A single root
  * layout at `app/` can never see the locale segment, so `/id` shipped
- * fully Indonesian copy inside `<html lang="en">` — screen readers then
+ * fully Indonesian copy inside `<html lang="en">`. Screen readers then
  * pronounce Indonesian with English rules, and the attribute
  * contradicts the hreflang. `/admin` carries its own root layout for
  * the same reason, and `/` is redirected in `next.config.ts`.
@@ -76,8 +75,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className="bg-background text-foreground flex min-h-full flex-col">
-        <MotionRoot />
-
         {/* First stop for a keyboard or screen-reader visitor. Without
             it every page costs a dozen tabs through the header before
             the content starts. WCAG 2.4.1. */}
@@ -101,7 +98,12 @@ export default async function LocaleLayout({
           <WhatsAppFab locale={locale} />
         </div>
 
-        <Toaster position="bottom-center" />
+        {/* Top, because the bottom edge holds the booking button on phones. */}
+        <Toaster
+          position="top-center"
+          offset={{ top: 96 }}
+          mobileOffset={{ top: 88 }}
+        />
       </body>
     </html>
   );
