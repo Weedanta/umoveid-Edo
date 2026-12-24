@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingFilters } from "@/components/admin/booking-filters";
 import { getBookingRows } from "@/lib/data/repo";
+import { requireAdmin } from "@/lib/admin/guard";
 import type { BookingStatus } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +22,7 @@ function asStatus(value: string | undefined) {
 export default async function AdminBookingsPage({
   searchParams,
 }: PageProps<"/admin/bookings">) {
+  await requireAdmin();
   const sp = await searchParams;
   const rows = await getBookingRows();
 

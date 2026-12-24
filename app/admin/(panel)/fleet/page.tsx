@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FleetModelCard } from "@/components/admin/fleet-model-card";
 import { getFleetCards, getUnits } from "@/lib/data/repo";
+import { requireAdmin } from "@/lib/admin/guard";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export const metadata = { title: "Fleet" };
  * is stubbed rather than faked here.
  */
 export default async function AdminFleetPage() {
+  await requireAdmin();
   const [cards, units] = await Promise.all([getFleetCards(), getUnits()]);
 
   return (
