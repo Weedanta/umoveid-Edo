@@ -1,7 +1,8 @@
 import { Clock, MapPin, UsersRound } from "lucide-react";
-import { StaggerGroup } from "@/components/motion/stagger-group";
+import { Button } from "@/components/ui/button";
 import { t, type Locale } from "@/lib/i18n";
 import { idr } from "@/lib/utils";
+import { tourEnquiry } from "@/lib/whatsapp";
 import type { TourPackage } from "@/lib/content/services";
 
 /**
@@ -19,7 +20,7 @@ export function TourPackageList({
   packages: TourPackage[];
 }) {
   return (
-    <StaggerGroup className="grid gap-5 lg:grid-cols-2" selector=":scope > article">
+    <div className="grid gap-5 lg:grid-cols-2">
       {packages.map((pack) => (
         <article key={pack.id} className="card card-hover flex flex-col p-7">
           <header>
@@ -50,14 +51,25 @@ export function TourPackageList({
             ))}
           </ul>
 
-          <footer className="mt-7 flex items-baseline justify-between gap-4 border-t pt-5">
-            <span className="text-muted-foreground text-xs tracking-[0.14em] uppercase">
+          <footer className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t pt-5">
+            <p className="text-muted-foreground text-sm">
               {t(locale, { en: "Per vehicle", id: "Per kendaraan" })}
-            </span>
-            <span className="tnum text-xl font-bold">{idr(pack.price)}</span>
+              <span className="tnum text-foreground block text-xl font-bold">
+                {idr(pack.price)}
+              </span>
+            </p>
+            <Button asChild className="h-11 px-5 text-[15px]">
+              <a
+                href={tourEnquiry(t(locale, pack.name), pack.price, locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t(locale, { en: "Book this route", id: "Pesan rute ini" })}
+              </a>
+            </Button>
           </footer>
         </article>
       ))}
-    </StaggerGroup>
+    </div>
   );
 }

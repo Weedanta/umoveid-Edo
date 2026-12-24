@@ -14,24 +14,7 @@
 import type { Copy, ServiceSlug } from "@/lib/i18n";
 import type { InquiryInput } from "@/lib/validators";
 
-/** Icon keys, resolved to Lucide components in components/services. */
-export type ServiceIcon =
-  | "calendar"
-  | "car"
-  | "clock"
-  | "fuel"
-  | "languages"
-  | "map"
-  | "plane"
-  | "receipt"
-  | "route"
-  | "shield"
-  | "users"
-  | "wallet"
-  | "wrench";
-
 export interface ServicePoint {
-  icon: ServiceIcon;
   title: Copy;
   body: Copy;
 }
@@ -126,8 +109,8 @@ const carRental: ServiceContent = {
       id: "Sewa Mobil di Bali, dengan Sopir atau Lepas Kunci",
     },
     description: {
-      en: "Daily and twelve-hour car hire in Bali from Rp 700.000 self-drive and Rp 1.150.000 with a driver. Fuel, tolls and parking are inside every chauffeured rate.",
-      id: "Sewa mobil harian dan dua belas jam di Bali mulai Rp 700.000 lepas kunci dan Rp 1.150.000 dengan sopir. BBM, tol, dan parkir sudah termasuk di setiap tarif bersopir.",
+      en: "Daily and twelve-hour car hire in Bali from Rp 450.000 self-drive and Rp 1.000.000 with a driver. Fuel, tolls and parking are inside every chauffeured rate.",
+      id: "Sewa mobil harian dan dua belas jam di Bali mulai Rp 450.000 lepas kunci dan Rp 1.000.000 dengan sopir. BBM, tol, dan parkir sudah termasuk di setiap tarif bersopir.",
     },
   },
   intro: [
@@ -143,11 +126,11 @@ const carRental: ServiceContent = {
   facts: [
     {
       label: { en: "Self-drive from", id: "Lepas kunci mulai" },
-      value: { en: "Rp 700.000 a day", id: "Rp 700.000 per hari" },
+      value: { en: "Rp 450.000 a day", id: "Rp 450.000 per hari" },
     },
     {
       label: { en: "With driver from", id: "Dengan sopir mulai" },
-      value: { en: "Rp 1.150.000 a day", id: "Rp 1.150.000 per hari" },
+      value: { en: "Rp 1.000.000 a day", id: "Rp 1.000.000 per hari" },
     },
     {
       label: { en: "Driver day", id: "Hari kerja sopir" },
@@ -160,7 +143,6 @@ const carRental: ServiceContent = {
   ],
   points: [
     {
-      icon: "wallet",
       title: { en: "The rate is the rate", id: "Tarif ya tarif" },
       body: {
         en: "Only two things can move your total: delivery outside Kuta, Seminyak and the airport, and the add-ons you tick yourself. There is no counter, so there is no counter upsell.",
@@ -168,7 +150,6 @@ const carRental: ServiceContent = {
       },
     },
     {
-      icon: "car",
       title: { en: "One plate, held for you", id: "Satu plat, ditahan untuk Anda" },
       body: {
         en: "Availability runs per number plate, not per model. Booking a Denza D9 reserves one specific car for your dates, and if that unit ever has to change you hear it from us first.",
@@ -176,7 +157,6 @@ const carRental: ServiceContent = {
       },
     },
     {
-      icon: "shield",
       title: {
         en: "Insured for commercial use",
         id: "Diasuransikan untuk penggunaan komersial",
@@ -187,7 +167,6 @@ const carRental: ServiceContent = {
       },
     },
     {
-      icon: "route",
       title: { en: "Unlimited kilometres in Bali", id: "Kilometer tanpa batas di Bali" },
       body: {
         en: "Canggu to Amed and back with nothing to count. Leaving the island by ferry needs written approval three days ahead and is closed to self-drive entirely.",
@@ -376,7 +355,6 @@ const airportTransfer: ServiceContent = {
   ],
   points: [
     {
-      icon: "plane",
       title: { en: "Met inside, not outside", id: "Dijemput di dalam, bukan di luar" },
       body: {
         en: "Your driver waits in the arrivals hall with a name board, past customs and before the taxi scrum. No car park to find, no call from a number you do not recognise.",
@@ -384,7 +362,6 @@ const airportTransfer: ServiceContent = {
       },
     },
     {
-      icon: "clock",
       title: { en: "Sixty minutes of grace", id: "Enam puluh menit kelonggaran" },
       body: {
         en: "Immigration at Ngurah Rai can run an hour on a busy evening. Waiting is free for sixty minutes, and a hundred and twenty on a delayed international arrival.",
@@ -392,7 +369,6 @@ const airportTransfer: ServiceContent = {
       },
     },
     {
-      icon: "wallet",
       title: { en: "No meter, no negotiation", id: "Tanpa argo, tanpa tawar-menawar" },
       body: {
         en: "The zone fare in the table below is the whole number. Airport parking and tolls are already inside it, and the driver will not raise the subject at the gate.",
@@ -400,7 +376,6 @@ const airportTransfer: ServiceContent = {
       },
     },
     {
-      icon: "users",
       title: { en: "Groups keep the same logic", id: "Rombongan memakai logika yang sama" },
       body: {
         en: "Above seven passengers the Hiace carries fourteen and is priced per zone in exactly the same way. Ask and the number comes back in minutes, not tomorrow.",
@@ -480,16 +455,16 @@ const airportTransfer: ServiceContent = {
       },
     },
   ],
-  faqIds: ["delivery", "payment", "cancellation"],
+  faqIds: ["payment", "cancellation"],
   cta: {
-    title: { en: "Book the car that meets you.", id: "Pesan mobil yang menjemput Anda." },
+    title: { en: "Tell us when you land.", id: "Beri tahu kapan Anda mendarat." },
     body: {
-      en: "Airport pick-up is a location option inside the normal booking flow, and the zone fare is applied to your total automatically.",
-      id: "Penjemputan bandara adalah pilihan lokasi di dalam alur pemesanan biasa, dan tarif zona otomatis masuk ke total Anda.",
+      en: "Landing time and destination are all we need to start. The fare is the one in the table, and we ask for your flight number on WhatsApp.",
+      id: "Waktu mendarat dan tujuan sudah cukup untuk memulai. Tarifnya sesuai tabel, dan nomor penerbangan kami tanyakan di WhatsApp.",
     },
-    label: { en: "Start a booking", id: "Mulai pemesanan" },
-    path: "/fleet",
-    image: "/fleet/van-airport.webp",
+    label: { en: "Book a transfer", id: "Pesan jemputan" },
+    path: "/services/airport-transfer#book",
+    image: "/fleet/hiace-exterior.webp",
   },
 };
 
@@ -511,8 +486,8 @@ const privateDriver: ServiceContent = {
       id: "Sopir Pribadi di Bali, Berbahasa Inggris",
     },
     description: {
-      en: "Hire a private driver in Bali for a ten or twelve hour day from Rp 1.150.000, with fuel, tolls and parking included. Four drivers, six to fifteen years on Bali roads.",
-      id: "Sewa sopir pribadi di Bali untuk sepuluh atau dua belas jam mulai Rp 1.150.000, sudah termasuk BBM, tol, dan parkir. Empat sopir, enam sampai lima belas tahun di jalanan Bali.",
+      en: "Hire a private driver in Bali for a ten or twelve hour day from Rp 1.000.000, with fuel, tolls and parking included. Four drivers, six to fifteen years on Bali roads.",
+      id: "Sewa sopir pribadi di Bali untuk sepuluh atau dua belas jam mulai Rp 1.000.000, sudah termasuk BBM, tol, dan parkir. Empat sopir, enam sampai lima belas tahun di jalanan Bali.",
     },
   },
   intro: [
@@ -532,7 +507,7 @@ const privateDriver: ServiceContent = {
     },
     {
       label: { en: "From", id: "Mulai" },
-      value: { en: "Rp 1.150.000 a day", id: "Rp 1.150.000 per hari" },
+      value: { en: "Rp 1.000.000 a day", id: "Rp 1.000.000 per hari" },
     },
     {
       label: { en: "Overtime", id: "Lembur" },
@@ -545,7 +520,6 @@ const privateDriver: ServiceContent = {
   ],
   points: [
     {
-      icon: "fuel",
       title: { en: "Fuel, tolls and parking inside", id: "BBM, tol, dan parkir termasuk" },
       body: {
         en: "You will not be asked for money at a temple car park or a toll gate. The only cash you need on the day is for the things you actually choose to buy.",
@@ -553,7 +527,6 @@ const privateDriver: ServiceContent = {
       },
     },
     {
-      icon: "languages",
       title: { en: "English on every shift", id: "Bahasa Inggris di setiap giliran" },
       body: {
         en: "Every driver on the roster holds a working conversation in English. One of them also speaks Japanese after six years with a Tokyo tour operator.",
@@ -561,7 +534,6 @@ const privateDriver: ServiceContent = {
       },
     },
     {
-      icon: "clock",
       title: { en: "The hours are the contract", id: "Jam adalah kontraknya" },
       body: {
         en: "Twelve hours, starting when you get in. Where you go inside those hours is your decision, and we do not restrict the kilometres inside Bali.",
@@ -569,7 +541,6 @@ const privateDriver: ServiceContent = {
       },
     },
     {
-      icon: "shield",
       title: { en: "Vetted, licensed, insured", id: "Terseleksi, berizin, terasuransi" },
       body: {
         en: "A SIM A Umum licence, a background check, and cover that names passengers. This is a professional roster, not a friend of a friend with a car.",
@@ -717,7 +688,6 @@ const tourPackage: ServiceContent = {
   ],
   points: [
     {
-      icon: "map",
       title: { en: "Timed, not guessed", id: "Diukur, bukan dikira" },
       body: {
         en: "Ubud to Lempuyang is two and a half hours each way in the wet season. Routes that do not fit inside a day are not sold here as though they do.",
@@ -725,7 +695,6 @@ const tourPackage: ServiceContent = {
       },
     },
     {
-      icon: "users",
       title: { en: "Per vehicle pricing", id: "Harga per kendaraan" },
       body: {
         en: "Two people or seven, the number is the same. Splitting one car four ways is the cheapest honest way to see the island properly.",
@@ -733,7 +702,6 @@ const tourPackage: ServiceContent = {
       },
     },
     {
-      icon: "wallet",
       title: { en: "Tickets stay separate", id: "Tiket tetap terpisah" },
       body: {
         en: "You pay entry at each gate at the posted rate. We tell you roughly what to carry, currently around Rp 350.000 for two people on the Ubud route.",
@@ -741,7 +709,6 @@ const tourPackage: ServiceContent = {
       },
     },
     {
-      icon: "route",
       title: { en: "Change it on the day", id: "Ubah di hari itu juga" },
       body: {
         en: "The itinerary is a starting point. Your driver reshapes it around the weather, the traffic and how long you actually want to sit at a waterfall.",
@@ -911,10 +878,10 @@ const tourPackage: ServiceContent = {
   cta: {
     title: { en: "Build the day around a car.", id: "Susun hari Anda di sekitar satu mobil." },
     body: {
-      en: "Every route runs on a car from the same fleet. Pick the model that fits your group and the tour is priced from there.",
-      id: "Semua rute dijalankan dengan mobil dari armada yang sama. Pilih model yang pas untuk rombongan Anda dan tur dihitung dari situ.",
+      en: "Have your own list of stops? Book a car with a driver for the day and set the route as you go.",
+      id: "Punya daftar tujuan sendiri? Pesan mobil dengan sopir untuk seharian dan tentukan rutenya sambil jalan.",
     },
-    label: { en: "See the fleet", id: "Lihat armada" },
+    label: { en: "Car with a driver", id: "Mobil dengan sopir" },
     path: "/fleet",
     image: "/fleet/rice-terrace.webp",
   },
@@ -944,6 +911,10 @@ const corporateTravel: ServiceContent = {
   },
   intro: [
     {
+      en: "We were the official transport partner of Versa Dentistry and drove the bands Hindia and .Feast for them.",
+      id: "Kami pernah menjadi mitra transportasi resmi Versa Dentistry dan mengantar band Hindia serta .Feast.",
+    },
+    {
       en: "Corporate work is not a larger version of a holiday booking. It is a manifest, a schedule with no slack in it, and a finance department that needs a faktur pajak in a particular format. All three are handled here rather than improvised on the morning.",
       id: "Pekerjaan korporat bukan versi besar dari pemesanan liburan. Yang dibutuhkan adalah manifes, jadwal tanpa jeda, dan bagian keuangan yang memerlukan faktur pajak dengan format tertentu. Ketiganya diurus di sini, bukan diimprovisasi di pagi hari.",
     },
@@ -972,7 +943,6 @@ const corporateTravel: ServiceContent = {
   ],
   points: [
     {
-      icon: "receipt",
       title: { en: "Invoiced, not collected in cash", id: "Ditagih, bukan dikumpulkan tunai" },
       body: {
         en: "Fourteen day terms after a first completed movement, a tax invoice with every run, and a consolidated monthly statement if you would rather reconcile once.",
@@ -980,7 +950,6 @@ const corporateTravel: ServiceContent = {
       },
     },
     {
-      icon: "users",
       title: { en: "One coordinator, one number", id: "Satu koordinator, satu nomor" },
       body: {
         en: "A named coordinator holds the manifest, the driver numbers and the schedule. Your team messages one person, not five drivers in five separate chats.",
@@ -988,7 +957,6 @@ const corporateTravel: ServiceContent = {
       },
     },
     {
-      icon: "calendar",
       title: { en: "Held while procurement works", id: "Ditahan selama proses pengadaan" },
       body: {
         en: "Dates can be blocked on the fleet calendar before the contract lands. We will also tell you honestly when a hold is about to cost us another booking.",
@@ -996,7 +964,6 @@ const corporateTravel: ServiceContent = {
       },
     },
     {
-      icon: "shield",
       title: { en: "Compliant, and insured for it", id: "Patuh, dan diasuransikan untuk itu" },
       body: {
         en: "NIB, NPWP and passenger transport permits, with cover that names hire and reward. Copies go into your tender pack on request.",
@@ -1090,8 +1057,8 @@ const longTermRental: ServiceContent = {
     id: "Sebulan atau setahun, dengan tarif yang berhenti berperilaku seperti harian.",
   },
   lede: {
-    en: "Monthly contracts from Rp 15.200.000, with servicing, insurance and road tax on us, and a replacement car on the same morning yours goes into the workshop.",
-    id: "Kontrak bulanan mulai Rp 15.200.000, dengan servis, asuransi, dan pajak kendaraan menjadi tanggungan kami, serta mobil pengganti di pagi yang sama saat unit Anda masuk bengkel.",
+    en: "Monthly contracts from Rp 9.800.000, with servicing, insurance and road tax on us, and a replacement car on the same morning yours goes into the workshop.",
+    id: "Kontrak bulanan mulai Rp 9.800.000, dengan servis, asuransi, dan pajak kendaraan menjadi tanggungan kami, serta mobil pengganti di pagi yang sama saat unit Anda masuk bengkel.",
   },
   meta: {
     title: {
@@ -1099,14 +1066,14 @@ const longTermRental: ServiceContent = {
       id: "Sewa Mobil Bulanan dan Jangka Panjang di Bali",
     },
     description: {
-      en: "Monthly car rental in Bali from Rp 15.200.000, including servicing, insurance and road tax. Contracts from one to twelve months, with or without a driver.",
-      id: "Sewa mobil bulanan di Bali mulai Rp 15.200.000, termasuk servis, asuransi, dan pajak kendaraan. Kontrak satu sampai dua belas bulan, dengan atau tanpa sopir.",
+      en: "Monthly car rental in Bali from Rp 9.800.000, including servicing, insurance and road tax. Contracts from one to twelve months, with or without a driver.",
+      id: "Sewa mobil bulanan di Bali mulai Rp 9.800.000, termasuk servis, asuransi, dan pajak kendaraan. Kontrak satu sampai dua belas bulan, dengan atau tanpa sopir.",
     },
   },
   intro: [
     {
-      en: "A monthly contract is priced well under thirty daily rates. A self-drive Innova Zenix at Rp 700.000 a day would run to Rp 21.000.000 across a month; the monthly rate is Rp 15.200.000, about a quarter less. That gap is the entire reason to sign for a month.",
-      id: "Kontrak bulanan dihargai jauh di bawah tiga puluh kali tarif harian. Innova Zenix lepas kunci Rp 700.000 per hari berarti Rp 21.000.000 dalam sebulan; tarif bulanannya Rp 15.200.000, sekitar seperempat lebih murah. Selisih itulah seluruh alasan menandatangani kontrak bulanan.",
+      en: "A monthly contract is priced well under thirty daily rates. A self-drive Innova Zenix at Rp 450.000 a day would run to Rp 13.500.000 across a month; the monthly rate is Rp 9.800.000, about a quarter less. That gap is the entire reason to sign for a month.",
+      id: "Kontrak bulanan dihargai jauh di bawah tiga puluh kali tarif harian. Innova Zenix lepas kunci Rp 450.000 per hari berarti Rp 13.500.000 dalam sebulan; tarif bulanannya Rp 9.800.000, sekitar seperempat lebih murah. Selisih itulah seluruh alasan menandatangani kontrak bulanan.",
     },
     {
       en: "Servicing, insurance, road tax and the annual inspection stay with us. When a car goes in for its ten thousand kilometre service you get another one the same morning, because a long-term contract that leaves you without transport for a day has failed at the only thing it promised.",
@@ -1116,7 +1083,7 @@ const longTermRental: ServiceContent = {
   facts: [
     {
       label: { en: "From", id: "Mulai" },
-      value: { en: "Rp 15.200.000 a month", id: "Rp 15.200.000 per bulan" },
+      value: { en: "Rp 9.800.000 a month", id: "Rp 9.800.000 per bulan" },
     },
     {
       label: { en: "Contract length", id: "Masa kontrak" },
@@ -1133,7 +1100,6 @@ const longTermRental: ServiceContent = {
   ],
   points: [
     {
-      icon: "wrench",
       title: { en: "Servicing is ours", id: "Servis urusan kami" },
       body: {
         en: "Every scheduled service, the oil, the filters, the tyres and the annual inspection. You put fuel in it and drive it.",
@@ -1141,7 +1107,6 @@ const longTermRental: ServiceContent = {
       },
     },
     {
-      icon: "shield",
       title: {
         en: "Insurance and road tax included",
         id: "Asuransi dan pajak kendaraan termasuk",
@@ -1152,7 +1117,6 @@ const longTermRental: ServiceContent = {
       },
     },
     {
-      icon: "car",
       title: { en: "Swap the car mid-contract", id: "Tukar mobil di tengah kontrak" },
       body: {
         en: "Six months into an Innova and the family grows. Move up to a Fortuner or an Alphard and the rate adjusts from the next cycle, not retroactively.",
@@ -1160,7 +1124,6 @@ const longTermRental: ServiceContent = {
       },
     },
     {
-      icon: "wallet",
       title: { en: "One invoice, one date", id: "Satu tagihan, satu tanggal" },
       body: {
         en: "The same figure on the same date each month, with a faktur pajak wherever the contract is held in a company name.",

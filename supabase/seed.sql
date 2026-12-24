@@ -224,13 +224,13 @@ insert into vehicle_units (
 -- turning up in a self-drive search.
 with rate (vehicle_slug, service, daily, weekly, monthly) as (
   values
-    ('denza-d9',                 'with_driver'::service_type, 2850000, 17500000, 62000000),
+    ('denza-d9',                 'with_driver'::service_type, 2500000, 15400000, 54400000),
     ('toyota-alphard',           'with_driver'::service_type, 2200000, 13600000, 48000000),
     ('toyota-hiace-premio',      'with_driver'::service_type, 1400000,  8700000, 31000000),
-    ('toyota-fortuner-gr-sport', 'self_drive'::service_type,   950000,  5900000, 20500000),
-    ('toyota-fortuner-gr-sport', 'with_driver'::service_type, 1500000,  9300000, 33000000),
-    ('toyota-innova-zenix',      'self_drive'::service_type,   700000,  4300000, 15200000),
-    ('toyota-innova-zenix',      'with_driver'::service_type, 1150000,  7100000, 25500000)
+    ('toyota-fortuner-gr-sport', 'self_drive'::service_type,  1250000,  7750000, 27000000),
+    ('toyota-fortuner-gr-sport', 'with_driver'::service_type, 1600000,  9900000, 35200000),
+    ('toyota-innova-zenix',      'self_drive'::service_type,   450000,  2750000,  9800000),
+    ('toyota-innova-zenix',      'with_driver'::service_type, 1000000,  6150000, 22200000)
 )
 insert into pricing_rules (vehicle_id, service_type, duration_unit, price, currency, season_multiplier)
 select v.id, r.service, card.unit, card.price, 'IDR', 1.00

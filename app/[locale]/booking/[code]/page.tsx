@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/booking/status-badge";
 import { ConfirmMessage } from "@/components/booking/confirm-message";
 import { HoldCountdown } from "@/components/booking/hold-countdown";
-import { Reveal } from "@/components/motion/reveal";
 import { getBookingDetail } from "@/lib/data/repo";
 import { fmtDateTime, rentalDays } from "@/lib/dates";
 import { SERVICE_LABELS } from "@/lib/pricing";
@@ -18,10 +17,15 @@ import { idr } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 /** Never indexed: this page carries a named customer's itinerary. */
-export const metadata: Metadata = {
-  title: "Booking status",
-  robots: { index: false, follow: false, nocache: true },
-};
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/booking/[code]">): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: locale === "id" ? "Status pemesanan" : "Booking status",
+    robots: { index: false, follow: false, nocache: true },
+  };
+}
 
 export default async function BookingStatusPage({
   params,
@@ -62,7 +66,7 @@ export default async function BookingStatusPage({
   return (
     <section className="pt-28 pb-section lg:pt-36 lg:pb-section-lg">
       <div className="shell max-w-3xl">
-        <Reveal from="none" className="text-center">
+        <div className="text-center">
           <span className="bg-primary/15 text-primary mx-auto grid size-14 place-items-center rounded-full">
             <CheckCircle2 className="size-7" aria-hidden />
           </span>
@@ -78,12 +82,12 @@ export default async function BookingStatusPage({
               id: "Belum ada penagihan. Kirim pesan di bawah dan kami akan mengonfirmasi kendaraannya, biasanya dalam sepuluh menit selama jam operasional.",
             })}
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.1} className="card mt-10 overflow-hidden">
+        <div className="card mt-10 overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b p-5">
             <div>
-              <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
+              <p className="text-muted-foreground text-[13px] font-medium">
                 {t(lang, { en: "Booking code", id: "Kode pemesanan" })}
               </p>
               <p className="tnum mt-1 text-xl font-bold">{booking.booking_code}</p>
@@ -160,14 +164,14 @@ export default async function BookingStatusPage({
           {booking.status === "pending" && booking.hold_expires_at && (
             <HoldCountdown expiresAt={booking.hold_expires_at} locale={lang} />
           )}
-        </Reveal>
+        </div>
 
         {/* "Send the message below" now has a message below it. */}
-        <Reveal delay={0.15}>
+        <div>
           <ConfirmMessage text={waText} locale={lang} />
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.2} className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-12 flex-1 gap-2 text-[15px]">
             <a href={waLink} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="size-4" aria-hidden />
@@ -179,7 +183,7 @@ export default async function BookingStatusPage({
               {t(lang, { en: "Back to fleet", id: "Kembali ke armada" })}
             </Link>
           </Button>
-        </Reveal>
+        </div>
 
         <p className="text-muted-foreground mt-6 text-center text-sm">
           {t(lang, {

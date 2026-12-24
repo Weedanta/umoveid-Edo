@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 
+import { Logo } from "@/components/site/logo";
+import { serviceItems } from "@/components/site/nav-links";
+import { generalEnquiry, WA_DISPLAY } from "@/lib/whatsapp";
+import { chrome, href, t, type Locale } from "@/lib/i18n";
+
 /* Lucide dropped its brand glyphs, so the one social mark the footer
    needs is drawn inline rather than pulling in a second icon package. */
 function InstagramMark(props: React.SVGProps<SVGSVGElement>) {
@@ -21,10 +26,6 @@ function InstagramMark(props: React.SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
-import { Logo } from "@/components/site/logo";
-import { serviceItems } from "@/components/site/nav-links";
-import { WA_DISPLAY } from "@/lib/whatsapp";
-import { chrome, href, t, type Locale } from "@/lib/i18n";
 
 const legalLinks = [
   { path: "/faq", label: { en: "FAQ", id: "Tanya Jawab" } },
@@ -51,21 +52,21 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <footer className="border-t">
       <div className="shell py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* --- identity --- */}
-          <div className="max-w-sm">
+          <div className="col-span-2 max-w-sm lg:col-span-1">
             {/* The mark, not the lockup. The footer already sets the
                 tagline as live text further down; the lockup's baked-in
                 copy rendered under 6px tall here and said it twice. */}
             <Logo locale={locale} imageClassName="h-12 sm:h-14" />
             <p className="text-muted-foreground mt-5 text-[15px] leading-relaxed">
               {t(locale, {
-                en: "Premium chauffeured travel across Bali. Published rates, real fleet photos, and availability you can check before you commit.",
-                id: "Perjalanan premium dengan sopir di seluruh Bali. Tarif terbuka, foto armada asli, dan ketersediaan yang bisa dicek sebelum Anda memutuskan.",
+                en: "Car rental, private drivers and airport transfers across Bali, with published rates and availability you can check yourself.",
+                id: "Sewa mobil, sopir pribadi, dan jemput bandara di seluruh Bali, dengan tarif terbuka dan ketersediaan yang bisa Anda cek sendiri.",
               })}
             </p>
 
-            <p className="eyebrow mt-8">Travel · Rental · Experience</p>
+            <p className="text-fg-faint mt-6 text-lg">Travel, rental, experience</p>
           </div>
 
           {/* --- services --- */}
@@ -94,10 +95,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           {/* --- contact --- */}
           <FooterColumn title={t(locale, { en: "Reach us", id: "Hubungi" })}>
             <ContactRow icon={<Phone className="size-4" aria-hidden />}>
-              <span className="tnum">{WA_DISPLAY}</span>
+              <a href={generalEnquiry(locale)} target="_blank" rel="noopener noreferrer" className="tnum hover:text-foreground transition-colors">
+                {WA_DISPLAY}
+              </a>
             </ContactRow>
             <ContactRow icon={<Mail className="size-4" aria-hidden />}>
-              hello@umove.id
+              <a href="mailto:hello@umove.id" className="hover:text-foreground transition-colors">
+                hello@umove.id
+              </a>
             </ContactRow>
             <ContactRow icon={<MapPin className="size-4" aria-hidden />}>
               {t(locale, {
@@ -110,7 +115,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 href="https://instagram.com/umove.id"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-foreground -my-2 inline-flex min-h-11 items-center py-2 transition-colors md:min-h-9"
+                className="hover:text-foreground transition-colors"
               >
                 @umove.id
               </a>
@@ -143,8 +148,8 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="text-foreground text-sm font-semibold">{title}</h3>
-      <ul className="mt-5 space-y-3">{children}</ul>
+      <h3 className="text-foreground text-[15px] font-semibold">{title}</h3>
+      <ul className="mt-4 space-y-0.5">{children}</ul>
     </div>
   );
 }
@@ -154,7 +159,7 @@ function FooterLink({ href: to, children }: { href: string; children: React.Reac
     <li>
       <Link
         href={to}
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-sm transition-colors md:min-h-9"
+        className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center text-[15px] transition-colors md:min-h-9"
       >
         {children}
       </Link>
@@ -170,8 +175,8 @@ function ContactRow({
   children: React.ReactNode;
 }) {
   return (
-    <li className="text-muted-foreground flex items-start gap-2.5 text-sm">
-      <span className="text-primary mt-0.5 shrink-0">{icon}</span>
+    <li className="text-muted-foreground flex min-h-11 items-center gap-2.5 text-[15px] md:min-h-9">
+      <span className="text-primary shrink-0">{icon}</span>
       <span>{children}</span>
     </li>
   );

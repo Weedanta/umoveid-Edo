@@ -6,8 +6,8 @@ import { t, type Locale } from "@/lib/i18n";
 /**
  * Floating WhatsApp button. PRD HP-09.
  *
- * The site's one contact point. The header used to carry a second one —
- * the phone number in a green pill — which meant two competing calls to
+ * The site's one contact point. The header used to carry a second one,
+ * the phone number in a green pill, which meant two competing calls to
  * action a screen apart, both opening the same chat. Now there is just
  * this, pinned bottom-right on every page from the first paint.
  *

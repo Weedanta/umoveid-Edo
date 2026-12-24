@@ -79,8 +79,8 @@ export const vehicles: Vehicle[] = [
       "The quietest way to move seven people across Bali. The D9 is a full electric MPV built around its second row: two captain seats with powered recline, ventilation, and a folding table between them. There is no engine noise on the climb to Ubud and no fuel stop on the way back from Uluwatu.",
     description_id:
       "Cara paling senyap memindahkan tujuh orang di Bali. D9 adalah MPV listrik penuh yang dirancang di sekitar baris keduanya: dua captain seat dengan sandaran elektrik, ventilasi kursi, dan meja lipat di tengah. Tidak ada suara mesin saat menanjak ke Ubud, tidak ada mampir SPBU saat pulang dari Uluwatu.",
-    highlight_en: "Bali's only fully electric seven-seater with captain seats",
-    highlight_id: "Satu-satunya MPV listrik tujuh kursi dengan captain seat di Bali",
+    highlight_en: "Electric seven-seater with captain seats in the second row",
+    highlight_id: "MPV listrik tujuh kursi dengan captain seat di baris kedua",
     min_rental_days: 1,
     self_drive_allowed: false,
     published: true,
@@ -233,8 +233,7 @@ interface Frame {
  * Each gallery used to be padded to six with Unsplash ids. Three
  * problems with that, in rising order of seriousness: the optimizer has
  * to reach a third-party host in the middle of the booking funnel and
- * returns 500s and 504s when it cannot; the frames are generic stock on
- * a page headed "Real fleet"; and the alt text was generated from a
+ * returns 500s and 504s when it cannot; the frames are generic stock; and the alt text was generated from a
  * fixed list of view labels, so a random stock car was announced to a
  * screen reader as "Toyota Alphard luggage bay". Short and true beats
  * six and padded.
@@ -354,18 +353,29 @@ export const vehicleUnits: VehicleUnit[] = [
 type ServiceKey = "self_drive" | "with_driver";
 type Rate = [ServiceKey, number, number, number];
 
-/** [service, daily, weekly, monthly] per model, in rupiah. */
+/**
+ * [service, daily, weekly, monthly] per model, in rupiah.
+ *
+ * The daily rates for the Denza, Fortuner and Zenix are the ones U-Move
+ * publishes on Instagram (posts of 9 August 2026, and the reel of
+ * 16 September 2026 for the self-drive Zenix). A visitor arrives
+ * from that feed, so a different number here reads as a bait price.
+ * Weekly and monthly are not published anywhere yet: they keep the
+ * discount ratio the placeholder card had. The self-drive Zenix row is
+ * confirmed (24 December 2026). The other weekly and monthly rates, and
+ * the Alphard and Hiace rows, still need sign-off.
+ */
 const RATE_TABLE: Record<string, Rate[]> = {
-  "veh-denza-d9": [["with_driver", 2_850_000, 17_500_000, 62_000_000]],
+  "veh-denza-d9": [["with_driver", 2_500_000, 15_400_000, 54_400_000]],
   "veh-alphard": [["with_driver", 2_200_000, 13_600_000, 48_000_000]],
   "veh-hiace": [["with_driver", 1_400_000, 8_700_000, 31_000_000]],
   "veh-fortuner": [
-    ["self_drive", 950_000, 5_900_000, 20_500_000],
-    ["with_driver", 1_500_000, 9_300_000, 33_000_000],
+    ["self_drive", 1_250_000, 7_750_000, 27_000_000],
+    ["with_driver", 1_600_000, 9_900_000, 35_200_000],
   ],
   "veh-zenix": [
-    ["self_drive", 700_000, 4_300_000, 15_200_000],
-    ["with_driver", 1_150_000, 7_100_000, 25_500_000],
+    ["self_drive", 450_000, 2_750_000, 9_800_000],
+    ["with_driver", 1_000_000, 6_150_000, 22_200_000],
   ],
 };
 

@@ -22,7 +22,7 @@ export async function generateMetadata({
     description: id
       ? "Ketentuan sewa U-Move: tanggung jawab kerusakan, cakupan asuransi, BBM, batas wilayah, pembatalan dan refund, denda keterlambatan, lembur sopir, dan larangan mengalihkan sewa."
       : "U-Move rental terms: damage liability, insurance scope, fuel, area limits, cancellation and refunds, late fees, driver overtime and the ban on subletting.",
-    alternates: alternates("/terms"),
+    alternates: alternates(locale, "/terms"),
     robots: { index: true, follow: true },
   };
 }

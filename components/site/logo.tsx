@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n";
  * Two cuts of the brand artwork, each measured off its own file.
  *
  * Both come from the 1660px master, so even the 3x variant of the
- * header mark is downscaled rather than stretched — the old `logo.jpg`
+ * header mark is downscaled rather than stretched, the old `logo.jpg`
  * had 129px of actual artwork and was upscaled past 2x on every retina
  * screen, which is why it always looked soft.
  *
@@ -66,7 +66,7 @@ export function Logo({
         height={art.h}
         priority={priority}
         sizes={variant === "mark" ? "120px" : "180px"}
-        /* 28px puts the "move" letters — 56% of the art's height — at
+        /* 28px puts the "move" letters, 56% of the art's height, at
            about 16px, roughly 1.6x the cap height of the 14px nav
            beside them. Close enough to the text to read as part of the
            same bar; at 36px the mark outweighed everything else in it. */

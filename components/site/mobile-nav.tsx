@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * A side sheet is a second surface: it arrives from off-screen, covers
  * the page and has to re-state where it came from. The pill is already
  * on screen and already reads as the navigation, so the menu is grown
- * out of it instead — the capsule un-rounds, the panel unrolls beneath
+ * out of it instead, the capsule un-rounds, the panel unrolls beneath
  * the same border, and closing puts it back. One object, two heights.
  *
  * Rendered inside the header's rounded container, so everything here is
@@ -156,7 +156,7 @@ export function MobileMenuPanel({
         </Button>
 
         {/* The phone number used to sit here too. Contact now lives in
-            one place — the WhatsApp button pinned bottom-right — so the
+            one place, the WhatsApp button pinned bottom-right, so the
             menu keeps only the language switch. */}
         <div className="flex items-center justify-end gap-2">
           <div className="flex items-center gap-1 sm:hidden">

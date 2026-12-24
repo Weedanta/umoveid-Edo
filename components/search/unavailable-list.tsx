@@ -56,7 +56,7 @@ export function UnavailableList({
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.12em] uppercase">
+                <p className="text-muted-foreground text-[13px] font-medium">
                   {locale === "id" ? item.category.name_id : item.category.name_en}
                 </p>
                 <h3 className="mt-1 truncate font-semibold">

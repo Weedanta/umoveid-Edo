@@ -15,24 +15,21 @@ import type { DeliveryZone } from "@/lib/types";
 export function Hero({
   locale,
   zones,
-  heroImage,
   stats,
 }: {
   locale: Locale;
   zones: DeliveryZone[];
-  heroImage: string;
   stats: GlanceStats;
 }) {
   return (
-    <section className="relative flex min-h-svh w-full items-center justify-center overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-16">
-      <HeroPanel image={heroImage} />
+    <section className="relative flex min-h-svh w-full items-center justify-center overflow-hidden pt-28 pb-12 sm:pt-24 sm:pb-16">
+      <HeroPanel image="/fleet/mpv-driveway.webp" />
 
       <div className="relative z-10 w-full max-w-4xl px-[clamp(0.75rem,4vw,2.5rem)] text-center">
-        {/* Editorial Solid White Headline */}
-        <h1 className="font-display mx-auto mb-8 max-w-3xl text-balance text-[clamp(2.125rem,4.2vw,3.5rem)] font-extrabold tracking-tight leading-[1.08] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.95)] sm:mb-10">
+        <h1 className="font-display mx-auto text-display mb-12 max-w-4xl text-balance [text-shadow:0_2px_28px_rgba(0,0,0,0.7)] sm:mb-14">
           {t(locale, {
-            en: "Real fleet. Guaranteed dates. Moving you better across Bali.",
-            id: "Armada asli. Tanggal pasti. Perjalanan terbaik di Bali.",
+            en: "Moving you better across Bali",
+            id: "Keliling Bali lebih nyaman dengan U-Move",
           })}
         </h1>
 

@@ -6,13 +6,13 @@ import { useEffect, useState } from "react";
  * The days a model is fully booked, for the date picker to strike out.
  *
  * Fetched rather than passed down as a prop because the pages that need
- * it — the fleet detail page and the booking form — are rendered ahead
+ * it, the fleet detail page and the booking form, are rendered ahead
  * of any particular visitor, and availability is the one fact on those
  * pages that goes stale within minutes.
  *
  * An empty set is the deliberate fallback for a failed or in-flight
  * request. Nothing is struck through, the customer can still pick, and
- * the hold endpoint remains the authority — this is a courtesy that
+ * the hold endpoint remains the authority, this is a courtesy that
  * saves a wasted form, not the check that protects the fleet.
  */
 export function useModelAvailability(vehicleSlug: string, days = 90) {

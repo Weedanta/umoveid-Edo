@@ -8,7 +8,7 @@ import {
   UnitUnavailableError,
 } from "@/lib/data/repo";
 import { quote } from "@/lib/pricing";
-import { fromWitaInput } from "@/lib/dates";
+import { fromWitaInput, readRentalWindow } from "@/lib/dates";
 import { bookingSchema, fieldErrors } from "@/lib/validators";
 import { z } from "zod";
 
@@ -52,15 +52,26 @@ export async function POST(request: Request) {
     getDeliveryZones(),
   ]);
 
-  /* WITA wall-clock in, UTC out. See lib/dates.fromWitaInput. */
-  const startAt = fromWitaInput(input.startAt);
-  const endAt = fromWitaInput(input.endAt);
-  if (new Date(endAt) <= new Date(startAt)) {
+  /* A service with no published rate would be quoted at zero, so it can
+     never become a booking. */
+  if (!rules.some((rule) => rule.service_type === input.serviceType)) {
+    return NextResponse.json({ error: "SERVICE_NOT_OFFERED" }, { status: 422 });
+  }
+
+  if (!readRentalWindow(input.startAt, input.endAt)) {
     return NextResponse.json({ error: "INVALID_RANGE" }, { status: 422 });
   }
 
-  const pickupZone = zones.find((z) => z.slug === input.pickupZoneSlug) ?? null;
-  const returnZone = zones.find((z) => z.slug === input.returnZoneSlug) ?? null;
+  /* WITA wall-clock in, UTC out. See lib/dates.fromWitaInput. */
+  const startAt = fromWitaInput(input.startAt);
+  const endAt = fromWitaInput(input.endAt);
+
+  /* An unknown zone would silently drop its delivery fee. */
+  const pickupZone = zones.find((z) => z.slug === input.pickupZoneSlug);
+  const returnZone = zones.find((z) => z.slug === input.returnZoneSlug);
+  if (!pickupZone || !returnZone) {
+    return NextResponse.json({ error: "UNKNOWN_ZONE" }, { status: 422 });
+  }
 
   const selected = input.addons
     .map(({ id, qty }) => {
@@ -86,8 +97,8 @@ export async function POST(request: Request) {
       serviceType: input.serviceType,
       startAt,
       endAt,
-      pickupZoneId: pickupZone?.id,
-      returnZoneId: returnZone?.id,
+      pickupZoneId: pickupZone.id,
+      returnZoneId: returnZone.id,
       pickupAddress: input.pickupAddress || undefined,
       returnAddress: input.returnAddress || undefined,
       flightNumber: input.customer.flightNumber || undefined,

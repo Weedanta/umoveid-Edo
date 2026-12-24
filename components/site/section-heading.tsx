@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { Reveal } from "@/components/motion/reveal";
 
 interface SectionHeadingProps {
   title: string;
@@ -34,13 +33,11 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <Reveal
-      className={cn(
+    <div className={cn(
         "max-w-2xl",
         align === "center" && "mx-auto text-center",
         className,
-      )}
-    >
+      )}>
       <h2 className="font-display text-headline">
         {title}
         {subtitle && (
@@ -53,6 +50,6 @@ export function SectionHeading({
       {lede && (
         <p className="text-muted-foreground text-lede mt-6">{lede}</p>
       )}
-    </Reveal>
+    </div>
   );
 }

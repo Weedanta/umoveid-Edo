@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { SplitHeadline } from "@/components/motion/split-headline";
-import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export interface Crumb {
@@ -34,7 +32,7 @@ export function PageHeader({
 
       <div className="shell relative">
         {crumbs && crumbs.length > 0 && (
-          <Reveal from="none">
+          <div>
             <nav aria-label="Breadcrumb">
               <ol className="text-muted-foreground flex flex-wrap items-center gap-1 text-sm">
                 {crumbs.map((crumb, i) => (
@@ -56,32 +54,23 @@ export function PageHeader({
                 ))}
               </ol>
             </nav>
-          </Reveal>
+          </div>
         )}
 
-        <SplitHeadline
-          immediate
-          delay={0.1}
-          text={title}
+        <h1
           className={cn(
             "font-display text-headline max-w-3xl",
             crumbs && crumbs.length > 0 && "mt-6",
           )}
-        />
+        >
+          {title}
+        </h1>
 
         {lede && (
-          <Reveal delay={0.25} className="mt-6">
-            <p className="text-muted-foreground max-w-2xl text-lg leading-relaxed">
-              {lede}
-            </p>
-          </Reveal>
+          <p className="text-muted-foreground text-lede mt-6 max-w-2xl">{lede}</p>
         )}
 
-        {children && (
-          <Reveal delay={0.35} className="mt-8">
-            {children}
-          </Reveal>
-        )}
+        {children && <div className="mt-8">{children}</div>}
       </div>
     </section>
   );

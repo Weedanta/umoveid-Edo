@@ -11,8 +11,8 @@ import { t, type Locale } from "@/lib/i18n";
  * The status page has always told the reader to "send the message
  * below", but the message only existed URL-encoded inside the button's
  * href, so there was nothing below to read. Someone who wants to check
- * what they are about to send — or who would rather paste it into
- * WhatsApp Web by hand — now can.
+ * what they are about to send, or who would rather paste it into
+ * WhatsApp Web by hand, now can.
  */
 export function ConfirmMessage({
   text,
@@ -31,14 +31,14 @@ export function ConfirmMessage({
     } catch {
       /* Clipboard is blocked in some embedded and insecure contexts.
          The text is selectable either way, so there is nothing to
-         recover from — just don't claim it worked. */
+         recover from, just don't claim it worked. */
     }
   }
 
   return (
     <div className="card mt-8 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
-        <h2 className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
+        <h2 className="text-muted-foreground text-[13px] font-medium">
           {t(locale, {
             en: "Your message",
             id: "Pesan Anda",

@@ -168,7 +168,7 @@ export function BookingFlow({
     if (step === 1) {
       const parsed = customerSchema.safeParse(customer);
       if (!parsed.success) {
-        const found = fieldErrors(parsed.error);
+        const found = fieldErrors(parsed.error, locale);
         setErrors(
           Object.fromEntries(
             Object.entries(found).map(([key, message]) => [
@@ -210,7 +210,7 @@ export function BookingFlow({
 
     const parsed = bookingSchema.safeParse(payload);
     if (!parsed.success) {
-      setErrors(fieldErrors(parsed.error));
+      setErrors(fieldErrors(parsed.error, locale));
       return;
     }
 
@@ -360,7 +360,7 @@ export function BookingFlow({
           <Sheet>
             <SheetTrigger asChild>
               <button type="button" className="min-w-0 shrink-0 text-left">
-                <span className="text-muted-foreground flex items-center gap-1 text-[10px] font-semibold tracking-[0.14em] uppercase">
+                <span className="text-muted-foreground flex items-center gap-1 text-[13px] font-medium">
                   {t(locale, { en: "Total", id: "Total" })}
                   <ChevronUp className="size-3" aria-hidden />
                 </span>

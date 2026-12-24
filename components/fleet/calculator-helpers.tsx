@@ -29,7 +29,7 @@ export function FieldRow({
     <div>
       <Label
         htmlFor={id}
-        className="text-muted-foreground mb-1.5 block text-[11px] font-semibold tracking-[0.14em] uppercase"
+        className="text-muted-foreground mb-1.5 block text-[13px] font-medium"
       >
         {label}
       </Label>

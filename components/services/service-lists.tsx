@@ -1,5 +1,4 @@
 import { Check, Minus } from "lucide-react";
-import { Reveal } from "@/components/motion/reveal";
 import { t, type Copy, type Locale } from "@/lib/i18n";
 import type { ServiceRequirements } from "@/lib/content/services";
 
@@ -23,7 +22,7 @@ export function InclusionLists({
 }) {
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <Reveal className="card p-7">
+      <div className="card p-7">
         <h3 className="text-lg font-bold">
           {t(locale, { en: "Included in the rate", id: "Termasuk dalam tarif" })}
         </h3>
@@ -35,9 +34,9 @@ export function InclusionLists({
             </li>
           ))}
         </ul>
-      </Reveal>
+      </div>
 
-      <Reveal from="left" className="card p-7">
+      <div className="card p-7">
         <h3 className="text-lg font-bold">
           {t(locale, { en: "Not included", id: "Tidak termasuk" })}
         </h3>
@@ -52,7 +51,7 @@ export function InclusionLists({
             </li>
           ))}
         </ul>
-      </Reveal>
+      </div>
     </div>
   );
 }
@@ -69,7 +68,7 @@ export function RequirementList({
   requirements: ServiceRequirements;
 }) {
   return (
-    <Reveal className="card p-7 lg:p-9">
+    <div className="card p-7 lg:p-9">
       <h3 className="text-xl font-bold">{t(locale, requirements.title)}</h3>
       <p className="text-muted-foreground mt-2.5 text-[15px] leading-relaxed">
         {t(locale, requirements.note)}
@@ -84,6 +83,6 @@ export function RequirementList({
           </li>
         ))}
       </ul>
-    </Reveal>
+    </div>
   );
 }

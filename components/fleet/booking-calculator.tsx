@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -19,7 +18,7 @@ import {
 } from "@/components/fleet/calculator-helpers";
 import { DateRangeField } from "@/components/search/date-range-field";
 import { quote, SERVICE_LABELS, type Quote } from "@/lib/pricing";
-import { fromWitaInput } from "@/lib/dates";
+import { fromWitaInput, readRentalWindow } from "@/lib/dates";
 import { href, t, type Locale } from "@/lib/i18n";
 import { useModelAvailability } from "@/lib/use-model-availability";
 import { idr } from "@/lib/utils";
@@ -29,19 +28,14 @@ interface BookingCalculatorProps {
   locale: Locale;
   vehicle: Vehicle;
   rules: PricingRule[];
-  initial?: { from?: string; to?: string; service?: ServiceType };
 }
 
 /**
  * Live price preview. PRD DU-05.
  *
- * Deliberately not the booking form. It used to carry the delivery zone
- * and an add-on picker as well, which made it a near copy of booking
- * step one — the same seven questions, asked on the page before the
- * page that asks them. Whatever a visitor entered here was thrown away
- * on the next screen except the two values the URL carried. So it now
- * answers the one question a model page is for: what does this car cost
- * for my dates. Everything else is asked once, at booking.
+ * Deliberately not the booking form. It answers the one question a model
+ * page is for: what does this car cost for my dates. Pick-up area and
+ * add-ons are asked once, at booking.
  *
  * Calls the same `quote()` the server runs when it writes the booking,
  * so the number here and the number on the confirmation cannot diverge.
@@ -52,7 +46,6 @@ export function BookingCalculator({
   locale,
   vehicle,
   rules,
-  initial,
 }: BookingCalculatorProps) {
   const services = useMemo(
     () => Array.from(new Set(rules.map((r) => r.service_type))) as ServiceType[],
@@ -63,18 +56,17 @@ export function BookingCalculator({
      stays statically rendered for SEO while a visitor arriving from
      /search still lands on their own dates. */
   const params = useSearchParams();
-  const seed = {
-    service: (params.get("service") as ServiceType | null) ?? initial?.service,
-    from: params.get("from") ?? initial?.from,
-    to: params.get("to") ?? initial?.to,
-  };
+  const zone = params.get("zone");
 
   const [service, setService] = useState<ServiceType>(
-    seed.service && services.includes(seed.service) ? seed.service : services[0],
+    () => services.find((s) => s === params.get("service")) ?? services[0],
   );
-  const [from, setFrom] = useState(() => seed.from ?? defaultStart());
-  const [to, setTo] = useState(
-    () => seed.to ?? defaultEnd(vehicle.min_rental_days),
+  const [{ from, to }, setRange] = useState(
+    () =>
+      readRentalWindow(
+        params.get("from") ?? undefined,
+        params.get("to") ?? undefined,
+      ) ?? { from: defaultStart(), to: defaultEnd(vehicle.min_rental_days) },
   );
   const invalid = new Date(to) <= new Date(from);
   const fullDays = useModelAvailability(vehicle.slug);
@@ -98,12 +90,13 @@ export function BookingCalculator({
     service,
     from,
     to,
+    ...(zone && { zone }),
   }).toString();
 
   return (
     <div className="card p-6">
       <h3 className="text-lg font-bold">
-        {t(locale, { en: "Build your quote", id: "Susun penawaran Anda" })}
+        {t(locale, { en: "Price for your dates", id: "Harga untuk tanggal Anda" })}
       </h3>
       <p className="text-muted-foreground text-body mt-1.5">
         {t(locale, {
@@ -141,10 +134,7 @@ export function BookingCalculator({
           from={from}
           to={to}
           unavailable={fullDays}
-          onChange={(next) => {
-            setFrom(next.from);
-            setTo(next.to);
-          }}
+          onChange={setRange}
           label={t(locale, { en: "Rental window", id: "Rentang sewa" })}
           className="border-input rounded-xl border px-3.5 py-2.5"
         />
@@ -164,17 +154,13 @@ export function BookingCalculator({
           )
         )}
 
-        <Button
-          asChild
-          size="lg"
-          disabled={invalid}
-          className="mt-5 h-12 w-full gap-2 text-[15px]"
-        >
-          <Link href={`${href(locale, "/booking")}?${bookingQuery}`}>
-            {t(locale, { en: "Continue to booking", id: "Lanjut ke pemesanan" })}
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </Button>
+        {!invalid && (
+          <Button asChild size="lg" className="mt-5 h-12 w-full text-[15px]">
+            <Link href={`${href(locale, "/booking")}?${bookingQuery}`}>
+              {t(locale, { en: "Continue to booking", id: "Lanjut ke pemesanan" })}
+            </Link>
+          </Button>
+        )}
 
         <p className="text-muted-foreground mt-3 text-center text-xs">
           {t(locale, {

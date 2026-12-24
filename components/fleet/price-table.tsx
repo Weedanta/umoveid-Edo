@@ -41,8 +41,6 @@ export function PriceTable({
   const priceFor = (service: ServiceType, unit: DurationUnit) =>
     rules.find((r) => r.service_type === service && r.duration_unit === unit)?.price;
 
-  const withDriver = services.includes("with_driver");
-
   const columns: TableColumn<ServiceType>[] = [
     {
       key: "service",
@@ -59,14 +57,16 @@ export function PriceTable({
         return price ? (
           <span className="text-[15px] font-semibold">{idr(price)}</span>
         ) : (
-          <span className="text-muted-foreground">&ndash;</span>
+          <span className="text-muted-foreground">
+            {t(locale, { en: "Ask us", id: "Tanyakan" })}
+          </span>
         );
       },
     })),
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col gap-8">
       <ResponsiveTable
         caption={t(locale, {
           en: `Published rates for the ${vehicle.brand} ${vehicle.model}`,
@@ -81,7 +81,16 @@ export function PriceTable({
         })}
       />
 
-      <InclusionLists locale={locale} withDriver={withDriver} vehicle={vehicle} />
+      {services.map((service) => (
+        <section key={service}>
+          <h3 className="text-title mb-4">{SERVICE_LABELS[service][locale]}</h3>
+          <InclusionLists
+            locale={locale}
+            withDriver={service === "with_driver"}
+            vehicle={vehicle}
+          />
+        </section>
+      ))}
     </div>
   );
 }
@@ -156,10 +165,10 @@ function ListCard({
   const Icon = tone === "in" ? Check : X;
   return (
     <div className="card p-6">
-      <h3 className="text-sm font-semibold">{title}</h3>
+      <h4 className="text-[15px] font-semibold">{title}</h4>
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
+          <li key={item} className="flex items-start gap-2.5 text-[15px] leading-relaxed">
             <Icon
               aria-hidden
               className={

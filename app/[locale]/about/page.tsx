@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BadgeCheck, FileText, Lock, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/site/page-header";
 import { SectionHeading } from "@/components/site/section-heading";
 import { JsonLd } from "@/components/site/json-ld";
-import { Reveal } from "@/components/motion/reveal";
-import { StaggerGroup } from "@/components/motion/stagger-group";
 import { DriverRoster } from "@/components/services/driver-roster";
 import { getDrivers, getFleetCards } from "@/lib/data/repo";
 import { alternates, breadcrumbSchema, localBusinessSchema } from "@/lib/seo";
@@ -27,7 +25,7 @@ export async function generateMetadata({
     description: id
       ? "Operator transportasi premium di Bali: sepuluh unit, empat sopir, tarif terbuka, dan ketersediaan yang dilacak per plat nomor."
       : "A premium transport operator in Bali: ten vehicles, four drivers, published rates, and availability tracked per number plate.",
-    alternates: alternates("/about"),
+    alternates: alternates(locale, "/about"),
   };
 }
 
@@ -80,12 +78,10 @@ const PROMISES: Array<{ claim: Copy; proof: Copy }> = [
 ];
 
 const CREDENTIALS: Array<{
-  icon: React.ComponentType<{ className?: string }>;
   label: Copy;
   body: Copy;
 }> = [
   {
-    icon: BadgeCheck,
     label: { en: "Business registration", id: "Legalitas usaha" },
     body: {
       en: "Registered with an NIB under KBLI 77100, vehicle rental without an operator, and 49422, road passenger transport. Certificate copies go into a tender pack on request.",
@@ -93,7 +89,6 @@ const CREDENTIALS: Array<{
     },
   },
   {
-    icon: FileText,
     label: { en: "Tax and invoicing", id: "Pajak dan penagihan" },
     body: {
       en: "NPWP held, with a faktur pajak issued on corporate bookings. Quotes show the figure before and after PPN 11% so a finance team is never reconciling two different numbers.",
@@ -101,7 +96,6 @@ const CREDENTIALS: Array<{
     },
   },
   {
-    icon: ShieldCheck,
     label: { en: "Insurance", id: "Asuransi" },
     body: {
       en: "Comprehensive cover written for hire and reward, with passenger liability, on every unit. A standard private policy excludes commercial rental, and ours is not one.",
@@ -109,7 +103,6 @@ const CREDENTIALS: Array<{
     },
   },
   {
-    icon: Lock,
     label: { en: "Personal data", id: "Data pribadi" },
     body: {
       en: "Passport and licence scans are held in private storage with a retention limit, never in a phone gallery, in line with UU 27/2022. Deletion requests are honoured within thirty days.",
@@ -158,17 +151,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           id: "Armada kecil, dikelola dengan benar, di satu pulau.",
         })}
         lede={t(lang, {
-          en: "U-Move is a Bali transport operator, not a booking site with somebody else's cars behind it. Every vehicle on this website is ours, photographed as it is, and held by number plate the moment you book it.",
-          id: "U-Move adalah operator transportasi di Bali, bukan situs pemesanan yang di baliknya mobil orang lain. Setiap kendaraan di situs ini milik kami, difoto apa adanya, dan ditahan per plat nomor begitu Anda memesan.",
+          en: "U-Move is a Bali transport operator, not a booking site with somebody else's cars behind it. Every vehicle on this website is ours, and it is held by number plate the moment you book it.",
+          id: "U-Move adalah operator transportasi di Bali, bukan situs pemesanan yang di baliknya mobil orang lain. Setiap kendaraan di situs ini milik kami, dan ditahan per plat nomor begitu Anda memesan.",
         })}
       />
 
       <section className="pb-14 lg:pb-20">
         <div className="shell">
-          <StaggerGroup
-            className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border bg-border lg:grid-cols-4"
-            selector=":scope > div"
-          >
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border bg-border lg:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label.en} className="bg-card px-5 py-7">
                 <dl>
@@ -181,7 +171,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 </dl>
               </div>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
@@ -216,20 +206,20 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             </div>
           </div>
 
-          <Reveal from="left">
+          <div>
             <figure className="relative aspect-4/3 overflow-hidden rounded-[18px] border">
               <Image
                 src={cards[0].image}
                 alt={t(lang, {
-                  en: "A U-Move vehicle photographed for the fleet catalogue",
-                  id: "Kendaraan U-Move yang difoto untuk katalog armada",
+                  en: "Denza D9 on a coastal road",
+                  id: "Denza D9 di jalan pesisir",
                 })}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"
               />
             </figure>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -246,20 +236,16 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             })}
           />
 
-          <StaggerGroup
-            className="mt-12 grid gap-px overflow-hidden rounded-[18px] border bg-border sm:grid-cols-2 lg:grid-cols-3"
-            selector=":scope > article"
-          >
-            {PROMISES.map((promise, index) => (
+          <div className="mt-12 grid gap-px overflow-hidden rounded-[18px] border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {PROMISES.map((promise) => (
               <article key={promise.claim.en} className="bg-card p-7">
-                <p className="eyebrow tnum">{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="mt-4 text-lg font-bold">{t(lang, promise.claim)}</h3>
+                <h3 className="text-title">{t(lang, promise.claim)}</h3>
                 <p className="text-muted-foreground mt-2.5 text-[15px] leading-relaxed">
                   {t(lang, promise.proof)}
                 </p>
               </article>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
@@ -275,9 +261,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               id: "Sebagian besar armada berjalan dengan sopir, artinya sebagian besar dari yang tamu rasakan adalah manusia, bukan mobil. Karena itu kami menyebut nama mereka.",
             })}
           />
-          <Reveal className="mt-10">
+          <div className="mt-10">
             <DriverRoster locale={lang} drivers={drivers} />
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -294,34 +280,31 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             })}
           />
 
-          <StaggerGroup className="mt-10 grid gap-5 sm:grid-cols-2" selector=":scope > article">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {CREDENTIALS.map((item) => (
               <article key={item.label.en} className="card p-7">
-                <span className="bg-secondary text-primary grid size-11 place-items-center rounded-xl">
-                  <item.icon className="size-5" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold">{t(lang, item.label)}</h3>
+                <h3 className="text-title">{t(lang, item.label)}</h3>
                 <p className="text-muted-foreground mt-2.5 text-[15px] leading-relaxed">
                   {t(lang, item.body)}
                 </p>
               </article>
             ))}
-          </StaggerGroup>
+          </div>
 
-          <Reveal className="text-muted-foreground mt-8 text-sm leading-relaxed">
+          <div className="text-muted-foreground mt-8 text-sm leading-relaxed">
             <p>
               {t(lang, {
                 en: "Registration and policy numbers are supplied in full on request, and are included as a matter of course in any corporate tender pack. Ask on the contact page and they come back the same day.",
                 id: "Nomor registrasi dan polis kami berikan lengkap bila diminta, dan otomatis disertakan dalam berkas tender korporat mana pun. Tanyakan lewat halaman kontak dan kami kirim hari itu juga.",
               })}
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="border-t py-section">
         <div className="shell">
-          <Reveal className="relative overflow-hidden rounded-[18px] border p-8 lg:p-14">
+          <div className="relative overflow-hidden rounded-[18px] border p-8 lg:p-14">
             <div className="relative max-w-2xl">
               <h2 className="font-display text-headline">
                 {t(lang, {
@@ -331,8 +314,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               </h2>
               <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">
                 {t(lang, {
-                  en: "Real photographs, published rates and a live availability calendar on every model. No form stands between you and the price.",
-                  id: "Foto asli, tarif terbuka, dan kalender ketersediaan langsung di tiap model. Tidak ada formulir yang menghalangi Anda dari harga.",
+                  en: "Published rates and an availability calendar on every model. No form stands between you and the price.",
+                  id: "Tarif terbuka dan kalender ketersediaan di tiap model. Tidak ada formulir yang menghalangi Anda dari harga.",
                 })}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -349,7 +332,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 </Button>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

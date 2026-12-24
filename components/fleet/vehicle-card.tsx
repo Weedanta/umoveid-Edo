@@ -1,190 +1,105 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Briefcase, Fuel, Gauge, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { PosterName } from "@/components/fleet/poster-name";
+import { RatePair } from "@/components/fleet/rate-pair";
 import { href, t, type Locale } from "@/lib/i18n";
-import { idr, cn } from "@/lib/utils";
-import type { ServiceType, Vehicle } from "@/lib/types";
+import type { DailyRates } from "@/lib/pricing";
+import type { Vehicle } from "@/lib/types";
+import { idr } from "@/lib/utils";
 
 const FUEL_LABEL: Record<Vehicle["fuel_type"], { en: string; id: string }> = {
-  electric: { en: "Electric", id: "Listrik" },
-  hybrid: { en: "Hybrid", id: "Hibrida" },
-  diesel: { en: "Diesel", id: "Diesel" },
-  petrol: { en: "Petrol", id: "Bensin" },
+  electric: { en: "electric", id: "listrik" },
+  hybrid: { en: "hybrid", id: "hibrida" },
+  diesel: { en: "diesel", id: "diesel" },
+  petrol: { en: "petrol", id: "bensin" },
 };
 
-const BADGE_LABEL = {
-  signature: { en: "Signature", id: "Unggulan" },
-  new: { en: "New arrival", id: "Unit baru" },
-  group: { en: "Group", id: "Rombongan" },
-} as const;
+/** "7 seats, 4 large bags, electric" in the active language. */
+export function vehicleSummary(vehicle: Vehicle, locale: Locale) {
+  return t(locale, {
+    en: `${vehicle.seats} seats, ${vehicle.luggage} large bags, ${FUEL_LABEL[vehicle.fuel_type].en}`,
+    id: `${vehicle.seats} kursi, ${vehicle.luggage} koper besar, ${FUEL_LABEL[vehicle.fuel_type].id}`,
+  });
+}
 
 interface VehicleCardProps {
   locale: Locale;
   vehicle: Vehicle;
   image: string;
-  categoryName: string;
-  fromRate: number;
-  /** Which service `fromRate` buys. Omitted on the search page, where a
-      concrete total is shown instead of a headline rate. */
-  fromService?: ServiceType | null;
-  /** Passed through to the detail page so the date range survives. */
-  query?: string;
-  /** Total for the searched range, shown instead of the daily rate. */
+  /** Printed when no dates are chosen yet. */
+  rates?: DailyRates;
+  /** The bill for the searched dates. Replaces the daily rates. */
   computed?: { days: number; subtotal: number };
+  /** Passed through to the detail page so the search survives. */
+  query?: string;
   unitsLeft?: number;
-  className?: string;
 }
 
 /**
- * The fleet card, used on the homepage, the catalog and the search page.
+ * The fleet card, on the homepage, the catalog and the search page.
  *
- * The price is always on the card. PRD 1.3 notes U-Move already promises
- * "Transparent Pricing" in its own material, so hiding a number behind a
- * "contact us" button would contradict the brand on its own website.
+ * Composed like the Instagram posters: name first, car under it, price
+ * at the foot. The whole card is one link.
  */
 export function VehicleCard({
   locale,
   vehicle,
   image,
-  categoryName,
-  fromRate,
-  fromService,
-  query,
+  rates,
   computed,
+  query,
   unitsLeft,
-  className,
 }: VehicleCardProps) {
   const name = `${vehicle.brand} ${vehicle.model}`;
   const to = href(locale, `/fleet/${vehicle.slug}`) + (query ? `?${query}` : "");
 
   return (
-    <article
-      className={cn(
-        "group card card-hover relative flex flex-col overflow-hidden",
-        className,
-      )}
-    >
-      <Link href={to} className="absolute inset-0 z-10" aria-label={name}>
-        <span className="sr-only">{name}</span>
-      </Link>
+    <article className="card card-hover group relative flex flex-col overflow-hidden">
+      <div className="flex items-start justify-between gap-3 p-5 sm:p-6">
+        <h3>
+          <Link href={to} aria-label={name} className="after:absolute after:inset-0 after:z-10">
+            <PosterName vehicle={vehicle} className="text-[2.25rem] sm:text-[2.5rem]" />
+          </Link>
+        </h3>
+        {unitsLeft === 1 && (
+          <Badge variant="outline" className="text-warn border-warn/40">
+            {t(locale, { en: "Last one", id: "Sisa 1 unit" })}
+          </Badge>
+        )}
+      </div>
 
-      {/* --- photo --- */}
-      <div className="bg-secondary relative aspect-[4/3] overflow-hidden">
+      <div className="bg-secondary relative aspect-[16/10] overflow-hidden">
         <Image
           src={image}
-          alt={name}
+          alt=""
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+          sizes="(max-width: 640px) 100vw, 50vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
-        <div className="from-card absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t to-transparent" />
-
-        {vehicle.badge && (
-          <Badge className="absolute top-3 left-3 z-20 font-semibold">
-            {t(locale, BADGE_LABEL[vehicle.badge])}
-          </Badge>
-        )}
-
-        {typeof unitsLeft === "number" && unitsLeft === 1 && (
-          <Badge
-            variant="outline"
-            className="bg-background/90 text-warn border-warn/40 absolute top-3 right-3 z-20 backdrop-blur"
-          >
-            {t(locale, { en: "Only 1 left", id: "Sisa 1 unit" })}
-          </Badge>
-        )}
       </div>
 
-      {/* --- body --- */}
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-muted-foreground text-xs font-semibold tracking-[0.14em] uppercase">
-          {categoryName}
-        </p>
-        <h3 className="mt-2 text-xl leading-tight font-bold">{name}</h3>
-        <p className="text-muted-foreground mt-2 line-clamp-2 text-sm leading-relaxed">
-          {t(locale, {
-            en: vehicle.highlight_en,
-            id: vehicle.highlight_id,
-          })}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="text-[15px]">{vehicleSummary(vehicle, locale)}</p>
+        <p className="text-muted-foreground mt-1 text-[15px] leading-relaxed">
+          {t(locale, { en: vehicle.highlight_en, id: vehicle.highlight_id })}
         </p>
 
-        {/* --- specs --- */}
-        <ul className="text-muted-foreground mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[13px]">
-          <Spec icon={<Users className="size-3.5" aria-hidden />}>
-            {vehicle.seats}
-          </Spec>
-          <Spec icon={<Briefcase className="size-3.5" aria-hidden />}>
-            {vehicle.luggage}
-          </Spec>
-          <Spec icon={<Fuel className="size-3.5" aria-hidden />}>
-            {t(locale, FUEL_LABEL[vehicle.fuel_type])}
-          </Spec>
-          <Spec icon={<Gauge className="size-3.5" aria-hidden />}>
-            {vehicle.transmission === "automatic"
-              ? t(locale, { en: "Auto", id: "Matik" })
-              : t(locale, { en: "Manual", id: "Manual" })}
-          </Spec>
-        </ul>
-
-        {/* --- price --- */}
-        <div className="mt-5 flex items-end justify-between border-t pt-4">
-          <div>
-            {computed ? (
-              <>
-                <p className="text-muted-foreground text-xs">
-                  {computed.days} {t(locale, { en: "days total", id: "hari, total" })}
-                </p>
-                <p className="tnum text-primary mt-0.5 text-xl font-bold">
-                  {idr(computed.subtotal)}
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="text-muted-foreground text-xs">
-                  {t(locale, { en: "From", id: "Mulai" })}
-                </p>
-                <p className="tnum mt-0.5 text-xl font-bold">
-                  {idr(fromRate)}
-                  <span className="text-muted-foreground ml-1 text-xs font-medium">
-                    /{t(locale, { en: "day", id: "hari" })}
-                  </span>
-                </p>
-                {/* On a model sold both ways the cheapest rate is the
-                    self-drive one. Saying so here is the difference
-                    between a headline price and a bait price. */}
-                {fromService === "self_drive" && (
-                  <p className="text-muted-foreground mt-0.5 text-[11px] leading-snug">
-                    {t(locale, {
-                      en: "self-drive · with driver costs more",
-                      id: "lepas kunci · dengan sopir lebih mahal",
-                    })}
-                  </p>
-                )}
-              </>
-            )}
-          </div>
-
-          <span className="bg-secondary text-foreground group-hover:bg-primary group-hover:text-primary-foreground grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-300">
-            <ArrowUpRight className="size-4" aria-hidden />
-          </span>
-        </div>
+        {rates && (
+          <RatePair locale={locale} rates={rates} className="mt-auto pt-5" />
+        )}
+        {computed && (
+          <p className="text-muted-foreground mt-auto pt-5 text-sm">
+            <span className="tnum text-foreground block text-2xl font-bold">
+              {idr(computed.subtotal)}
+            </span>
+            {t(locale, {
+              en: `total for ${computed.days} ${computed.days > 1 ? "days" : "day"}`,
+              id: `total ${computed.days} hari`,
+            })}
+          </p>
+        )}
       </div>
     </article>
-  );
-}
-
-function Spec({
-  icon,
-  children,
-}: {
-  icon: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  return (
-    <li className="flex items-center gap-1.5">
-      <span className="text-primary/70">{icon}</span>
-      {children}
-    </li>
   );
 }

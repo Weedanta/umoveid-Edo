@@ -168,7 +168,7 @@ export function StepRental({
       {/* --------------------------- add-ons -------------------------- */}
       <details open={addonCount > 0} className="group border-t pt-6">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3">
-          <span className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
+          <span className="text-muted-foreground text-[13px] font-medium">
             {t(locale, { en: "Add-ons", id: "Tambahan" })}
             {addonCount > 0 && (
               <span className="text-primary ml-2">{addonCount}</span>
@@ -231,7 +231,7 @@ function Block({
 }) {
   return (
     <fieldset className="space-y-4">
-      <legend className="text-muted-foreground mb-4 text-[11px] font-semibold tracking-[0.14em] uppercase">
+      <legend className="text-muted-foreground mb-4 text-[13px] font-medium">
         {title}
       </legend>
       {children}

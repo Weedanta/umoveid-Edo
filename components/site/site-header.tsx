@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
  * navigation you have to re-read.
  *
  * On phones the menu is the same object, taller. The capsule keeps its
- * border and its glass and unrolls downward — no drawer sliding in from
+ * border and its glass and unrolls downward, no drawer sliding in from
  * the side of the screen, nothing to dismiss but the thing you opened.
  */
 export function SiteHeader({ locale }: { locale: Locale }) {
@@ -109,7 +109,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             into it at 12px, but the logo is a flat-edged shape and
             needs more room before it stops looking pinned to the edge. */}
         <div className="flex h-14 items-center gap-2 pr-2 pl-5 sm:h-16 sm:pr-3 sm:pl-7">
-          {/* `flex`, so the logo link is not sat on a text line box —
+          {/* `flex`, so the logo link is not sat on a text line box,
               that left descender space under it and floated the mark 3px
               above everything else in the bar, by accident.
 
@@ -140,8 +140,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               <Link href={href(locale, "/fleet")}>{t(locale, chrome.nav.book)}</Link>
             </Button>
 
-            {/* No phone pill here any more. Contact lives in one place —
-                the WhatsApp button pinned bottom-right on every page —
+            {/* No phone pill here any more. Contact lives in one place,
+                the WhatsApp button pinned bottom-right on every page,
                 instead of two competing green buttons a screen apart. */}
 
             <MobileMenuButton

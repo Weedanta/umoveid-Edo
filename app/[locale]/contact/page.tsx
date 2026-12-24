@@ -4,8 +4,6 @@ import { Clock, Mail, MapPin, MessageCircleMore, Phone } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { SectionHeading } from "@/components/site/section-heading";
 import { JsonLd } from "@/components/site/json-ld";
-import { Reveal } from "@/components/motion/reveal";
-import { StaggerGroup } from "@/components/motion/stagger-group";
 import { RfqForm } from "@/components/services/rfq-form";
 import { getDeliveryZones } from "@/lib/data/repo";
 import { alternates, breadcrumbSchema, localBusinessSchema } from "@/lib/seo";
@@ -29,7 +27,7 @@ export async function generateMetadata({
     description: id
       ? `Hubungi U-Move di Bali lewat WhatsApp ${WA_DISPLAY}, email, atau formulir penawaran. Dijawab manusia, 07.00 sampai 22.00 WITA setiap hari.`
       : `Reach U-Move in Bali on WhatsApp at ${WA_DISPLAY}, by email, or through the quote form. Answered by a person, 07:00 to 22:00 WITA daily.`,
-    alternates: alternates("/contact"),
+    alternates: alternates(locale, "/contact"),
   };
 }
 
@@ -67,10 +65,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
       <section className="pb-section">
         <div className="shell">
-          <StaggerGroup
-            className="grid gap-px overflow-hidden rounded-[18px] border bg-border sm:grid-cols-2 lg:grid-cols-3"
-            selector=":scope > *"
-          >
+          <div className="grid gap-px overflow-hidden rounded-[18px] border bg-border sm:grid-cols-2 lg:grid-cols-3">
             <ChannelCard
               icon={<MessageCircleMore className="size-5" />}
               label={t(lang, { en: "WhatsApp", id: "WhatsApp" })}
@@ -136,7 +131,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 id: "Penjemputan bandara di luar jam ini bisa diatur.",
               })}
             />
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
@@ -154,7 +149,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               })}
             />
 
-            <Reveal delay={0.1} className="card mt-8 p-6">
+            <div className="card mt-8 p-6">
               <h3 className="text-sm font-semibold">
                 {t(lang, { en: "Where we deliver", id: "Area pengantaran" })}
               </h3>
@@ -171,7 +166,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           </div>
 
           <RfqForm
@@ -211,7 +206,7 @@ function ChannelCard({
       <span className="bg-secondary text-primary grid size-11 place-items-center rounded-xl transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
         {icon}
       </span>
-      <p className="text-muted-foreground mt-5 text-[11px] font-semibold tracking-[0.14em] uppercase">
+      <p className="text-muted-foreground mt-5 text-[13px] font-medium">
         {label}
       </p>
       <p className="tnum mt-2 text-[17px] leading-snug font-bold">{value}</p>

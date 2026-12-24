@@ -30,7 +30,7 @@ export const proofPoints: ProofPoint[] = [
       id: "Tagihan penuh sebelum Anda memutuskan. Sopir, BBM, tol, dan parkir sudah di dalam tarif, dan tiap tambahan muncul sebagai baris yang bisa dilihat dan dihapus.",
     },
     metric: { en: "0 hidden fees", id: "0 biaya tersembunyi" },
-    photo: "/fleet/mpv-driveway.webp",
+    photo: "/fleet/alphard-exterior.webp",
     alt: {
       en: "An MPV waiting on a villa driveway in late afternoon light",
       id: "MPV menunggu di jalur masuk vila pada cahaya sore",
@@ -44,7 +44,7 @@ export const proofPoints: ProofPoint[] = [
       id: "Satu orang memegang jalur WhatsApp selama jam operasional, dan tiap pemesanan datang sudah terisi lengkap, jadi balasannya berupa jawaban, bukan daftar pertanyaan.",
     },
     metric: { en: "1 line, 1 person", id: "1 jalur, 1 orang" },
-    photo: "/fleet/van-airport.webp",
+    photo: "/fleet/hiace-exterior.webp",
     alt: {
       en: "A van at the airport arrivals kerb",
       id: "Van di jalur kedatangan bandara",
@@ -55,7 +55,7 @@ export const proofPoints: ProofPoint[] = [
     title: { en: "Flexible booking", id: "Pemesanan fleksibel" },
     body: {
       en: "Availability is tracked per number plate, not per model, so what you are shown for a date is what actually sits in the yard on that date.",
-      id: "Ketersediaan dilacak per plat nomor, bukan per model, jadi yang ditampilkan untuk sebuah tanggal adalah yang benar benar ada di pool pada tanggal itu.",
+      id: "Ketersediaan dilacak per plat nomor, bukan per model, jadi yang ditampilkan untuk sebuah tanggal adalah yang benar-benar ada di pool pada tanggal itu.",
     },
     metric: { en: "1 plate = 1 unit", id: "1 plat = 1 unit" },
     photo: "/fleet/hero-coastal.webp",

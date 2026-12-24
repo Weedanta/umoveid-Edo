@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/hero";
-import { ServicesGrid } from "@/components/home/services-grid";
-import { FleetReel } from "@/components/home/fleet-reel";
+import { FleetLineup } from "@/components/home/fleet-lineup";
+import { ServicesList } from "@/components/home/services-list";
 import { ProofLedger } from "@/components/home/proof-ledger";
-import { StoryBand } from "@/components/home/story-band";
+import { CharterRoutes } from "@/components/home/charter-routes";
 import { AirportTransferBlock } from "@/components/home/airport-transfer-block";
 import { HallOfFame } from "@/components/home/hall-of-fame";
 import { FaqSection } from "@/components/home/faq-section";
@@ -13,6 +13,7 @@ import {
   getDeliveryZones,
   getDrivers,
   getFleetCards,
+  getPricingRules,
   getTestimonials,
 } from "@/lib/data/repo";
 import { featuredFaq } from "@/lib/content/faq";
@@ -30,7 +31,7 @@ export async function generateMetadata({
 
   return {
     /* Absolute, because `title.template` does not apply to the segment
-       that declares it — and the layout that declares it is this page's
+       that declares it, and the layout that declares it is this page's
        own segment now that `[locale]` owns the root layout. */
     title: {
       absolute: id
@@ -38,9 +39,9 @@ export async function generateMetadata({
         : "Premium Car Rental and Private Driver in Bali | U-Move",
     },
     description: id
-      ? "Denza D9, Alphard, dan Hiace dengan sopir di seluruh Bali. Tarif terbuka, foto armada asli, ketersediaan bisa dicek per tanggal."
-      : "Chauffeured Denza D9, Alphard and Hiace across Bali. Published rates, real fleet photos, and availability you can check by date.",
-    alternates: alternates("/"),
+      ? "Denza D9, Alphard, dan Hiace dengan sopir di seluruh Bali. Tarif terbuka dan ketersediaan yang bisa dicek per tanggal."
+      : "Chauffeured Denza D9, Alphard and Hiace across Bali. Published rates and availability you can check by date.",
+    alternates: alternates(locale, "/"),
   };
 }
 
@@ -48,9 +49,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const [zones, cards, reviews, drivers] = await Promise.all([
+  const [zones, cards, rules, reviews, drivers] = await Promise.all([
     getDeliveryZones(),
     getFleetCards(),
+    getPricingRules(),
     getTestimonials(),
     getDrivers(),
   ]);
@@ -63,7 +65,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Hero
         locale={locale}
         zones={zones}
-        heroImage={cards[0].image}
         stats={{
           models: cards.length,
           units: cards.reduce((sum, card) => sum + card.unitCount, 0),
@@ -71,11 +72,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           zones: zones.length,
         }}
       />
-      <ServicesGrid locale={locale} />
-      <FleetReel locale={locale} cards={cards} />
-      <ProofLedger locale={locale} />
-      <StoryBand locale={locale} />
+      <FleetLineup locale={locale} cards={cards} />
+      <ServicesList locale={locale} rules={rules} zones={zones} />
       <AirportTransferBlock locale={locale} zones={zones} />
+      <CharterRoutes locale={locale} />
+      <ProofLedger locale={locale} />
       <HallOfFame locale={locale} items={reviews} />
       <FaqSection locale={locale} items={featuredFaq} />
     </>

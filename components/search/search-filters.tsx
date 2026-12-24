@@ -1,12 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { t, type Locale } from "@/lib/i18n";
-import { idr } from "@/lib/utils";
+import { cn, idr } from "@/lib/utils";
 import type { VehicleCategory } from "@/lib/types";
 
 const SEATS = [
@@ -42,6 +43,7 @@ export function SearchFilters({
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  const [open, setOpen] = useState(false);
 
   function setParam(key: string, value: string) {
     const next = new URLSearchParams(params.toString());
@@ -61,11 +63,26 @@ export function SearchFilters({
   }
 
   return (
-    <aside className="card p-5 lg:sticky lg:top-24">
+    <aside className="card p-4 lg:sticky lg:p-5 lg:top-24">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-sm font-semibold">
-          <SlidersHorizontal className="text-primary size-4" aria-hidden />
-          {t(locale, { en: "Filters", id: "Filter" })}
+        <h2 className="text-[15px] font-semibold">
+          {/* On a phone the options would push every result off screen,
+              so they stay folded until asked for. */}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="search-filters"
+            onClick={() => setOpen(!open)}
+            className="flex min-h-11 items-center gap-2 lg:hidden"
+          >
+            {t(locale, { en: "Filters", id: "Filter" })}
+            {activeFilters.length > 0 && ` (${activeFilters.length})`}
+            <ChevronDown
+              aria-hidden
+              className={cn("size-4 transition-transform", open && "rotate-180")}
+            />
+          </button>
+          <span className="hidden lg:block">{t(locale, { en: "Filters", id: "Filter" })}</span>
         </h2>
         {activeFilters.length > 0 && (
           <Button
@@ -80,7 +97,7 @@ export function SearchFilters({
         )}
       </div>
 
-      <p className="text-muted-foreground mt-1.5 text-xs">
+      <p className="text-muted-foreground text-sm lg:mt-1.5">
         {resultCount}{" "}
         {t(locale, {
           en: resultCount === 1 ? "car available" : "cars available",
@@ -88,7 +105,7 @@ export function SearchFilters({
         })}
       </p>
 
-      <div className="mt-6 space-y-7">
+      <div id="search-filters" className={cn("mt-6 space-y-7 lg:block", !open && "hidden")}>
         <FilterGroup label={t(locale, { en: "Category", id: "Kategori" })}>
           <RadioGroup
             value={params.get("category") ?? ""}
@@ -153,7 +170,7 @@ function FilterGroup({
 }) {
   return (
     <fieldset>
-      <legend className="text-muted-foreground mb-3 text-[11px] font-semibold tracking-[0.14em] uppercase">
+      <legend className="text-muted-foreground mb-3 text-[13px] font-medium">
         {label}
       </legend>
       {children}

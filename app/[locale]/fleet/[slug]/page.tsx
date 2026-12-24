@@ -7,7 +7,7 @@ import { SpecTable } from "@/components/fleet/spec-table";
 import { PriceTable } from "@/components/fleet/price-table";
 import { AvailabilityCalendar } from "@/components/fleet/availability-calendar";
 import { BookingCalculator } from "@/components/fleet/booking-calculator";
-import { Reveal } from "@/components/motion/reveal";
+import { VehicleActionBar } from "@/components/fleet/vehicle-action-bar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { JsonLd } from "@/components/site/json-ld";
 import {
@@ -15,7 +15,7 @@ import {
   getVehicleBySlug, getVehicleImages, getVehicles,
 } from "@/lib/data/repo";
 import { dailyRate } from "@/lib/pricing";
-import { breadcrumbSchema, vehicleSchema } from "@/lib/seo";
+import { alternates, breadcrumbSchema, vehicleSchema } from "@/lib/seo";
 import { href, isLocale, locales, t, type Locale } from "@/lib/i18n";
 
 export const revalidate = 3600;
@@ -42,14 +42,7 @@ export async function generateMetadata({
   return {
     title: id ? `Sewa ${name} di Bali` : `Rent the ${name} in Bali`,
     description: id ? vehicle.description_id : vehicle.description_en,
-    alternates: {
-      canonical: `/en/fleet/${slug}`,
-      languages: {
-        en: `/en/fleet/${slug}`,
-        id: `/id/fleet/${slug}`,
-        "x-default": `/en/fleet/${slug}`,
-      },
-    },
+    alternates: alternates(locale, `/fleet/${slug}`),
     openGraph: {
       title: id ? `Sewa ${name} di Bali` : `Rent the ${name} in Bali`,
       images: images[0] ? [{ url: images[0].url }] : undefined,
@@ -110,11 +103,9 @@ export default async function VehiclePage({
         <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
           {/* --- main column --- */}
           <div className="min-w-0 space-y-14 lg:space-y-16">
-            <Reveal from="none">
-              <VehicleGallery images={images} locale={lang} vehicleName={name} />
-            </Reveal>
+            <VehicleGallery images={images} locale={lang} vehicleName={name} />
 
-            <Reveal>
+            <div>
               <h2 className="text-2xl font-bold">
                 {t(lang, { en: "About this car", id: "Tentang mobil ini" })}
               </h2>
@@ -124,38 +115,38 @@ export default async function VehiclePage({
                   id: vehicle.description_id,
                 })}
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal>
+            <div>
               <h2 className="mb-6 text-2xl font-bold">
                 {t(lang, { en: "Specifications", id: "Spesifikasi" })}
               </h2>
               <SpecTable vehicle={vehicle} locale={lang} />
-            </Reveal>
+            </div>
 
-            <Reveal>
+            <div>
               <h2 className="mb-6 text-2xl font-bold">
                 {t(lang, { en: "Rates", id: "Tarif" })}
               </h2>
               <PriceTable vehicle={vehicle} rules={rules} locale={lang} />
-            </Reveal>
+            </div>
 
-            <Reveal>
+            <div>
               <h2 className="text-2xl font-bold">
                 {t(lang, { en: "Next 60 days", id: "60 hari ke depan" })}
               </h2>
               <p className="text-muted-foreground mt-2 mb-6 text-sm">
                 {t(lang, {
-                  en: "Live from the same availability engine the search page uses.",
-                  id: "Diambil langsung dari mesin ketersediaan yang sama dengan halaman pencarian.",
+                  en: "Days that are still open for this model.",
+                  id: "Tanggal yang masih kosong untuk model ini.",
                 })}
               </p>
               <AvailabilityCalendar days={calendar} locale={lang} />
-            </Reveal>
+            </div>
           </div>
 
           {/* --- sticky quote panel --- */}
-          <div className="min-w-0 lg:sticky lg:top-24">
+          <div id="quote" className="min-w-0 scroll-mt-24 lg:sticky lg:top-24">
             <Suspense fallback={<Skeleton className="h-[640px] w-full rounded-[14px]" />}>
               <BookingCalculator
                 locale={lang}
@@ -166,6 +157,8 @@ export default async function VehiclePage({
           </div>
         </div>
       </section>
+
+      <VehicleActionBar locale={lang} rate={rate} />
     </>
   );
 }

@@ -86,11 +86,42 @@ export function bookingMessageText(b: BookingSummary, locale: Locale) {
   ]);
 }
 
-/** Enquiry about one vehicle, from the fleet detail page. */
-export function vehicleEnquiry(vehicleName: string, locale: Locale) {
+/** A flat-fare airport transfer. The fare is quoted back to us. */
+export function transferEnquiry(
+  input: { arrival: string; destination: string; fare: number },
+  locale: Locale,
+) {
   return locale === "id"
-    ? link([`Halo U-Move, saya ingin menanyakan ketersediaan ${vehicleName}.`])
-    : link([`Hi U-Move, I would like to ask about availability for the ${vehicleName}.`]);
+    ? link([
+        "Halo U-Move, saya ingin memesan jemputan bandara.",
+        "",
+        `Mendarat : ${fmtDateTime(input.arrival, "id")} WITA`,
+        `Tujuan   : ${input.destination}`,
+        `Tarif    : ${idr(input.fare)}`,
+        "No. penerbangan: ",
+      ])
+    : link([
+        "Hi U-Move, I would like to book an airport transfer.",
+        "",
+        `Landing  : ${fmtDateTime(input.arrival, "en")} Bali time`,
+        `Going to : ${input.destination}`,
+        `Fare     : ${idr(input.fare)}`,
+        "Flight number: ",
+      ]);
+}
+
+/** A private Denza D9 charter from Bali to a city on Java. */
+export function charterEnquiry(city: string, price: number, locale: Locale) {
+  return locale === "id"
+    ? link([`Halo U-Move, saya ingin memesan charter Denza D9 dari Bali ke ${city} (${idr(price)}). Tanggal berangkat: `])
+    : link([`Hi U-Move, I would like to book a Denza D9 charter from Bali to ${city} (${idr(price)}). Departure date: `]);
+}
+
+/** One of the set tour routes. */
+export function tourEnquiry(name: string, price: number, locale: Locale) {
+  return locale === "id"
+    ? link([`Halo U-Move, saya ingin memesan tur ${name} (${idr(price)} per kendaraan). Tanggal dan jumlah orang: `])
+    : link([`Hi U-Move, I would like to book the ${name} tour (${idr(price)} per vehicle). Date and group size: `]);
 }
 
 /** The floating button, with no context to carry. */

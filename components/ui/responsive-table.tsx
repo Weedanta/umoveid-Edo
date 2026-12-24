@@ -19,7 +19,7 @@ export interface TableColumn<T> {
  * roughly 600px of content. The previous approach gave each one a
  * `min-w-[…]` and let it scroll inside its own container. That does keep
  * the page from moving sideways, but it also means the column a visitor
- * came for — the price — starts off screen, and nothing on the card says
+ * came for, the price, starts off screen, and nothing on the card says
  * it is there. A published rate nobody can read is the same as no
  * published rate, which is the opposite of what these tables are for.
  *
@@ -65,7 +65,7 @@ export function ResponsiveTable<T>({
                   key={col.key}
                   className="flex items-baseline justify-between gap-4"
                 >
-                  <dt className="text-muted-foreground shrink-0 text-[11px] font-semibold tracking-[0.12em] uppercase">
+                  <dt className="text-muted-foreground shrink-0 text-[13px] font-medium">
                     {col.header}
                   </dt>
                   <dd className="tnum min-w-0 text-right text-sm">
@@ -88,7 +88,7 @@ export function ResponsiveTable<T>({
                 key={col.key}
                 scope="col"
                 className={cn(
-                  "text-muted-foreground px-5 py-4 text-[11px] font-semibold tracking-[0.14em] uppercase",
+                  "text-muted-foreground px-5 py-4 text-[13px] font-medium",
                   col.align === "right" ? "text-right" : "text-left",
                 )}
               >

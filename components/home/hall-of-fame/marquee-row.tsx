@@ -6,11 +6,11 @@ import type { Testimonial } from "@/lib/types";
 
 type Row = "row-top" | "row-middle" | "row-bottom";
 
-/** Vertical placement inside the canvas, as a share of its height. */
+/** Rows sit around the centre line: card height 168px plus a 20px gap. */
 const TOP: Record<Row, string> = {
-  "row-top": "top-[24%]",
-  "row-middle": "top-[42%]",
-  "row-bottom": "top-[60%]",
+  "row-top": "top-[calc(50%-272px)]",
+  "row-middle": "top-[calc(50%-84px)]",
+  "row-bottom": "top-[calc(50%+104px)]",
 };
 
 /**
@@ -40,7 +40,7 @@ export function MarqueeRow({
 
   return (
     <div className={cn("absolute left-0 w-full", row, TOP[row])}>
-      <div className="relative flex h-[132px] w-full">
+      <div className="relative flex h-[168px] w-full">
         <div className="absolute inset-0 z-10 flex">
           <Run>
             {list.map((item) => (

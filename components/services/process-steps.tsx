@@ -1,4 +1,3 @@
-import { StaggerGroup } from "@/components/motion/stagger-group";
 import { t, type Locale } from "@/lib/i18n";
 import type { ServiceStep } from "@/lib/content/services";
 
@@ -18,7 +17,7 @@ export function ProcessSteps({
   steps: ServiceStep[];
 }) {
   return (
-    <StaggerGroup className="mt-10" selector=":scope > ol > li">
+    <div className="mt-10">
       <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
           <li key={step.title.en}>
@@ -33,6 +32,6 @@ export function ProcessSteps({
           </li>
         ))}
       </ol>
-    </StaggerGroup>
+    </div>
   );
 }

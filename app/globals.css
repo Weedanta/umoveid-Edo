@@ -31,19 +31,22 @@
   --color-ink-600: #2c3134;
   --color-ink-500: #3b4145;
 
-  /* --- brand: the only hue on the site --- */
-  --color-brand-400: #4bf5b4;
-  --color-brand-500: #00d68f;
-  --color-brand-600: #00b479;
-  --color-brand-700: #008a5c;
-  --color-brand-950: #04211a;
+  /* --- brand: the only hue on the site -------------------------
+     Taken from the green half of the logo and the Instagram posters.
+     The earlier #00d68f was a neon that appeared in neither, so the
+     logo looked like it belonged to another company's website. */
+  --color-brand-400: #4fd0b0;
+  --color-brand-500: #17b08c;
+  --color-brand-600: #0f9276;
+  --color-brand-700: #0a6f5a;
+  --color-brand-950: #05211c;
 
   /* --- text ---------------------------------------------------
-     Contrast on #08090a: fg 18.1:1, muted 8.6:1, faint 4.7:1.
-     Faint is for 18px and up only. */
+     Contrast on #08090a: fg 18.7:1, muted 8.3:1, faint 5.5:1.
+     All three pass AA at any size. */
   --color-fg: #f7f8f8;
   --color-fg-muted: #a2a8ac;
-  --color-fg-faint: #6d7377;
+  --color-fg-faint: #81878b;
 
   /* --- status --- */
   --color-warn: #f5a524;
@@ -98,8 +101,8 @@
   --radius-chip: 999px;
 
   /* --- section rhythm --- */
-  --spacing-section: 7rem;
-  --spacing-section-lg: 10rem;
+  --spacing-section: 5rem;
+  --spacing-section-lg: 8rem;
 
   /* --- easing --- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -175,7 +178,7 @@
      headline as a one-word category label, which is the tell of a page
      assembled from a template rather than written. Those are gone; what
      is left is the handful of places the mark carries information a
-     reader needs — step and clause numbers, and the contents label on a
+     reader needs, step and clause numbers, and the contents label on a
      legal page. Never a pill, and muted rather than emerald, because
      colour belongs to things you can click. */
   .eyebrow {
@@ -229,8 +232,8 @@
 
 @layer components {
   /* Where the floating WhatsApp button sits. A page that pins its own
-     action bar to the bottom of a phone — the booking form is the only
-     one so far — would otherwise have the button land squarely on its
+     action bar to the bottom of a phone, the booking form is the only
+     one so far, would otherwise have the button land squarely on its
      primary action. The bar is 76px tall, so the button steps over it.
      Scoped below `lg`, which is the only width the bar exists at. */
   [data-whatsapp-fab] {
@@ -260,6 +263,14 @@
   .no-scrollbar { scrollbar-width: none; }
 }
 
+/* Radix puts an invisible native <select> after every trigger so a plain
+   form post can carry the value. Our forms submit from React state, and
+   setting up that control held back first paint by about 0.7s on a slow
+   phone. The !important beats the inline styles Radix writes. */
+[data-slot="select-trigger"] + select[aria-hidden="true"] {
+  display: none !important;
+}
+
 /* Hero photograph settling on first paint. Kept in CSS so the first
    screen never depends on the motion runtime having booted, and so the
    reduced motion block above lands it on its resting scale. */
@@ -273,13 +284,8 @@
   animation: hero-settle 2.5s var(--ease-out-expo) both;
 }
 
-/* Anything the motion layer reveals starts hidden only once JS is
-   confirmed running, so crawlers and no-JS visitors still get text. */
-.js [data-reveal] { opacity: 0; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -332,16 +338,15 @@
 /* ------------------------------------------------------------------
    shadcn tokens mapped onto the U-Move palette.
 
-   The site is dark only, so `:root` already carries the dark values.
-   `.dark` repeats them so any shadcn component keying off the class
-   still resolves, and so an admin light mode can be added later by
-   giving `:root` a light set without touching a single component.
+   The site is dark only, so `:root` and `.dark` share one set. Split
+   them only if the admin ever gets a light mode.
 
-   Emerald at #00d68f is 11.4:1 on the page ground, so it is safe for
+   Emerald at #17b08c is 7.2:1 on the page ground, so it is safe for
    text and icons at any size. On light surfaces use brand-700.
    ------------------------------------------------------------------ */
 
-:root {
+:root,
+.dark {
   --background: #08090a;
   --foreground: #f7f8f8;
 
@@ -351,8 +356,8 @@
   --popover: #16191b;
   --popover-foreground: #f7f8f8;
 
-  --primary: #00d68f;
-  --primary-foreground: #04140e;
+  --primary: #17b08c;
+  --primary-foreground: #02110d;
 
   --secondary: #1b1f22;
   --secondary-foreground: #f7f8f8;
@@ -368,13 +373,13 @@
 
   --border: #202427;
   --input: #202427;
-  --ring: #00d68f;
+  --ring: #17b08c;
 
   /* Emerald ramp plus two greys, so a chart never needs a second hue
      family and never reaches for blue or violet. */
-  --chart-1: #00d68f;
-  --chart-2: #4bf5b4;
-  --chart-3: #00b479;
+  --chart-1: #17b08c;
+  --chart-2: #4fd0b0;
+  --chart-3: #0f9276;
   --chart-4: #a2a8ac;
   --chart-5: #3b4145;
 
@@ -382,45 +387,10 @@
 
   --sidebar: #0c0e0f;
   --sidebar-foreground: #f7f8f8;
-  --sidebar-primary: #00d68f;
-  --sidebar-primary-foreground: #04140e;
+  --sidebar-primary: #17b08c;
+  --sidebar-primary-foreground: #02110d;
   --sidebar-accent: #1b1f22;
   --sidebar-accent-foreground: #f7f8f8;
   --sidebar-border: #202427;
-  --sidebar-ring: #00d68f;
-}
-
-.dark {
-  --background: #08090a;
-  --foreground: #f7f8f8;
-  --card: #111315;
-  --card-foreground: #f7f8f8;
-  --popover: #16191b;
-  --popover-foreground: #f7f8f8;
-  --primary: #00d68f;
-  --primary-foreground: #04140e;
-  --secondary: #1b1f22;
-  --secondary-foreground: #f7f8f8;
-  --muted: #16191b;
-  --muted-foreground: #a2a8ac;
-  --accent: #1b1f22;
-  --accent-foreground: #f7f8f8;
-  --destructive: #f04438;
-  --destructive-foreground: #fff5f4;
-  --border: #202427;
-  --input: #202427;
-  --ring: #00d68f;
-  --chart-1: #00d68f;
-  --chart-2: #4bf5b4;
-  --chart-3: #00b479;
-  --chart-4: #a2a8ac;
-  --chart-5: #3b4145;
-  --sidebar: #0c0e0f;
-  --sidebar-foreground: #f7f8f8;
-  --sidebar-primary: #00d68f;
-  --sidebar-primary-foreground: #04140e;
-  --sidebar-accent: #1b1f22;
-  --sidebar-accent-foreground: #f7f8f8;
-  --sidebar-border: #202427;
-  --sidebar-ring: #00d68f;
+  --sidebar-ring: #17b08c;
 }

@@ -9,7 +9,7 @@
  */
 export function SkeletonCard() {
   return (
-    <div aria-hidden className="hof-wrapper h-[132px] w-[320px] shrink-0">
+    <div aria-hidden className="hof-wrapper h-[168px] w-[360px] shrink-0">
       <div className="hof-inner border-border/60 bg-card/40 h-full w-full origin-center rounded-2xl border p-4 opacity-60 will-change-transform">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
