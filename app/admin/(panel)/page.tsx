@@ -7,6 +7,7 @@ import { BookingRow } from "@/components/admin/booking-row";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { getAdminSummary, getBookingRows, getUtilisation } from "@/lib/data/repo";
+import { requireAdmin } from "@/lib/admin/guard";
 import { fmtDate } from "@/lib/dates";
 import { idr } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ export const metadata = { title: "Dashboard" };
  * leaving today, who is coming back, and what is waiting on me.
  */
 export default async function AdminDashboard() {
+  await requireAdmin();
   const [summary, rows, utilisation] = await Promise.all([
     getAdminSummary(),
     getBookingRows(),

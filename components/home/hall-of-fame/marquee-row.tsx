@@ -19,8 +19,8 @@ const TOP: Record<Row, string> = {
  * Two layers occupy exactly the same space. Underneath, an endless run
  * of placeholders. On top, the same run again as real reviews, clipped
  * so only the right half of the section shows it. The animation hook
- * moves both layers in lockstep, so a card appears to develop from a
- * grey shape into a named guest as it crosses the centre line.
+ * moves both layers in lockstep. The clip edge is never seen: the green
+ * FunnelBeam covers it, so a card goes in grey and comes out named.
  *
  * The vertical inset on the clip is generous because the bow lifts
  * cards well outside the row's own box near the edges of the frame.

@@ -2,6 +2,7 @@ import { CalendarBoard } from "@/components/admin/calendar-board";
 import {
   getBlocks, getBookings, getCustomers, getOccupancy, getUnits, getVehicles,
 } from "@/lib/data/repo";
+import { requireAdmin } from "@/lib/admin/guard";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export const metadata = { title: "Calendar" };
  * nicer than a spinner every time the admin taps next.
  */
 export default async function AdminCalendarPage() {
+  await requireAdmin();
   const start = new Date();
   start.setHours(0, 0, 0, 0);
   start.setDate(start.getDate() - 7);

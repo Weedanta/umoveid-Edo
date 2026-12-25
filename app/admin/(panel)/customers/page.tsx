@@ -4,6 +4,7 @@ import {
 } from "@/components/admin/customer-table";
 import { InquiryList } from "@/components/admin/inquiry-list";
 import { getBookings, getCustomers, getInquiries } from "@/lib/data/repo";
+import { requireAdmin } from "@/lib/admin/guard";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export const metadata = { title: "Customers" };
  * daily reason to open.
  */
 export default async function AdminCustomersPage() {
+  await requireAdmin();
   const [customers, bookings, inquiries] = await Promise.all([
     getCustomers(),
     getBookings(),
