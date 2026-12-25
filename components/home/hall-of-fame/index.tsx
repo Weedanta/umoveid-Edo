@@ -32,10 +32,10 @@ export function HallOfFame({
         ref={canvasRef}
         className="edge-fade-x relative mt-6 h-[660px] w-full lg:h-[800px]"
       >
-        <FunnelBeam />
         <MarqueeRow row="row-top" items={items} locale={locale} />
         <MarqueeRow row="row-middle" items={items} locale={locale} reversed />
         <MarqueeRow row="row-bottom" items={items} locale={locale} />
+        <FunnelBeam />
         <BrandNode />
       </div>
 

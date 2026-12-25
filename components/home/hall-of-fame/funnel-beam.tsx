@@ -1,72 +1,50 @@
 /**
- * The funnel the reviews pour through.
+ * The green gate the reviews pass through.
  *
- * Read top to bottom, not left to right. It opens wide under the
- * headline, narrows to a waist at the exact centre of the canvas where
- * the brand node sits, then opens out again toward the foot of the
- * section. Many guests, one operator.
+ * It sits above the cards and is fully opaque, so a placeholder coming
+ * from the left disappears under the left curve and only comes back out
+ * of the right curve as a finished review. The swap itself happens on
+ * the centre line (see MarqueeRow), which this shape always covers.
+ * Make any part of it see-through and that seam shows.
  *
- * The previous version pinched horizontally, which laid a hard wedge of
- * green across the middle of the wall and read as a stray shape rather
- * than as a funnel.
+ * Three fills of the same path. The first is the page ground and does
+ * the hiding. The second is the green, which fades out toward the top
+ * and bottom edges so the shape has no hard end. It stays strong between
+ * 15% and 85% because that is where cards meet the curves. The third is
+ * the light around the logo, kept in here so it never spills onto cards.
  *
- * The 18rem of extra height is not arbitrary. It overhangs the canvas
- * by 9rem at each end, so the 50% stop of the gradient and the waist of
- * the path both land on the canvas centre line, which is where the
- * brand node is. Change one and the other has to follow.
- *
- * The height is written out rather than left to `bottom`. An svg with a
- * viewBox is a replaced element with an intrinsic ratio, so a top and a
- * bottom offset do not stretch it: it takes its viewBox ratio instead
- * and quietly lands the waist a few hundred pixels low.
- *
- * Held back on a phone. The shape keeps its proportions at every width,
- * so on a 375px screen the same taper covers 150px and sits behind a
- * single column of cards, where it reads as a green band rather than as
- * a funnel. At 70% it goes back to being ground.
- *
- * Pure gradient fill, no blur filter, so it costs nothing to composite
- * while seventy cards move over it.
+ * The waist is kept to 5% of the width, narrower than the logo on it, so
+ * a card turns from grey to finished over a short stretch. It only has
+ * to be wide enough to cover the seam.
  */
+const SHAPE =
+  "M35,0 C44,14 47.5,32 47.5,50 C47.5,68 44,86 35,100 L65,100 C56,86 52.5,68 52.5,50 C52.5,32 56,14 65,0 Z";
+
 export function FunnelBeam() {
   return (
     <svg
       aria-hidden
-      viewBox="0 0 1000 1000"
+      viewBox="0 0 100 100"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute -top-36 left-0 -z-10 h-[calc(100%+18rem)] w-full opacity-70 sm:opacity-100"
+      className="pointer-events-none absolute inset-0 z-[25] h-full w-full"
     >
       <defs>
-        {/* Carries real colour the whole length, so the wide flares are
-            part of the shape rather than empty air, and goes to nothing
-            at both ends so the straight edges that close the path at
-            y=0 and y=1000 never show as a line. */}
         <linearGradient id="hof-beam" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="var(--color-brand-500)" stopOpacity="0" />
-          <stop offset="10%" stopColor="var(--color-brand-500)" stopOpacity="0.08" />
-          <stop offset="26%" stopColor="var(--color-brand-500)" stopOpacity="0.16" />
-          <stop offset="42%" stopColor="var(--color-brand-400)" stopOpacity="0.25" />
-          <stop offset="50%" stopColor="var(--color-brand-400)" stopOpacity="0.34" />
-          <stop offset="58%" stopColor="var(--color-brand-400)" stopOpacity="0.25" />
-          <stop offset="74%" stopColor="var(--color-brand-500)" stopOpacity="0.16" />
-          <stop offset="90%" stopColor="var(--color-brand-500)" stopOpacity="0.08" />
+          <stop offset="15%" stopColor="var(--color-brand-500)" stopOpacity="0.2" />
+          <stop offset="50%" stopColor="var(--color-brand-500)" stopOpacity="0.42" />
+          <stop offset="85%" stopColor="var(--color-brand-500)" stopOpacity="0.2" />
           <stop offset="100%" stopColor="var(--color-brand-500)" stopOpacity="0" />
         </linearGradient>
+        <radialGradient id="hof-glow" cx="0.5" cy="0.5" r="0.32">
+          <stop offset="0%" stopColor="var(--color-brand-500)" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="var(--color-brand-500)" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
-      {/* Each side leaves the top edge almost flat, then turns down and
-          arrives at the waist vertical, which is what makes it read as
-          a trumpet rather than as a triangle. */}
-      <path
-        d="M20,0
-           C240,60 455,190 455,500
-           C455,810 240,940 20,1000
-           L980,1000
-           C760,940 545,810 545,500
-           C545,190 760,60 980,0
-           Z"
-        fill="url(#hof-beam)"
-      />
+      <path d={SHAPE} fill="var(--background)" />
+      <path d={SHAPE} fill="url(#hof-beam)" />
+      <path d={SHAPE} fill="url(#hof-glow)" />
     </svg>
   );
 }
