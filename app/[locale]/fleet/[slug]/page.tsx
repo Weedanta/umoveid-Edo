@@ -15,7 +15,9 @@ import {
   getVehicleBySlug, getVehicleImages, getVehicles,
 } from "@/lib/data/repo";
 import { dailyRate } from "@/lib/pricing";
-import { alternates, breadcrumbSchema, vehicleSchema } from "@/lib/seo";
+import {
+  alternates, breadcrumbSchema, shareCard, vehicleSchema,
+} from "@/lib/seo";
 import { href, isLocale, locales, t, type Locale } from "@/lib/i18n";
 
 export const revalidate = 3600;
@@ -37,16 +39,12 @@ export async function generateMetadata({
 
   const name = `${vehicle.brand} ${vehicle.model}`;
   const id = locale === "id";
-  const images = await getVehicleImages(vehicle.id);
 
   return {
     title: id ? `Sewa ${name} di Bali` : `Rent the ${name} in Bali`,
     description: id ? vehicle.description_id : vehicle.description_en,
     alternates: alternates(locale, `/fleet/${slug}`),
-    openGraph: {
-      title: id ? `Sewa ${name} di Bali` : `Rent the ${name} in Bali`,
-      images: images[0] ? [{ url: images[0].url }] : undefined,
-    },
+    ...shareCard(id ? "id" : "en", vehicle),
   };
 }
 

@@ -57,10 +57,6 @@ export async function generateMetadata({
     title: t(locale, content.meta.title),
     description: t(locale, content.meta.description),
     alternates: alternates(locale, `/services/${service}`),
-    openGraph: {
-      title: t(locale, content.meta.title),
-      description: t(locale, content.meta.description),
-    },
   };
 }
 
