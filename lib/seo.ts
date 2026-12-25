@@ -6,6 +6,7 @@
  * the page already rendered.
  */
 
+import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
 import type { FaqItem } from "@/lib/content/faq";
 import type { Vehicle } from "@/lib/types";
@@ -126,5 +127,56 @@ export function alternates(locale: string, path: string) {
       id: `${SITE_URL}/id${clean}`,
       "x-default": `${SITE_URL}/en${clean}`,
     },
+  };
+}
+
+/** Cars that have their own share image in `public/og`. */
+const SHARE_IMAGES = new Set([
+  "denza-d9",
+  "toyota-alphard",
+  "toyota-hiace-premio",
+  "toyota-fortuner-gr-sport",
+  "toyota-innova-zenix",
+]);
+
+/**
+ * What a link to the site looks like in WhatsApp, Instagram or Google.
+ *
+ * The layout sets this once. Title and description are left out so that
+ * Next fills in each page's own. Metadata does not merge deeply, so a
+ * page that wants a different image has to return this whole object.
+ *
+ * The images are ready-made JPEGs under 200 KB. Next can draw them on
+ * the fly, but only as PNG, and a photo that size is over a megabyte,
+ * which risks WhatsApp showing the link without a picture.
+ */
+export function shareCard(
+  locale: Locale,
+  vehicle?: Pick<Vehicle, "slug" | "brand" | "model">,
+): Pick<Metadata, "openGraph" | "twitter"> {
+  const id = locale === "id";
+  const car = vehicle && SHARE_IMAGES.has(vehicle.slug) ? vehicle : undefined;
+  const image = {
+    url: `/og/${car?.slug ?? "site"}-${locale}.jpg`,
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
+    alt: car
+      ? `${car.brand} ${car.model}, U-Move Bali`
+      : id
+        ? "U-Move, sewa mobil di Bali"
+        : "U-Move, car rental in Bali",
+  };
+
+  return {
+    openGraph: {
+      type: "website",
+      siteName: "U-Move",
+      url: "./",
+      locale: id ? "id_ID" : "en_US",
+      alternateLocale: id ? "en_US" : "id_ID",
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }

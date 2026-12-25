@@ -6,7 +6,7 @@ import { WhatsAppFab } from "@/components/site/whatsapp-fab";
 import { Toaster } from "@/components/ui/sonner";
 import { fontVariables } from "@/app/fonts";
 import { isLocale, locales, t } from "@/lib/i18n";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, shareCard } from "@/lib/seo";
 import "../globals.css";
 
 /** Both languages are pre-rendered at build time. PRD 11.3. */
@@ -29,14 +29,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: "%s | U-Move" },
     description,
-    openGraph: {
-      type: "website",
-      siteName: "U-Move",
-      locale: id ? "id_ID" : "en_US",
-      alternateLocale: id ? "en_US" : "id_ID",
-      title: "U-Move | Moving You Better",
-      description,
-    },
+    ...shareCard(id ? "id" : "en"),
     robots: { index: true, follow: true },
   };
 }
