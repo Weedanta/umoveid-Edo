@@ -1,9 +1,7 @@
 /**
  * Availability engine. PRD section 10.
  *
- * TypeScript mirror of `search_available_units` and `calendar_occupancy`
- * in supabase/migrations/0001_init.sql. Postgres is the authority in
- * production; this runs the same rules against the dummy dataset.
+ * Runs the booking rules against the in-memory dataset.
  *
  * A unit is available for [start, end] when all of these hold:
  *   1. the unit is `active`
