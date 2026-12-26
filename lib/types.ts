@@ -1,7 +1,5 @@
 /**
- * Domain types. These mirror the Postgres schema in
- * supabase/migrations/0001_init.sql one-for-one, so the dummy
- * repository and a live Supabase client stay interchangeable.
+ * Domain types, shared by the data layer, the API and the interface.
  */
 
 export type Locale = "en" | "id";

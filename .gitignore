@@ -44,11 +44,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# documentation & agents
-AGENTS.md
+# internal documents
 PRD-UMove-v2.md
-.claude/
-CLAUDE.md
-docs/superpowers/
 
-
+# database schema and seed, kept private
+/supabase/
